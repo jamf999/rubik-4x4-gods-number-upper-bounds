@@ -1,0 +1,3 @@
+self-test: 300 random stage 3 positions accepted; after one foreign turn: {'pair A is not on F/B': 900, 'pattern of pair A': 470, 'both wings of an edge in one half': 65, 'pairs B and C': 65}
+block turns that keep the F/B centres on F/B: 43, with the 4 compounds 47
+sol_hard.txt: 600 positions replayed on stickers, all end in the stage 3 start set; most turns: 0 in stage 1', 8 in stage 2, 8 together; last move left out: all 600 refused; one move changed: 262 refused, 38 not

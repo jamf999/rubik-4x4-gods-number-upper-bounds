@@ -1,0 +1,22 @@
+# Lean: the compiled project and Mathlib
+.lake/
+
+# LaTeX by-products (the paper itself is main.tex, refs.bib and main.pdf)
+/main.aux
+/main.bbl
+/main.blg
+/main.fdb_latexmk
+/main.fls
+/main.log
+/main.out
+/main.synctex.gz
+
+# Large tables of the programs, see DATA.md
+*.bin
+*.bits
+*.tab
+*.npz
+
+# Python, macOS
+__pycache__/
+.DS_Store

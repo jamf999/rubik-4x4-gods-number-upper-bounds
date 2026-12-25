@@ -1,0 +1,20 @@
+BTM, 47 moves, depth 8, patterns p12: 5856 column classes (C, F, p) for 77220 columns
+BAD class (C = 255, F = 6684672, p = 1), 1 columns, 2551908 sets beyond 8 of 2704156
+BM 1 255 6684672 23 21 22 20 19 17 18 16 15 9 13 11 12 10 14 8 7 5 0 2 1 3 4 6
+BAD class (C = 255, F = 983040, p = 1), 1 columns, 2552468 sets beyond 8 of 2704156
+BM 1 255 983040 23 21 22 19 20 14 17 12 15 7 13 5 11 6 9 3 18 10 0 2 1 4 8 16
+BAD class (C = 255, F = 3932160, p = 1), 2 columns, 2561884 sets beyond 8 of 2704156
+BM 1 255 3932160 23 21 22 20 19 17 18 16 15 14 13 12 11 10 9 8 7 5 0 2 1 3 4 6
+BAD class (C = 255, F = 3342336, p = 1), 2 columns, 2570388 sets beyond 8 of 2704156
+BM 1 255 3342336 23 21 22 20 19 17 18 16 15 14 13 12 11 10 9 8 7 5 0 2 1 3 4 6
+BAD class (C = 447, F = 3342336, p = 1), 16 columns, 2614260 sets beyond 8 of 2704156
+BM 1 447 3342336 23 22 21 16 19 5 17 18 15 7 13 1 11 6 9 4 14 2 0 12 10 3 8 20
+BAD class (C = 383, F = 3342336, p = 1), 16 columns, 2610004 sets beyond 8 of 2704156
+BM 1 383 3342336 23 21 22 19 20 14 17 12 15 7 13 6 11 10 9 3 18 8 0 4 1 5 2 16
+BAD class (C = 383, F = 6684672, p = 1), 8 columns, 2590504 sets beyond 8 of 2704156
+BM 1 383 6684672 23 20 21 9 19 14 17 0 15 3 13 8 11 1 22 7 12 18 16 5 10 4 2 6
+  18 of 5856 classes, 80 s
+20 classes tested: 13 covered, 7 bad (46 columns)  -- STOPPED EARLY
+states beyond 8 in the tested columns and their images: 1000940240
+lowest share within 8: 3.324% (C = 447, F = 3342336, p = 1)
+9.84e+08 nodes, slowest class 91.7 s, 289 s of thread time, 95 s in all, peak 0.04 GB

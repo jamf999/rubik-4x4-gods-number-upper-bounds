@@ -1,0 +1,376 @@
+== part 0 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 9 of them set aside for all threads  [18s]
+  longest search 1.0 s
+RESULT bad12: 302 searches, 0 with bad pairings, 0 bad pairings in all; 2.48e+08 nodes  [23s, peak 0.91 GB]
+== part 1 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 8 of them set aside for all threads  [22s]
+  case 13001 (C 562814 B 001122 Q 0055aa p 1): 4.8085% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (3.53e+07 nodes, 3.7 s)
+  longest search 3.7 s
+RESULT bad12: 302 searches, 1 with bad pairings, 1 bad pairings in all; 2.43e+08 nodes  [30s, peak 0.91 GB]
+== part 2 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 12 of them set aside for all threads  [17s]
+  case 2952 (C 399600 B 000035 Q 0000ff p 0): 2.7979% of the labellings reached, 552 bad pairings, closed under 1 symmetries  (1.33e+08 nodes, 15.4 s)
+  longest search 15.4 s
+RESULT bad12: 302 searches, 1 with bad pairings, 552 bad pairings in all; 3.72e+08 nodes  [37s, peak 0.91 GB]
+== part 3 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 10 of them set aside for all threads  [15s]
+  longest search 3.5 s
+RESULT bad12: 302 searches, 0 with bad pairings, 0 bad pairings in all; 2.22e+08 nodes  [22s, peak 0.92 GB]
+== part 4 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 12 of them set aside for all threads  [35s]
+  longest search 0.9 s
+RESULT bad12: 302 searches, 0 with bad pairings, 0 bad pairings in all; 2.6e+08 nodes  [42s, peak 0.93 GB]
+== part 5 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  302 searches, 12 of them set aside for all threads  [21s]
+  case 6305 (C 692214 B 0000aa Q 0055aa p 1): 3.9785% of the labellings reached, 23 bad pairings, closed under 2 symmetries  (4.9e+07 nodes, 5.4 s)
+  longest search 5.4 s
+RESULT bad12: 302 searches, 1 with bad pairings, 23 bad pairings in all; 3.17e+08 nodes  [41s, peak 0.92 GB]
+== part 6 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 8 of them set aside for all threads  [21s]
+  longest search 0.5 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.22e+08 nodes  [23s, peak 0.92 GB]
+== part 7 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [22s]
+  case 6307 (C 692241 B 0000aa Q 0055aa p 1): 4.0207% of the labellings reached, 7 bad pairings, closed under 2 symmetries  (5.19e+07 nodes, 5.1 s)
+  longest search 5.1 s
+RESULT bad12: 301 searches, 1 with bad pairings, 7 bad pairings in all; 2.66e+08 nodes  [32s, peak 0.91 GB]
+== part 8 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 8 of them set aside for all threads  [17s]
+  case 4358 (C 336c00 B 000069 Q 0000ff p 0): 7.0808% of the labellings reached, 1 bad pairings, closed under 2 symmetries  (1.86e+07 nodes, 1.9 s)
+  longest search 1.9 s
+RESULT bad12: 301 searches, 1 with bad pairings, 1 bad pairings in all; 2.54e+08 nodes  [23s, peak 0.91 GB]
+== part 9 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 6 of them set aside for all threads  [19s]
+  longest search 0.7 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 1.8e+08 nodes  [22s, peak 0.92 GB]
+== part 10 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [24s]
+  case 3360 (C 566900 B 000035 Q 0000ff p 0): 8.8975% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (1.15e+07 nodes, 1.8 s)
+  longest search 3.2 s
+RESULT bad12: 301 searches, 1 with bad pairings, 1 bad pairings in all; 2.8e+08 nodes  [36s, peak 0.92 GB]
+== part 11 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 11 of them set aside for all threads  [31s]
+  case 14761 (C 362814 B 001482 Q 0055aa p 1): 3.8263% of the labellings reached, 4 bad pairings, closed under 2 symmetries  (6.99e+07 nodes, 11.7 s)
+  longest search 11.7 s
+RESULT bad12: 301 searches, 1 with bad pairings, 4 bad pairings in all; 3.06e+08 nodes  [53s, peak 0.92 GB]
+== part 12 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 14 of them set aside for all threads  [21s]
+  longest search 1.7 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.66e+08 nodes  [30s, peak 0.91 GB]
+== part 13 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [23s]
+  case 6213 (C 562814 B 0000aa Q 0055aa p 1): 4.0944% of the labellings reached, 5 bad pairings, closed under 2 symmetries  (5.02e+07 nodes, 4.7 s)
+  longest search 4.7 s
+RESULT bad12: 301 searches, 1 with bad pairings, 5 bad pairings in all; 3.03e+08 nodes  [36s, peak 0.92 GB]
+== part 14 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 7 of them set aside for all threads  [18s]
+  longest search 0.9 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.36e+08 nodes  [21s, peak 0.92 GB]
+== part 15 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [15s]
+  longest search 4.1 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.32e+08 nodes  [23s, peak 0.92 GB]
+== part 16 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [16s]
+  longest search 1.6 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.8e+08 nodes  [24s, peak 0.92 GB]
+== part 17 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [14s]
+  case 12667 (C 362814 B 001122 Q 0055aa p 1): 3.6505% of the labellings reached, 17 bad pairings, closed under 1 symmetries  (7.71e+07 nodes, 7.4 s)
+  longest search 7.4 s
+RESULT bad12: 301 searches, 1 with bad pairings, 17 bad pairings in all; 2.77e+08 nodes  [25s, peak 0.92 GB]
+== part 18 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [18s]
+  case 4418 (C 366900 B 000069 Q 0000ff p 0): 2.8498% of the labellings reached, 1991 bad pairings, closed under 2 symmetries  (1.35e+08 nodes, 14.8 s)
+  longest search 14.8 s
+RESULT bad12: 301 searches, 1 with bad pairings, 1991 bad pairings in all; 3.73e+08 nodes  [36s, peak 0.91 GB]
+== part 19 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 8 of them set aside for all threads  [15s]
+  case 6019 (C 362814 B 0000aa Q 0055aa p 1): 3.1058% of the labellings reached, 740 bad pairings, closed under 2 symmetries  (9.11e+07 nodes, 9.6 s)
+  longest search 9.6 s
+RESULT bad12: 301 searches, 1 with bad pairings, 740 bad pairings in all; 3.47e+08 nodes  [33s, peak 0.92 GB]
+== part 20 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [17s]
+  longest search 1.1 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.6e+08 nodes  [22s, peak 0.91 GB]
+== part 21 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 11 of them set aside for all threads  [14s]
+  longest search 2.3 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.29e+08 nodes  [21s, peak 0.92 GB]
+== part 22 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 7 of them set aside for all threads  [19s]
+  case 4472 (C 566900 B 000069 Q 0000ff p 0): 8.1439% of the labellings reached, 5 bad pairings, closed under 2 symmetries  (1.38e+07 nodes, 1.1 s)
+  longest search 1.2 s
+RESULT bad12: 301 searches, 1 with bad pairings, 5 bad pairings in all; 2.78e+08 nodes  [24s, peak 0.92 GB]
+== part 23 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [15s]
+  case 4473 (C 566900 B 000069 Q 0000ff p 1): 11.7183% of the labellings reached, 4 bad pairings, closed under 2 symmetries  (6.27e+06 nodes, 0.5 s)
+  longest search 2.5 s
+RESULT bad12: 301 searches, 1 with bad pairings, 4 bad pairings in all; 2.38e+08 nodes  [21s, peak 0.91 GB]
+== part 24 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [18s]
+  longest search 0.6 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.46e+08 nodes  [21s, peak 0.92 GB]
+== part 25 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 7 of them set aside for all threads  [14s]
+  longest search 4.3 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.47e+08 nodes  [22s, peak 0.92 GB]
+== part 26 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [19s]
+  case 9776 (C 00aa55 B 001122 Q 0055aa p 0): 18.4556% of the labellings reached, 3 bad pairings, closed under 4 symmetries  (2.67e+06 nodes, 0.2 s)
+  longest search 1.7 s
+RESULT bad12: 301 searches, 1 with bad pairings, 3 bad pairings in all; 2.64e+08 nodes  [23s, peak 0.92 GB]
+== part 27 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 15 of them set aside for all threads  [14s]
+  longest search 2.7 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.49e+08 nodes  [22s, peak 0.91 GB]
+== part 28 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 12 of them set aside for all threads  [18s]
+  longest search 1.5 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.87e+08 nodes  [24s, peak 0.91 GB]
+== part 29 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 11 of them set aside for all threads  [15s]
+  longest search 0.9 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.21e+08 nodes  [20s, peak 0.92 GB]
+== part 30 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 14 of them set aside for all threads  [17s]
+  longest search 1.1 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.49e+08 nodes  [24s, peak 0.92 GB]
+== part 31 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 8 of them set aside for all threads  [24s]
+  case 13031 (C 568241 B 001122 Q 0055aa p 1): 4.2430% of the labellings reached, 3 bad pairings, closed under 1 symmetries  (4.96e+07 nodes, 6.6 s)
+  case 14781 (C 368241 B 001482 Q 0055aa p 1): 2.7412% of the labellings reached, 1799 bad pairings, closed under 2 symmetries  (1.3e+08 nodes, 20.2 s)
+  longest search 20.2 s
+RESULT bad12: 301 searches, 2 with bad pairings, 1802 bad pairings in all; 3.78e+08 nodes  [55s, peak 0.90 GB]
+== part 32 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [28s]
+  longest search 0.7 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.53e+08 nodes  [34s, peak 0.92 GB]
+== part 33 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [23s]
+  case 6233 (C 568241 B 0000aa Q 0055aa p 1): 3.5775% of the labellings reached, 297 bad pairings, closed under 2 symmetries  (6.64e+07 nodes, 10.9 s)
+  longest search 10.9 s
+RESULT bad12: 301 searches, 1 with bad pairings, 297 bad pairings in all; 2.72e+08 nodes  [40s, peak 0.90 GB]
+== part 34 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [29s]
+  longest search 1.8 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.65e+08 nodes  [38s, peak 0.91 GB]
+== part 35 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [17s]
+  case 9235 (C 368241 B 00050a Q 0055aa p 1): 3.2462% of the labellings reached, 18 bad pairings, closed under 1 symmetries  (9.15e+07 nodes, 13.9 s)
+  longest search 13.9 s
+RESULT bad12: 301 searches, 1 with bad pairings, 18 bad pairings in all; 3.22e+08 nodes  [40s, peak 0.92 GB]
+== part 36 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [28s]
+  longest search 1.8 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.42e+08 nodes  [34s, peak 0.92 GB]
+== part 37 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [22s]
+  longest search 1.3 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.01e+08 nodes  [29s, peak 0.91 GB]
+== part 38 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 14 of them set aside for all threads  [29s]
+  case 2788 (C 366900 B 000035 Q 0000ff p 0): 2.8481% of the labellings reached, 327 bad pairings, closed under 1 symmetries  (1.41e+08 nodes, 23.6 s)
+  case 13238 (C 00aa55 B 001482 Q 0055aa p 0): 17.9053% of the labellings reached, 5 bad pairings, closed under 8 symmetries  (2.94e+06 nodes, 0.3 s)
+  longest search 23.7 s
+RESULT bad12: 301 searches, 2 with bad pairings, 332 bad pairings in all; 3.9e+08 nodes  [58s, peak 0.91 GB]
+== part 39 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [21s]
+  case 6039 (C 368241 B 0000aa Q 0055aa p 1): 2.0866% of the labellings reached, 572395 bad pairings, closed under 2 symmetries  (2.53e+08 nodes, 38.7 s)
+  5 of 13 long searches; 572395 bad pairings in 1 searches  [69s, 1.00 GB]
+  longest search 45.5 s
+RESULT bad12: 301 searches, 1 with bad pairings, 572395 bad pairings in all; 4.71e+08 nodes  [74s, peak 1.32 GB]
+== part 40 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 8 of them set aside for all threads  [18s]
+  longest search 1.8 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.51e+08 nodes  [23s, peak 0.91 GB]
+== part 41 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 15 of them set aside for all threads  [34s]
+  longest search 2.9 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.41e+08 nodes  [48s, peak 0.92 GB]
+== part 42 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [29s]
+  case 3392 (C 599600 B 000035 Q 0000ff p 0): 8.8022% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (1.23e+07 nodes, 1.5 s)
+  longest search 1.5 s
+RESULT bad12: 301 searches, 1 with bad pairings, 1 bad pairings in all; 2.67e+08 nodes  [36s, peak 0.93 GB]
+== part 43 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [23s]
+  longest search 0.8 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 1.92e+08 nodes  [28s, peak 0.91 GB]
+== part 44 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 14 of them set aside for all threads  [26s]
+  longest search 1.6 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.45e+08 nodes  [34s, peak 0.91 GB]
+== part 45 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 9 of them set aside for all threads  [21s]
+  longest search 1.4 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.03e+08 nodes  [29s, peak 0.92 GB]
+== part 46 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  case 4496 (C 00aa55 B 0000aa Q 0055aa p 0): 17.0057% of the labellings reached, 6 bad pairings, closed under 8 symmetries  (3.17e+06 nodes, 4.1 s)
+  301 searches, 9 of them set aside for all threads  [29s]
+  longest search 3.2 s
+RESULT bad12: 301 searches, 1 with bad pairings, 6 bad pairings in all; 2.61e+08 nodes  [37s, peak 0.90 GB]
+== part 47 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 11 of them set aside for all threads  [25s]
+  case 12697 (C 368241 B 001122 Q 0055aa p 1): 2.4915% of the labellings reached, 39040 bad pairings, closed under 1 symmetries  (1.59e+08 nodes, 24.5 s)
+  longest search 25.2 s
+RESULT bad12: 301 searches, 1 with bad pairings, 39040 bad pairings in all; 3.77e+08 nodes  [59s, peak 0.93 GB]
+== part 48 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 13 of them set aside for all threads  [29s]
+  longest search 2.3 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.63e+08 nodes  [37s, peak 0.91 GB]
+== part 49 of 50
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.88 GB]
+planted pairings: all found, each once  [1s]
+  301 searches, 10 of them set aside for all threads  [22s]
+  longest search 4.6 s
+RESULT bad12: 301 searches, 0 with bad pairings, 0 bad pairings in all; 2.18e+08 nodes  [32s, peak 0.92 GB]
+all 50 parts done: 50 results,   617245 bad pairings

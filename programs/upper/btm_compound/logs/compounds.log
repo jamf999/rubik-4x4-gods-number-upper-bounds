@@ -1,0 +1,37 @@
+sticker model: 63 block turns and 48 symmetries equal up4.h
+
+1. All 63 block turns with all 24 regrips
+ok    all 29 moves of the old move set stay in the space without a regrip
+ok    33 block turns keep the whole space after a suitable regrip: the 29 and lr, lr', du, du'
+ok    each of them with exactly 8 regrips, which differ by the 8 rotations that keep the F/B axis; even matchings stay even
+      only for special wing matchings (6 turns, not used by the search): B B' bf bf' F' F
+      never, whatever the regrip (24 turns): Ll Ll' l l' r' r rR' rR Dd Dd' d d' u' u uU' uU Bb Bb' b b' f' f fF' fF
+
+2. The new turns are products of two old moves
+ok    lr, then the whole cube turned like R  =  R L', on all 96 stickers; no other regrip does it
+ok          not an old move, whatever the regrip; the block turn itself moves no corner
+ok    lr', then the whole cube turned like R'  =  R' L, on all 96 stickers; no other regrip does it
+ok          not an old move, whatever the regrip; the block turn itself moves no corner
+ok    du, then the whole cube turned like U  =  U D', on all 96 stickers; no other regrip does it
+ok          not an old move, whatever the regrip; the block turn itself moves no corner
+ok    du', then the whole cube turned like U'  =  U' D, on all 96 stickers; no other regrip does it
+ok          not an old move, whatever the regrip; the block turn itself moves no corner
+
+3. All products of moves on one axis: price with 29 moves, with 33 moves, and with any block turns at all
+ok    axis RL: 32 products up to a regrip; none is cheaper with block turns outside the 33.  Number by price: 29 moves  0:1 1:10 2:17 3:4;  33 moves  0:1 1:12 2:19;  any  0:1 1:12 2:19
+ok    axis RL: the two outer half turns together already cost 1 with the old moves (inner double half turn, then a half turn of the cube)
+ok    axis UD: 32 products up to a regrip; none is cheaper with block turns outside the 33.  Number by price: 29 moves  0:1 1:10 2:17 3:4;  33 moves  0:1 1:12 2:19;  any  0:1 1:12 2:19
+ok    axis UD: the two outer half turns together already cost 1 with the old moves (inner double half turn, then a half turn of the cube)
+ok    axis FB: 8 products up to a regrip; none is cheaper with block turns outside the 33.  Number by price: 29 moves  0:1 1:6 2:1;  33 moves  0:1 1:6 2:1;  any  0:1 1:6 2:1
+ok    axis FB: the two outer half turns together already cost 1 with the old moves (inner double half turn, then a half turn of the cube)
+
+4. Random walks on real cubes: each compound is played as one block turn and a regrip
+ok    300 walks, 12000 moves, 4903 of them compounds: the same 96 stickers after the regrip, always inside the space
+ok    600 cubes at the 4 goals and one compound further: reduced and solvable as a 3x3x3 in every frame tried
+
+RESULT compounds: all checks passed
+5. The move tables of merged_stage3_btmc.cpp on real cubes
+ok    1650 state changes of 33 moves (4 of them compounds): 0 differ
+ok    the program starts from the goals of the sticker model: [0, 1678, 115942, 117576]
+
+RESULT compounds: all checks passed

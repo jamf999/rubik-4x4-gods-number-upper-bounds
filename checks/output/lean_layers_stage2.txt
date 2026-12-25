@@ -1,0 +1,3 @@
+ok   stage 2, T47                 [48, 288, 5904, 121216, 2451128]   [11 s]
+ok   stage 2, T28s                [48, 192, 3216, 48672, 738704]   [13 s]
+all layers agree with the logs

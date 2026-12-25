@@ -1,0 +1,7 @@
+all 48 symmetries (24 of them mirrors) are even on the 24 wing places and permute the 36 unit moves
+target (72 states) and entry set (144 states) are closed under the 48 symmetries, both colour exchanges and relabelling all 12 pairs
+every entry state is turned by exactly 4 rotations to: special pair on z with pattern in P12, second pair on y, labelled wings = LOW or HIGH
+legal labellings stay legal: 20,000 random (matching, labelling) pairs moved by unit moves and symmetries
+distance families: invariant under all these maps (3072 column maps, every 16th wing set)
+SYMCHECK PASSED  (3 s, peak 0.16 GB)
+exit 0

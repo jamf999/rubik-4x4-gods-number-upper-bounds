@@ -1,0 +1,11 @@
+equal     stage 3 in OBTM, Rokicki 2015: 17 distances, ours = 4 times theirs
+equal     stage 3 in SSTM, Rokicki 2015: 16 distances, ours = 4 times theirs
+equal     stage 3 in BTM with 29 turns, Rokicki 2015: 16 distances, ours = 4 times theirs
+equal     first stage in OBTM, states, Chen 2015: 13 distances, ours = 4 times theirs
+equal     first stage in OBTM, classes, Kuznetsov 2026 and Seth 2026: 13 distances
+equal     first stage in SSTM, states, Chen 2015: 12 distances, ours = 4 times theirs
+equal     first stage in SSTM, classes, Byun 2026: 12 distances
+equal     stage 2 in OBTM, wing sets reached with 6 moves, Kuznetsov 2026: the six numbers 42942 43712 40386 79482 40386 43712
+equal     stage 2 in OBTM, wing sets reached with 7 moves from every end of stage 1, Kuznetsov 2026: 155174
+          (156350 if the special pair may leave its faces and come back, as in our stage 2)
+all published numbers agree with ours

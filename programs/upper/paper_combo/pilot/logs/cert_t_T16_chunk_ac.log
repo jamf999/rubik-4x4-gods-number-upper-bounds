@@ -1,0 +1,5 @@
+uncovered classes: author 15965, mine 0, common 0 -> DIFFERENT
+certificates: 4000 classes (1795 with odd parity), 243872 words ( 146848 of length 10 97024 of length 11 ); smallest R: 449036 wing sets
+certified by my own search: 4000 of 4000
+of my uncovered classes, not certified: 0
+CERT ALL HOLD  (T = 16)  541.8 s, peak 0.47 GB

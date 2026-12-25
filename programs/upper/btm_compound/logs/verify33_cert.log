@@ -1,0 +1,6 @@
+BTM with compounds: 33 moves, 4 goals, 16 x 4 symmetries, equivariance ok, Burnside: 14999140 rows, 440113212144 classes  (1.7s)
+rows: 14999140 canonical matchings (matches Burnside), 59862 with a symmetry of their own, covering all 239500800  (3.5s)
+res13: 32090243456 of 28165294080000 states (0.1139%)  [4s, 1.43 GB]
+617245 positions, 882760 solutions of 1 + 9 block turns, at most 4 for one position: every one of the 24196004000 variants has a solution that ends within 13 moves
+RESULT: certificate correct  [21s, peak 1.57 GB]
+nice -n 5 ./verify33 $SP/btmc/work cert cert_all.txt bad/bad_all.txt  99.40s user 0.40s system 477% cpu 20.913 total

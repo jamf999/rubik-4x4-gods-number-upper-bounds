@@ -1,0 +1,18 @@
+stage 3 model = stickers on 12000 + 12000 moves and steps (both types)
+  pairings at distance 1: 3  (push, 1 s)
+  pairings at distance 2: 23  (push, 1 s)
+  pairings at distance 3: 210  (push, 1 s)
+  pairings at distance 4: 2011  (push, 1 s)
+  pairings at distance 5: 17428  (push, 1 s)
+  pairings at distance 6: 161131  (push, 1 s)
+  pairings at distance 7: 1346111  (push, 1 s)
+  pairings at distance 8: 10086542  (push, 1 s)
+  pairings at distance 9: 54413712  (push, 2 s)
+  pairings at distance 10: 135846076  (pull, 12 s)
+  pairings at distance 11: 37624840  (pull, 13 s)
+  pairings at distance 12: 2712  (pull, 13 s)
+table of pairings ready, longest distance 12  (14 s)
+type 0: layers 0..6 around the 4 goals equal the published ones (last 8123724); 2100 states searched, all distances right
+type 1: layers 0..5 around the 4 goals equal the published ones (last 582836); 1800 states searched, all distances right
+TEST layers PASSED  (15 s, peak 0.91 GB)
+exit 0

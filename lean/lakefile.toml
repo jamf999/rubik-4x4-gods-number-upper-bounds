@@ -1,0 +1,14 @@
+name = "UpperBounds"
+defaultTargets = ["GodsNumber", "UpperBounds"]
+# these files are ordinary Lean files that import modules of Mathlib; this silences a notice about that
+allowNonModules = true
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+# the cube model of the lower-bound paper; one line is changed, see the README in the main folder
+[[lean_lib]]
+name = "GodsNumber"
+# the upper bounds
+[[lean_lib]]
+name = "UpperBounds"

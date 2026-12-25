@@ -1,0 +1,17 @@
+rows 15582, tables of 1.003 GB, 8 threads
+route p12 within 9
+step 0: goals of a route with limit 9 added: 72 raw states
+step 1 done   (4 s, 2.03 GB)
+step 2 done   (8 s, 2.03 GB)
+step 3 done   (12 s, 2.03 GB)
+step 4 done   (16 s, 2.03 GB)
+step 5 done   (20 s, 2.03 GB)
+step 6 done   (24 s, 2.03 GB)
+step 7 done   (29 s, 2.03 GB)
+step 8 done   (33 s, 2.03 GB)
+step 9 done   (37 s, 2.03 GB)
+covered with pair a alone: 679274364792 raw states; not covered with pair a alone: 645897283008
+classes not covered with pair a: 3364183571; of these covered by switching to pair b or c: 30677621 (5889134880 raw)
+UNCOVERED: 3333505950 classes, 640008148128 raw states   61 s, peak 2.03 GB
+too many classes for a list; only counted
+SCAN DONE

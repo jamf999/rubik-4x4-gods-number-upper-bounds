@@ -1,0 +1,8 @@
+102 places-and-patterns one block turn before the 36 goals of stage 1; 15056 cases; endings of each: 6 (64 with all turns that keep the F/B axis)
+1882 cases to do, 8 threads  [0 s, 0.94 GB]
+cases are in the order of their estimated difficulty  [1 s]
+  108 of 1882 cases; 0 bad pairings in 0 cases  [31 s, 1.00 GB]
+  case 4418 (C 366900 B 000069 Q 0000ff p 0): 2.8498% reached, 1991 bad pairings  (3.97e+09 nodes, 30.4 s)
+  385 of 1882 cases; 1991 bad pairings in 1 cases  [61 s, 1.00 GB]
+  971 of 1882 cases; 1991 bad pairings in 1 cases  [91 s, 1.01 GB]
+RESULT bad: 1882 cases, 1 with bad pairings, 1991 bad pairings in all; 2.52e+10 nodes  [112 s, peak 1.01 GB]

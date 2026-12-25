@@ -1,0 +1,2 @@
+order of the group of the outer turns: 43,252,003,274,489,856,000 = the 3x3x3 cube
+control, with one inner turn added:    54,711,040,793,092,776,444,454,502,400,000

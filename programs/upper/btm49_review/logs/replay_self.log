@@ -1,0 +1,8 @@
+  twisted corner: refused (the twists of the corners do not add up: 150)
+  flipped edge: refused (an odd number of flipped edges: 150)
+  one wing flipped: refused (an edge whose two wings do not match: 150)
+  two edges exchanged: refused (parity of edges and corners differ: 150)
+  two centres exchanged: refused (a face with two centre colours: 150)
+  left and right centres exchanged: refused (the centres are not in the order of the solved cube: 150)
+  one slice turned: refused (a face with two centre colours: 150)
+RESULT replay self: 150 legal cubes accepted, all broken ones refused

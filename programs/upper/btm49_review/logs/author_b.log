@@ -1,0 +1,4 @@
+60000 sampled groups in 59881 rows; row numbers of the author found  [3 s]
+the author's files: 14999140 records, 502361188 slots
+in the sample: 335627 slots at depth 14 by the author, 335627 not within 13 by my data (0.1142% of all; the author's total is 0.1139%)
+RESULT author: 0 slots differ among 294000000  [4 s, peak 0.29 GB]

@@ -1,0 +1,5 @@
+columns 1801800, classes 30472
+ball around the 48 goals, new states at 0..5: 48 192 3216 48672 738704 11870320   1.7 s, 0.53 GB
+0 classes done before, 226 to do, depth 9, 4 threads
+  182 of 226: good 0, bad 182, limit 0; share now 17.157%; 1.28 thread-s per class; 61 s
+PROVE depth 9: 226 classes in this run: good 6, bad 220, limit 0, not started 0; 3.215e+09 nodes, 359 thread-s; 92.7 s, peak 0.56 GB

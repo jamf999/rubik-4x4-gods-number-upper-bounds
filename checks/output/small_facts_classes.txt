@@ -1,0 +1,7 @@
+ok   symmetries that keep the axis B-F: 16
+ok   classes of stage 1 under 192 maps: 6,902,491,710
+ok   classes of start columns under 64 maps: 30,472
+ok   classes of start columns with one of the 12 patterns: 5,856
+ok   pairs (symmetry, exchange of colours) that keep the four goals: 64
+ok   classes of merged stage 3 under the 64 maps: 440,113,212,144
+all as stated

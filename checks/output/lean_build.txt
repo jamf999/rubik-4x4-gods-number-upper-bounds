@@ -1,0 +1,6 @@
+clean build: 58 s; own memory of all processes 3.75 GB, with mapped files 6.76 GB; exit code 0
+Cube4.btm_le_49: propext, Classical.choice, Cube4.btm_stage1, Cube4.btm_stage3, Cube4.cube3_diameter, Quot.sound
+Cube4.obtm_le_54: propext, Classical.choice, Cube4.cube3_diameter, Cube4.obtm_columns, Cube4.obtm_stage1, Cube4.obtm_stage3, Quot.sound
+Cube4.sstm_le_51: propext, Classical.choice, Cube4.cube3_diameter, Cube4.sstm_columns7, Cube4.sstm_stage1, Cube4.sstm_stage3, Quot.sound
+Cube4.btm_le_49_second: propext, Classical.choice, Cube4.btm2_last_move, Cube4.btm2_stage1, Cube4.btm2_stage2, Cube4.btm_stage3, Cube4.cube3_diameter, Quot.sound
+no errors and no warnings

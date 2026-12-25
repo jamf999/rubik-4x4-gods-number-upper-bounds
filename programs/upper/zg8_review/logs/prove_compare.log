@@ -1,0 +1,10 @@
+class 27355, share 60.32%: result 0 in both, 689312 nodes in both; 0.31 s, fast 0.16 s; depth 4..12: 34908 0 0 0 0 0 0 0 0
+class 29876, share 41.45%: result 0 in both, 2500185 nodes in both; 0.78 s, fast 0.44 s; depth 4..12: 155632 1 0 0 0 0 0 0 0
+class 21459, share 28.62%: result 0 in both, 11427766 nodes in both; 1.49 s, fast 0.65 s; depth 4..12: 156009 686303 0 0 0 0 0 0 0
+class 13958, share 19.88%: result 0 in both, 32943516 nodes in both; 2.91 s, fast 1.05 s; depth 4..12: 156009 2339874 1757 0 0 0 0 0 0
+class 13372, share 15.04%: result 0 in both, 53133592 nodes in both; 3.36 s, fast 1.48 s; depth 4..12: 156009 2340135 1836910 0 0 0 0 0 0
+class 20038, share 21.29%: result 0 in both, 32880065 nodes in both; 2.87 s, fast 1.10 s; depth 4..12: 156009 2336479 1 0 0 0 0 0 0
+class 30471, share 59.30%: result 1 in both, 92289 nodes in both; 0.08 s, fast 0.03 s; depth 4..12: 628 1 1 1 1 1 1 1 1
+class 29890, share 19.04%: result 1 in both, 5279948 nodes in both; 0.45 s, fast 0.15 s; depth 4..12: 23401 351007 30950 62 1 1 1 1 1
+planted in the good ones of these classes: 18 random pairings (608 legal labellings within 8 on average, declared unreached): all found
+PROVE COMPARE PASSED (13 s, peak 0.47 GB)

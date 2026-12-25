@@ -1,0 +1,68 @@
+### start 1: stop=2 (one left-over step finishes, then the program ends after the second block)
+BTM, 33 moves of cost 1, A = 4, L = 8, folder $TMPDIR/def/t9, free disk 36.9 GB
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  6.7 s
+layer  2:                228   (S_2 244, stored 18, 0.17 GB)  13.4 s
+layer  3:               2992   (S_3 3236, stored 132, 0.17 GB)  20.4 s
+layer  4:              41320   (S_4 44556, stored 1050, 0.09 GB)  27.1 s
+layer 4: 1050 states up to symmetry, 0.09 GB in memory; S_3: 132, 0.17 GB; footprint 0.60 GB, 28 s
+mode cover
+cover: 3 of 488 blocks, 0.3 % of the work of all blocks
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 3 under U/D, 0 under F/B
+pass 1 block 482: 16 rows (4/4 pushed, 2 final)  literal 0.1 derive 0.0 union 0.5 push 0.3 close 0.0 lists 2.8  = 3.7 s; 0.00e9 pushed, 0.00e9/s; 119824644 in, 29956932 out; mem 0.91 GB, disk 36.9 GB
+part 0: 2 classes, 89869227 states left over (0.02 GB, budget 0.30 GB)
+   31 of 31 rows of S_6, 89868103 states left, rows 1 s, tests 62 s (55.51e9), footprint 1.34 GB
+part 0 done, 64 s, 0.00e9 pushed, 55.51e9 tests
+pass 1 block 483: 16 rows (4/4 pushed, 2 final)  literal 0.1 derive 0.0 union 0.5 push 0.3 close 0.0 lists 3.1  = 4.1 s; 0.00e9 pushed, 0.00e9/s; 119824508 in, 29956934 out; mem 1.23 GB, disk 36.8 GB
+stopped after 2 blocks
+exit 0
+### start 2: killed with SIGKILL in the middle of a left-over step
+exit 137 of the killed run
+BTM, 33 moves of cost 1, A = 4, L = 8, folder $TMPDIR/def/t9, free disk 36.8 GB
+journal: 52 lines, 3 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  8.4 s
+layer  2:                228   (S_2 244, stored 18, 0.17 GB)  17.2 s
+layer  3:               2992   (S_3 3236, stored 132, 0.17 GB)  26.0 s
+layer  4:              41320   (S_4 44556, stored 1050, 0.09 GB)  34.9 s
+layer 4: 1050 states up to symmetry, 0.09 GB in memory; S_3: 132, 0.17 GB; footprint 0.60 GB, 35 s
+mode cover
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 1 under U/D, 0 under F/B
+pass 1 block 487:  8 rows (6/6 pushed, 2 final)  literal 0.3 derive 0.0 union 0.8 push 0.5 close 0.1 lists 3.0  = 4.8 s; 0.00e9 pushed, 0.00e9/s; 119823619 in, 0 out; mem 1.05 GB, disk 36.8 GB
+part 1: 4 classes, 209692715 states left over (0.06 GB, budget 0.30 GB)
+### start 3: to the end
+BTM, 33 moves of cost 1, A = 4, L = 8, folder $TMPDIR/def/t9, free disk 36.8 GB
+journal: 86 lines, 4 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  9.4 s
+layer  2:                228   (S_2 244, stored 18, 0.17 GB)  20.8 s
+layer  3:               2992   (S_3 3236, stored 132, 0.17 GB)  32.2 s
+layer  4:              41320   (S_4 44556, stored 1050, 0.09 GB)  43.6 s
+layer 4: 1050 states up to symmetry, 0.09 GB in memory; S_3: 132, 0.17 GB; footprint 0.60 GB, 44 s
+mode cover
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 0 under U/D, 0 under F/B
+part 1: 4 classes, 209692715 states left over (0.06 GB, budget 0.30 GB)
+   46 of 46 rows of S_6, 209688946 states left, rows 2 s, tests 167 s (128.96e9), footprint 1.16 GB
+part 1 done, 170 s, 0.00e9 pushed, 128.96e9 tests
+counts of 14 classes agree over 14 evaluations
+test run finished, 215 s, peak memory 1.31 GB
+exit 0
+### comparison with the uninterrupted run
+u_2512.bin: identical
+u_2513.bin: identical
+u_2514.bin: identical
+u_2515.bin: identical
+u_2518.bin: identical
+u_2519.bin: identical
+cover.txt
+journal.txt
+probes.txt
+u_2512.bin
+u_2513.bin
+u_2514.bin
+u_2515.bin
+u_2518.bin
+u_2519.bin

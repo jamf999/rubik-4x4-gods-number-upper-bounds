@@ -1,0 +1,7 @@
+BTM stage 1, goal 'p12': 36 goal states; layers over (spots, split): 36 102 2676 51468 840912 10092432 35022768 5472384 192 | total 51482970, fixed pair max 8  (2 s)
+   per 8-set: worst split 0 0 0 0 75 5238 364602 365460 96 0 0 0 | any pattern 3 6 210 3576 49326 334302 340776 7272 0 0 0 0
+free colour pair, all colourings: min over the pairs of the pattern goal: 4:482319 5:33097982 6:1303778662 7:240226332 | total 1577585295
+free colour pair, all colourings: any pattern: 0:19303 1:38604 2:1349462 3:22699808 4:283902858 5:1066796548 6:202769192 7:9520  (5 s)
+witness: every pair needs at least 7 to reach any axis: 03052d 701a12 8ce0c0 (7 7 7)
+RESULT BTM stage 1 goal 'p12', free colour pair: maximum 7
+done, 5 s, peak 0.17 GB

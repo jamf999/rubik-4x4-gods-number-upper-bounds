@@ -1,0 +1,30 @@
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 0 (pattern 0f0000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 29717353 23997674 1411 17 0 0 0  (558 s)
+RESULT even depth 7: 0 with a bad matching  (558 s, peak 0.46 GB)
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 4 (pattern 330000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 8058946 49992 0 0 0 0 0  (255 s)
+RESULT even depth 7: 0 with a bad matching  (256 s, peak 0.46 GB)
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 8 (pattern 3c0000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 17590083 939666 31 0 0 0 0  (339 s)
+RESULT even depth 7: 0 with a bad matching  (339 s, peak 0.46 GB)
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 12 (pattern 550000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 11257089 88881 0 0 0 0 0  (281 s)
+RESULT even depth 7: 0 with a bad matching  (281 s, peak 0.46 GB)
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 16 (pattern 5a0000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 20174575 1098643 16 0 0 0 0  (353 s)
+RESULT even depth 7: 0 with a bad matching  (354 s, peak 0.46 GB)
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 20 (pattern 660000, b on y, parity 0), depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2280948 106242 16 0 0 0 0 0  (123 s)
+RESULT even depth 7: 0 with a bad matching  (123 s, peak 0.46 GB)

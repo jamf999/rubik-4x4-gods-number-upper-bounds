@@ -1,0 +1,12 @@
+stage 1, depth 0: 36 states  [0 s]
+stage 1, depth 1: 102 states  [0 s]
+stage 1, depth 2: 2676 states  [0 s]
+stage 1, depth 3: 51468 states  [0 s]
+stage 1, depth 4: 840912 states  [0 s]
+stage 1, depth 5: 10092432 states  [3 s]
+stage 1, depth 6: 35022768 states  [12 s]
+stage 1, depth 7: 5472384 states  [13 s]
+stage 1, depth 8: 192 states  [13 s]
+one pair of colours needs at most 8 moves; 192 states with 96 different sets Q need more than 7
+two pairs of colours can need more than 7 at once in 1344 ways, all three in 0
+RESULT examples dist: the best of the three pairs is always within 7 moves  [13 s]

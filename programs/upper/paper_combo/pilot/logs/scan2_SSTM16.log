@@ -1,0 +1,21 @@
+scan2 SSTM scan: stages 1+2 <= 16; route 0 ours T1 <= 5; route 1 p12 stage1p_sstm51_p12/le9; route 2 zeta stage1p_sstm51_zeta/le5; route 3 zg stage1p_sstm51_zg10/le6 good $CUBE_DATA/pilot_s2z_sstm/good_SSTM_ext_10.bits; route 4 zg stage1p_sstm_zg9/le7 good $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits; 6 threads
+loaded 4 snapshots, split snapshot; candidates expected 3364183571 classes (raw 645897283008)  (2s, 4.48 GB)
+candidates (p12 d > 9): 3364183571 classes, raw 645897283008; expected from layers.txt 3364183571, raw 645897283008: EQUAL; non-canonical slots skipped 116420190
+  candidates                            3364183571 classes  raw      645897283008   (within le10: 3312563294, beyond: 51620277)
+  A covered                             3348172622 classes  raw      642823835904   (within le10: 3297381458, beyond: 50791164)
+  B for all 70 splits (A fails)           15431983 classes  raw        2962379808   (within le10: 14675231, beyond: 756752)
+  C for all 70 splits (A, B fail)           563001 classes  raw         108021216   (within le10: 495802, beyond: 67199)
+  UNCOVERED                                  15965 classes  raw           3046080   (within le10: 10803, beyond: 5162)
+  uncovered without switching             16010949 classes  raw        3073447104   (within le10: 15181836, beyond: 829113)
+  uncovered without route 0                  15965 classes  raw           3046080   (within le10: 10803, beyond: 5162)
+  uncovered without route 1                  15991 classes  raw           3051072   (within le10: 10823, beyond: 5168)
+  uncovered without route 2                  15965 classes  raw           3046080   (within le10: 10803, beyond: 5162)
+  uncovered without route 3                  16021 classes  raw           3056832   (within le10: 10829, beyond: 5192)
+  uncovered without route 4              239932585 classes  raw       46064035008   (within le10: 224786861, beyond: 15145724)
+  A covered first by route 0 (ours): 87105521 classes
+  A covered first by route 1 (p12/stage1p_sstm51_p12/le9): 0 classes
+  A covered first by route 2 (zeta/stage1p_sstm51_zeta/le5): 365118279 classes
+  A covered first by route 3 (zg/stage1p_sstm51_zg10/le6): 1811283831 classes
+  A covered first by route 4 (zg/stage1p_sstm_zg9/le7): 1084664991 classes
+UNCOVERED SSTM stages 1+2 <= 16: 15965 classes, raw 3046080 = 0.000230% of all 1325171647800 raw stage-1' states
+wrote $CUBE_DATA/sstm51_scan/uncovered16.bin (15965 classes)  (552s, 4.48 GB)

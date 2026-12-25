@@ -1,0 +1,22 @@
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (0.5 s, 0.65 GB)
+18 states read and built as sticker cubes
+D98_0 expected 15 found >14  (286887260 sequences tried) ok
+D357_1 expected 15 found >14  (158688872 sequences tried) ok
+D612_2 expected 15 found >14  (266898716 sequences tried) ok
+D931_3 expected 15 found >14  (245023316 sequences tried) ok
+D1117_4 expected 15 found >14  (260570668 sequences tried) ok
+D1258_5 expected 15 found >14  (290528556 sequences tried) ok
+D1432_6 expected 15 found >14  (104518676 sequences tried) ok
+D1575_7 expected 15 found >14  (57444208 sequences tried) ok
+D1672_8 expected 15 found >14  (136030080 sequences tried) ok
+D1934_9 expected 15 found >14  (260788292 sequences tried) ok
+D2205_10 expected 15 found >14  (202425372 sequences tried) ok
+D2408_11 expected 15 found >14  (147619788 sequences tried) ok
+T56_0 expected >14 found >14  (273814732 sequences tried) ok
+T2264_1 expected >14 found >14  (274792620 sequences tried) ok
+T286_2 expected >14 found >14  (149156424 sequences tried) ok
+T1052_3 expected >14 found >14  (305292076 sequences tried) ok
+T1709_4 expected >14 found >14  (297719308 sequences tried) ok
+T2510_5 expected >14 found >14  (292926684 sequences tried) ok
+18 states: 18 as expected, 0 not; 18 of them proved to be farther than 14  (38.7 s, 0.65 GB)
+THREADS=4 LG=26 nice -n 5 $SP/bin/plain dist 0 7 7 $SP/sstm_deep.txt  113.36s user 0.74s system 294% cpu 38.701 total

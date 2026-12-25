@@ -1,0 +1,12 @@
+pair A on an axis, 8-sets by distance: 3 6 210 3576 49326 334302 340776 7272
+4000000 random states, no table; none needs more than 7 turns; 400000 images under symmetries: same distance
+  0:        3   expected         2.9
+  1:       10   expected        16.3
+  2:      400   expected       395.0
+  3:     7882   expected      7939.9
+  4:   130130   expected    130286.3
+  5:  1303154   expected   1301851.9
+  6:  2429034   expected   2430150.8
+  7:   129387   expected    129357.1
+chi square 2.43 with 5 degrees of freedom (distances 0 to 2 taken together)
+IDA RANDOM PASSED (60 s)

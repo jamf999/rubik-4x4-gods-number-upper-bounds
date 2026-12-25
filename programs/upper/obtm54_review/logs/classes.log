@@ -1,0 +1,8 @@
+own list: 17470 classes, raw 3340416, 9399 of odd parity
+author's list: 17470 numbers (15582 rows of canonical 8-sets), 17470 different classes, 17470 of them in the own list
+DEEPEST LAYER: both lists are the same set of classes
+ROUTE SWITCH: covered by the special pair 9576, else by another pair for every split 7130 (exactly one other pair works 1574, both work 5556), left 764 classes (raw 146688)
+  for information, with T1 <= 7 as the only alternative route: 9576 by the special pair, 400 by another pair, 7494 left
+author's uncovered list: 764 lines, 764 classes; equal to the own list: YES
+CLASSES PASSED  (1 s, peak 0.09 GB)
+exit 0

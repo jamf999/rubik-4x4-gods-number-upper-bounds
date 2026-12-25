@@ -1,0 +1,46 @@
+OBTM, k = 7: goal set G' has 144 states (merge12's 72 and their complements); 192 symmetries  (0.5s)
+  layer 0: 8 classes (8 with centres in target)   [0s, 0.11 GB, hash load 0.00]
+  layer 1: 20 classes (2 with centres in target)   [0s, 0.11 GB, hash load 0.00]
+  layer 2: 124 classes (14 with centres in target)   [0s, 0.11 GB, hash load 0.00]
+  layer 3: 1468 classes (104 with centres in target)   [0s, 0.11 GB, hash load 0.00]
+  layer 4: 23396 classes (722 with centres in target)   [0s, 0.11 GB, hash load 0.01]
+  layer 6 (on the fly, from layer 4 by cost-2 moves): 426932 states visited, 1938 with centres in target; 66488 of their cost-1 children (layer <= 7) with centres in target   [1s]
+  layer 5: 417304 classes (4291 with centres in target)   [1s, 0.13 GB, hash load 0.11]
+  layer 6 (on the fly, from layer 5 by cost-1 moves): 12675240 states visited, 66433 with centres in target; 1824264 of their cost-1 children (layer <= 7) with centres in target   [5s]
+  layer 7 (not stored, from layer 5 by cost-2 moves): 78541 children with centres in target   [5s]
+
+Family F_6 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 0, max 159092 wing sets  (0.000% - 5.883% of 2,704,156)
+  b = U/D, par = 0: intersection over the 12 patterns 54228 wing sets = 27114 cuts; union 258444
+  b = U/D, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  b = R/L, par = 0: intersection over the 12 patterns 54228 wing sets = 27114 cuts; union 258444
+  b = R/L, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 54228 wing sets = 27114 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 0 wing sets = 0 cuts
+  fewest unreached wing sets in a column: 2545064 (the pigeonhole test needs < 2,048)
+
+Family F_7 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 8, max 880932 wing sets  (0.000% - 32.577% of 2,704,156)
+  b = U/D, par = 0: intersection over the 12 patterns 312700 wing sets = 156350 cuts; union 1154104
+  b = U/D, par = 1: intersection over the 12 patterns 8 wing sets = 4 cuts; union 76
+  b = R/L, par = 0: intersection over the 12 patterns 312700 wing sets = 156350 cuts; union 1154104
+  b = R/L, par = 1: intersection over the 12 patterns 8 wing sets = 4 cuts; union 76
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 312700 wing sets = 156350 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 8 wing sets = 4 cuts
+  fewest unreached wing sets in a column: 1823224 (the pigeonhole test needs < 2,048)
+(5s, 0.13 GB)
+
+B_7 search: 11 distinct columns of 48
+B_7 search (400 s per column): 5 columns with a bad matching, 6 with none (search complete), 0 undecided (time limit)
+  column pattern 1 b U/D par 1: bad matching 0-12 1-13 2-14 3-15 4-16 5-17 6-18 7-19 8-20 9-21 10-23 11-22
+  column pattern 0 b U/D par 1: bad matching 0-12 1-13 2-14 3-15 4-16 5-17 6-18 7-19 8-20 9-21 10-23 11-22
+  column pattern 2 b U/D par 1: bad matching 0-12 1-13 2-14 3-15 4-16 5-17 6-18 7-19 8-20 9-21 10-23 11-22
+  column pattern 5 b U/D par 0: no bad matching (complete search) after 12.0 s, 3370569 nodes
+  column pattern 1 b U/D par 0: no bad matching (complete search) after 42.2 s, 11030064 nodes
+  column pattern 4 b U/D par 0: no bad matching (complete search) after 48.0 s, 12587203 nodes
+  column pattern 3 b U/D par 0: no bad matching (complete search) after 48.5 s, 12554526 nodes
+  column pattern 2 b U/D par 0: no bad matching (complete search) after 61.8 s, 15990694 nodes
+  column pattern 0 b U/D par 0: no bad matching (complete search) after 126.2 s, 30236199 nodes
+  common even-parity family (intersection of the 24 even columns): no bad matching (complete search) after 150.3 s
+(282s, 0.13 GB)
+exit 0

@@ -1,0 +1,12 @@
+BTM with compounds: 33 moves, 4 goals, 16 x 4 symmetries, equivariance ok, Burnside: 14999140 rows, 440113212144 classes  (1.6s)
+rows: 14999140 canonical matchings (matches Burnside), 59862 with a symmetry of their own, covering all 239500800  (3.0s)
+res13: 32090243456 of 28165294080000 states (0.1139%)  [3s, 1.44 GB]
+  half turn of the F/B layers 0    joins 1255993200 states at depth 14 to another one (3.914%)
+  half turn of the F/B layers 0-1  joins 852870688 states at depth 14 to another one (2.658%)
+  half turn of the F/B layers 1    joins 908850560 states at depth 14 to another one (2.832%)
+  half turn of the F/B layers 1-2  joins 1737076576 states at depth 14 to another one (5.413%)
+  half turn of the F/B layers 2    joins 908850560 states at depth 14 to another one (2.832%)
+  half turn of the F/B layers 2-3  joins 852870688 states at depth 14 to another one (2.658%)
+  half turn of the F/B layers 3    joins 1255993200 states at depth 14 to another one (3.914%)
+  number of the 7 half turns that lead to another state at depth 14:  0: 81.754%  1: 13.513%  2: 3.709%  3: 0.839%  4: 0.157%  5: 0.025%  6: 0.003%  7: 0.000%
+FAIL: the last-move trick at the end of stage 2 does not save a move  [20s, peak 1.44 GB]

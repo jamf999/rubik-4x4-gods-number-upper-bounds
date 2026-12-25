@@ -1,0 +1,15 @@
+== part 0
+table: 26977241 classes within 8 moves of the goals  [6 s, 1.50 GB]
+120 states: 10(x1) 11(x3) 12(x27) 13(x29) 14(x60);  claims that are wrong: 0  [35 s, 1.84 GB]
+== part A
+table: 26977241 classes within 8 moves of the goals  [9 s, 1.50 GB]
+300 states: 10(x1) 11(x24) 12(x155) 13(x119) 14(x1);  claims that are wrong: 0  [21 s, 1.57 GB]
+== part B
+table: 26977241 classes within 8 moves of the goals  [10 s, 1.50 GB]
+500 states: 9(x2) 10(x17) 11(x60) 12(x250) 13(x171);  claims that are wrong: 0  [24 s, 1.52 GB]
+== part C
+table: 26977241 classes within 8 moves of the goals  [9 s, 1.49 GB]
+490 states: 9(x1) 10(x12) 11(x50) 12(x247) 13(x180);  claims that are wrong: 0  [25 s, 1.51 GB]
+== part D
+table: 26977241 classes within 8 moves of the goals  [9 s, 1.50 GB]
+120 states: 14(x120);  claims that are wrong: 0  [76 s, 1.86 GB]

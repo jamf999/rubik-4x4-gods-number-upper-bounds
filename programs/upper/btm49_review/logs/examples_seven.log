@@ -1,0 +1,5 @@
+tables ready  [14 s, 1.15 GB]
+  stage 1: 7, stage 2: 7: 1 cubes
+  stage 1: 7, stage 2: 8: 59 cubes
+  all three pairs of colours need 7 in 60 of them
+RESULT examples seven: 60 cubes  [16 s, peak 1.15 GB]

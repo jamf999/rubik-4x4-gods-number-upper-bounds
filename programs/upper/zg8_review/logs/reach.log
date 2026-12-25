@@ -1,0 +1,15 @@
+30472 column classes, 1801800 raw columns
+  stage 2 ball: distance 1, 288 raw states  (0 s, 0.01 GB)
+  stage 2 ball: distance 2, 5904 raw states  (0 s, 0.01 GB)
+  stage 2 ball: distance 3, 121216 raw states  (0 s, 0.01 GB)
+  stage 2 ball: distance 4, 2451128 raw states  (0 s, 0.14 GB)
+  stage 2 ball: distance 5, 53997944 raw states  (5 s, 1.32 GB)
+raw layers 0..5 equal the author's: 48 288 5,904 121,216 2,451,128 53,997,944
+ball stored: 1.55 GB
+words of at most 3 moves: 56590 different products, 37213 up to a symmetry at the end; of at most 2: 1273  (6 s, 1.76 GB)
+self-tests on 24 random columns: all words = words up to symmetry; closed under the complement of S; one move + (within 7) = within 8  (7 s)
+within 8 moves: 414403404712 raw states in all (author: 414403404712), 143840297360 of them start states with one of the 12 patterns (author: 17.221027%, mine 17.221027%)  (347 s, 1.35 GB)
+author's class file: 6196 classes (6125 covered, 65 bad, 6 undecided); the number of sets within 8 is the same in all 6196 (largest rounding 0.014)
+author's good table: 315612 entries = exactly the columns of the 6125 covered classes; bad, undecided and untested classes (24347) are not in it
+shares of the covered classes: 14.8025% to 99.1466%
+REACH PASSED (347 s, peak 1.79 GB)

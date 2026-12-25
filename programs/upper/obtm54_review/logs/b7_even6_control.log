@@ -1,0 +1,17 @@
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+6 different sets among the 24 columns: { 0 2 44 46 } { 4 6 40 42 } { 8 10 36 38 } { 12 14 32 34 } { 16 18 28 30 } { 20 22 24 26 }
+column 0 (pattern 0f0000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 3 3 16 200 2572 28264 20076 1296 614 2 1  (0 s)
+   e.g. 0-1 2-5 3-4 6-11 7-10 8-9 12-17 13-16 14-23 15-22 18-21 19-20   direct recount: 2048 legal labellings, 2048 of them not reached
+column 4 (pattern 330000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 3 3 38 537 6962 75515 28344 341 128 4 1  (0 s)
+   e.g. 0-1 2-5 3-4 6-16 7-17 8-14 9-15 10-12 11-13 18-21 19-20 22-23   direct recount: 2048 legal labellings, 2048 of them not reached
+column 8 (pattern 3c0000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 3 3 15 200 2568 28215 39572 2222 995 2 1  (0 s)
+   e.g. 0-1 2-5 3-4 6-11 7-10 8-9 12-17 13-16 14-23 15-22 18-21 19-20   direct recount: 2048 legal labellings, 2048 of them not reached
+column 12 (pattern 550000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 3 14 211 3137 40767 448331 225587 2526 884 4 1  (2 s)
+   e.g. 0-1 2-3 4-9 5-8 6-20 7-21 10-17 11-16 12-18 13-19 14-23 15-22   direct recount: 2048 legal labellings, 2048 of them not reached
+column 16 (pattern 5a0000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 3 3 17 224 2895 31832 22363 1528 443 2 1  (0 s)
+   e.g. 0-1 2-5 3-4 6-11 7-10 8-9 12-17 13-16 14-23 15-22 18-21 19-20   direct recount: 2048 legal labellings, 2048 of them not reached
+column 20 (pattern 660000, b on y, parity 0), depth 6: 1 bad matchings (stopped); nodes by pairs placed: 23 6 76 1264 18930 246063 2173766 12787 43 22 3 1  (6 s)
+   e.g. 0-1 2-8 3-9 4-10 5-11 6-7 12-18 13-19 14-20 15-21 16-22 17-23   direct recount: 2048 legal labellings, 2048 of them not reached
+RESULT even depth 6: 6 with a bad matching  (9 s, peak 0.47 GB)
+exit 0

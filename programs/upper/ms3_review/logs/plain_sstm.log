@@ -1,0 +1,20 @@
+compact moves equal the sticker turns on 2400 steps of random walks
+metric 0, 29 turns, all turns at their costs
+layer 0 4
+layer 1 12  (0.0 s, 0.00 GB)
+layer 2 160  (0.0 s, 0.01 GB)
+layer 3 1676  (0.0 s, 0.03 GB)
+layer 4 18660  (0.0 s, 0.29 GB)
+layer 5 211448  (0.1 s, 1.05 GB)
+layer 6 2382216  (0.1 s, 1.15 GB)
+layer 7 27315600  (0.3 s, 1.15 GB)
+metric 0, 29 turns, only the turns of cost 1
+layer 0 4
+layer 1 12  (0.0 s, 0.07 GB)
+layer 2 160  (0.0 s, 0.08 GB)
+layer 3 1676  (0.0 s, 0.10 GB)
+layer 4 18660  (0.0 s, 0.36 GB)
+layer 5 211448  (0.0 s, 1.12 GB)
+layer 6 2382216  (0.1 s, 1.16 GB)
+layer 7 27315600  (0.3 s, 1.16 GB)
+nice -n 5 $SP/bin/plain bfs 0 7  3.32s user 0.28s system 433% cpu 0.831 total

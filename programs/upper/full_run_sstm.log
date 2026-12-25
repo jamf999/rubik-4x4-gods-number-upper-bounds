@@ -1,0 +1,89 @@
+Full SSTM search with merged_stage3.cpp on 2026-12-23, one uninterrupted run:  MS3_SAVE=10 MS3_KEEP=1 ./merged_stage3 0
+
+metric 0: 20 moves, 4 goals, 16 x 4 symmetries, equivariance ok, Burnside: 14999140 rows, 440113212144 classes  (2.0s)
+moves distinct up to whole-cube rotation: 20 of 20; all column tables verified  (3.0s)
+rows: 14999140 canonical matchings (matches Burnside), 59862 with a symmetry of their own, covering all 239500800  (5.8s)
+depth  0:                 4 states   within:                 4 (0.000000%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  1:                12 states   within:                16 (0.000000%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  2:               160 states   within:               176 (0.000000%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  3:              1676 states   within:              1852 (0.000000%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  4:             18660 states   within:             20512 (0.000000%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  5:            211448 states   within:            231960 (0.000001%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  6:           2382216 states   within:           2614176 (0.000009%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  7:          27315600 states   within:          29929776 (0.000106%)   hash search, matches the known value  [9s, 0.75 GB]
+depth  8:         314794288 states   within:         344724064 (0.001224%)   hash search, matches the known value  [9s, 0.80 GB]
+hash search: 5445548 classes within depth 8, converted to rows  (10s)
+row-wise search from the goals: same set at depth 8, byte for byte  (33s)
+axis UD: blocks of 32 rows, 8 + 19 + 4 pulls inside, 2851 row loads per row; 4662 three-move elements in all
+axis FB: blocks of 8 rows, 4 + 3 + 0 pulls inside, 3623 row loads per row; 4662 three-move elements in all
+depth  9:        3560966264 states   within:        3905690328 (0.013867%)   row-wise  [37s, 0.72 GB]
+block method = literal quadruple pull on 80 whole rows (40 with symmetry), depths 9..12  (39s)
+depth 10:       38598242136 states   within:       42503932464 (0.150909%)   row-wise  [46s, 1.88 GB]
+S_10 occupies 1.06 GB
+block method = literal quadruple pull on 200 whole rows (0 with symmetry), depths 11..14  (52s)
+  mean fill  S_10 0.1440%  S_11 1.560%  S_12 12.996%  S_13 62.765%  S_14 99.861%;  uncovered after UD 2.756%, +RL 0.416%, +FB 0.1394% (rows 0.0000% .. 2.677%)
+  block method 1186.5 us per row of S_13 (thread time), literal pull 219.6 ms per row of S_14
+block method = literal quadruple pull on 40 whole rows (40 with symmetry), depths 11..14  (56s)
+forecast from 2000 random rows: uncovered after one axis 2.44% (532 bytes), two axes 0.352% (113 bytes), all three 0.1299% (52 +- 2 bytes: 0.8 GB for all rows)
+  speed: 7537 rows/s along UD or RL, 8279 along FB, so about 97 min for step B
+UD/RL blocks: 987922  (76s)
+FB blocks: 1947418  (77s)
+temporary files in $MS3_DIR: 2.8 GB at worst, 39.1 GB free
+  pass 1:   4/256  rows finished 115359  mean uncovered 0.03% after one axis, 0.00% after two  disk 0.0 GB now, 0.1 GB at worst, 39 GB free  151s, about 9514s left  [1.88 GB]
+  pass 1:  16/256  rows finished 505904  mean uncovered 0.13% after one axis, 0.01% after two  disk 0.0 GB now, 0.3 GB at worst, 39 GB free  379s, about 5681s left  [1.94 GB]
+  pass 1:  32/256  rows finished 892907  mean uncovered 0.68% after one axis, 0.04% after two  disk 0.4 GB now, 0.9 GB at worst, 39 GB free  517s, about 3618s left  [2.04 GB]
+  saved: pass 1, 40 ranges done  (0.1s)
+  pass 1:  48/256  rows finished 1310730  mean uncovered 1.16% after one axis, 0.08% after two  disk 1.0 GB now, 1.3 GB at worst, 38 GB free  751s, about 3254s left  [2.10 GB]
+  pass 1:  64/256  rows finished 1807145  mean uncovered 1.43% after one axis, 0.11% after two  disk 1.7 GB now, 1.6 GB at worst, 37 GB free  1014s, about 3041s left  [2.11 GB]
+  saved: pass 1, 79 ranges done  (0.2s)
+  pass 1:  80/256  rows finished 2558133  mean uncovered 1.50% after one axis, 0.12% after two  disk 1.9 GB now, 1.7 GB at worst, 37 GB free  1241s, about 2730s left  [2.12 GB]
+  pass 1:  96/256  rows finished 3448855  mean uncovered 1.54% after one axis, 0.14% after two  disk 2.4 GB now, 1.8 GB at worst, 36 GB free  1470s, about 2450s left  [2.13 GB]
+  pass 1: 112/256  rows finished 4576356  mean uncovered 1.56% after one axis, 0.15% after two  disk 2.8 GB now, 1.8 GB at worst, 36 GB free  1650s, about 2122s left  [2.14 GB]
+  saved: pass 1, 122 ranges done  (0.2s)
+  pass 1: 128/256  rows finished 5769957  mean uncovered 1.61% after one axis, 0.16% after two  disk 2.2 GB now, 1.8 GB at worst, 37 GB free  1894s, about 1894s left  [2.14 GB]
+  pass 1: 144/256  rows finished 6649806  mean uncovered 1.74% after one axis, 0.17% after two  disk 2.9 GB now, 2.0 GB at worst, 36 GB free  2096s, about 1630s left  [2.14 GB]
+  pass 1: 160/256  rows finished 7638064  mean uncovered 1.85% after one axis, 0.19% after two  disk 3.6 GB now, 2.1 GB at worst, 35 GB free  2292s, about 1375s left  [2.14 GB]
+  saved: pass 1, 172 ranges done  (0.3s)
+  pass 1: 176/256  rows finished 8757555  mean uncovered 1.94% after one axis, 0.20% after two  disk 2.9 GB now, 2.1 GB at worst, 36 GB free  2454s, about 1115s left  [2.14 GB]
+  pass 1: 192/256  rows finished 10172205  mean uncovered 1.94% after one axis, 0.20% after two  disk 3.2 GB now, 1.8 GB at worst, 35 GB free  2634s, about 878s left  [2.14 GB]
+  pass 1: 208/256  rows finished 11085640  mean uncovered 2.11% after one axis, 0.24% after two  disk 4.1 GB now, 2.0 GB at worst, 35 GB free  2809s, about 648s left  [2.15 GB]
+  saved: pass 1, 218 ranges done  (0.4s)
+  pass 1: 224/256  rows finished 12166713  mean uncovered 2.26% after one axis, 0.29% after two  disk 3.1 GB now, 2.1 GB at worst, 32 GB free  2989s, about 427s left  [2.06 GB]
+  pass 1: 240/256  rows finished 13458525  mean uncovered 2.32% after one axis, 0.32% after two  disk 3.7 GB now, 2.0 GB at worst, 34 GB free  3179s, about 212s left  [1.96 GB]
+  saved: pass 1, 249 ranges done  (0.3s)
+  pass 1: 256/256  rows finished 14999140  mean uncovered 2.36% after one axis, 0.35% after two  disk 2.3 GB now, 1.7 GB at worst, 27 GB free  3394s, about 0s left  [1.98 GB]
+pass 1 done: every row intersected over UD and RL  (3471s)
+  saved: pass 2, 0 ranges done  (0.1s)
+  pass 2:   2/96  rows finished 301592  disk 1.7 GB  67s, about 3146s left  [1.98 GB]
+  pass 2:  12/96  rows finished 1849717  disk 1.7 GB  333s, about 2329s left  [1.99 GB]
+  pass 2:  24/96  rows finished 3714938  disk 1.8 GB  587s, about 1762s left  [1.99 GB]
+  saved: pass 2, 25 ranges done  (0.1s)
+  pass 2:  36/96  rows finished 5602622  disk 1.6 GB  847s, about 1411s left  [2.00 GB]
+  pass 2:  48/96  rows finished 7459349  disk 1.7 GB  1043s, about 1043s left  [2.01 GB]
+  pass 2:  60/96  rows finished 9332062  disk 1.8 GB  1230s, about 738s left  [2.01 GB]
+  saved: pass 2, 60 ranges done  (0.1s)
+  pass 2:  72/96  rows finished 11230424  disk 1.4 GB  1520s, about 507s left  [2.02 GB]
+  pass 2:  84/96  rows finished 13123504  disk 1.6 GB  1769s, about 253s left  [2.02 GB]
+  saved: pass 2, 86 ranges done  (0.1s)
+  pass 2:  96/96  rows finished 14999140  disk 1.1 GB  2138s, about 0s left  [2.03 GB]
+depth 11:      388883168976 states   within:      431387101440 (1.531626%)   blocks  [5609s, 1.91 GB]
+depth 12:     3186856984936 states   within:     3618244086376 (12.846463%)   blocks  [5609s, 1.91 GB]
+depth 13:    14331348956376 states   within:    17949593042752 (63.729471%)   blocks, same row counts from three different blocks  [5609s, 1.91 GB]
+depth 14:    10179455370632 states   within:    28129048413384 (99.871311%)   blocks  [5609s, 1.91 GB]
+unresolved after depth 14: 567355140 row slots, 0.78 GB; fullest row 19.946% unresolved; disk peak 4.9 GB
+final unresolved sets equal the literal quadruple pull on 600 sample rows  (5620s)
+tail: 0.78 GB of unresolved states on disk, tested against 1 groups of shards  [5620s, 1.32 GB]
+depth 15:       36245666616 states   within:    28165294080000 (100.000000%)   tail  [5624s, 1.60 GB]
+  still unresolved: 0 states (0 slots in 0 rows)
+  example at depth 15:  0 2 3 6 10 5 8 1 4 9 11 7  45959
+  example at depth 15:  0 2 7 4 9 10 3 5 6 8 1 11  37020
+  example at depth 15:  0 2 10 7 9 5 8 11 3 1 4 6  20784
+  example at depth 15:  0 2 11 8 5 7 3 10 1 4 6 9  42684
+  example at depth 15:  0 3 4 10 11 1 7 5 9 2 8 6  47728
+  example at depth 15:  0 4 3 9 11 10 7 2 6 1 8 5  47298
+  example at depth 15:  0 4 9 2 10 6 7 8 3 5 1 11  37570
+  example at depth 15:  0 4 11 8 3 9 5 2 7 1 6 10  18754
+coverage: 28165294080000 states reached, 28165294080000 expected: complete
+states at the maximum depth 15: 36245666616 (567355140 slots)
+RESULT: merged stage 3, metric 0 (SSTM): maximum depth D = 15.  5624 s, peak memory 2.38 GB, peak disk 4.9 GB
+exit 0

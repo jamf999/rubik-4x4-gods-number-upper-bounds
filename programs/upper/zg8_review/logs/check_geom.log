@@ -1,0 +1,6 @@
+geometry: 63 block turns (24 odd on the wings), 4 compounds; stage 2 uses 47 moves (43 block turns + 4), stage 3 uses 33; 12 patterns: 0f 33 3c 55 5a 66 99 a5 aa c3 cc f0
+completeness: 376 pairs (block turn, turn of the cube) keep the F/B spots; all are stage 2 moves followed by a turn that keeps F/B
+up4.h: exactly one numbering matches all 63 block moves (turn directions +++); LOW is the author's LOW; pairs, axes, the 12 patterns, the 43 + 4 stage 2 moves agree
+btm49_review/geo.h: exactly one numbering; same axes, LOW (the author's LOW), pairs and 12 patterns
+hand-off: 4 goal types of stage 2, each is a start of merged stage 3 after a turn of the cube and an exchange of all 12 names; P is even iff the wing parity is 0 (200,000 pairings)
+CHECK_GEOM PASSED (0.1 s)

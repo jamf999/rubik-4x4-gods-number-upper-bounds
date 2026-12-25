@@ -1,0 +1,9 @@
+zg goal: $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits, 417528 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric rawcheck: SSTM, goal SSTM_zg, 36 unit moves, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_sstm_zg9
+class BFS (36 unit moves, 192 maps):
+  d=0 classes 7686 raw 1252584
+  d=1 classes 31330 raw 5655912
+  plain BFS d=0 raw 1252584   class BFS raw 1252584   AGREE
+  plain BFS d=1 raw 5655912   class BFS raw 5655912   AGREE  (3s, 0.24 GB)
+plain BFS (63 moves, SSTM costs) agrees with the class BFS (36 unit moves) at depths 0..1
+done (3s, peak footprint now 0.24 GB)

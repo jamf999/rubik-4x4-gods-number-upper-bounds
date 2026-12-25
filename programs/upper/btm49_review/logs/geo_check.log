@@ -1,0 +1,14 @@
+ok    63 block turns = BMV
+ok    48 symmetries = SYM
+ok    PARTNER, FACE, CCUB, WCLASS; WE = 1 on the upright edges
+ok    12 LOW places, 12 patterns, 24 rotations, 16 and 8 of them keep the F/B axis
+ok    P12 is closed under the exchange of B and F
+ok    the 29 old moves keep the space as they are
+ok    with a turn of the whole cube allowed, exactly 33 of the 63 block turns keep it: the 29 and 4 more, each with 8 regrips
+      axis 0: layers 1-2 turned by 3, whole cube by 1  =  layers 0 and 3 both turned by 1
+      axis 0: layers 1-2 turned by 1, whole cube by 3  =  layers 0 and 3 both turned by 3
+      axis 1: layers 1-2 turned by 3, whole cube by 1  =  layers 0 and 3 both turned by 1
+      axis 1: layers 1-2 turned by 1, whole cube by 3  =  layers 0 and 3 both turned by 3
+ok    the 4 more are the inner double slices of the x and y axes; with the right regrip each equals both outer layers turned the same way (R L' ..), on all 96 stickers, by one regrip only; it moves no corner; low/high and U/D, R/L stay as they are
+ok    every turn of the whole cube takes LOW to a set with an even number of HIGH places, and pairs of places to pairs
+RESULT: all geometry checks passed

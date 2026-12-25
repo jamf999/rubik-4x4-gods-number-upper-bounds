@@ -1,0 +1,5 @@
+prepare cert_all.txt 60 777 (another random draw than check_rescue_60.log)
+617245 lines with 882760 solutions, 265515 of them not the first of their line; 60 samples, 40 of them later ones; 100 replays of 1 + 9 block turns are correct
+100 states: 11(x8) 12(x33) 13(x19) 14(x40);  claims that are wrong: 0  [27 s, 1.72 GB]
+60 samples end at a solvable 3x3x3 with paired edges; stage 3 needs 11 moves: 8, 12 moves: 33, 13 moves: 19; at most 23 block turns from P;
+40 replays of earlier solutions of the same line lead to distance 14, as claimed

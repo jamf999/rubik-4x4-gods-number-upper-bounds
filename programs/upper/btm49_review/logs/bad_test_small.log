@@ -1,0 +1,6 @@
+ 4 places: 400 random sets of reached labellings, same answer as trying all 3 matchings  [0 s]
+ 6 places: 400 random sets of reached labellings, same answer as trying all 15 matchings  [0 s]
+ 8 places: 400 random sets of reached labellings, same answer as trying all 105 matchings  [0 s]
+10 places: 120 random sets of reached labellings, same answer as trying all 945 matchings  [0 s]
+12 places: 120 random sets of reached labellings, same answer as trying all 10395 matchings  [1 s]
+RESULT test small: 1440 tests, 1697156 bad (matching, class) pairs in all, each found exactly once

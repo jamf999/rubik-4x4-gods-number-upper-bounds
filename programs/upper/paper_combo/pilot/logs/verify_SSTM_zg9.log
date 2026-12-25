@@ -1,0 +1,15 @@
+zg goal: $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits, 417528 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric verify: SSTM, goal SSTM_zg, 36 unit moves, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_sstm_zg9
+pair A onto an axis (SSTM), layers over 8-sets: 3 6 144 2070 21984 143040 408672 159120 432
+random states: 2000, mismatches 0, snapshot mismatches 0   (d: sampled share vs table share)
+  d= 1        0    0.0000%   table   0.0004%
+  d= 2        0    0.0000%   table   0.0076%
+  d= 3        4    0.2000%   table   0.1242%
+  d= 4       24    1.2000%   table   1.5277%
+  d= 5      264   13.2000%   table  13.0073%
+  d= 6     1011   50.5500%   table  51.6235%
+  d= 7      692   34.6000%   table  33.4297%
+  d= 8        5    0.2500%   table   0.2795%
+classes beyond distance 7 (uniform by rejection): 100 checked by IDA*, mismatches 0; IDA* distances: 8:100
+VERIFY PASSED
+done (1s, peak footprint now 2.66 GB)

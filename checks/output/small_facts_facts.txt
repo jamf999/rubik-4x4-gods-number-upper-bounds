@@ -1,0 +1,17 @@
+ok   symmetries that keep the axis B-F: 16
+ok   places of a pair of colours: 735,471
+ok   start columns of stage 2: 1,801,800
+ok   states of stage 1: 1,325,171,647,800
+ok   sets of 12 wing places: 2,704,156
+ok   pairings of the 24 wings: 316,234,143,225
+ok   states of merged stage 3: 28,165,294,080,000
+ok   states of stage 2, labelled: 4,872,348,280,800
+ok   patterns made from the solved one by the 33 turns: 12
+ok   these are the patterns of the definition InP12: yes
+ok   the 33 turns keep the places of every axis: yes
+ok   33 turns, 47 turns: (33, 47)
+ok   both sets contain the inverses of their turns: yes
+ok   pairs (block turn of at most two layers, rotation) that keep the places of B and F: 376
+ok   each is one of the 47 turns, then a rotation that keeps B and F: yes
+ok   legal sets of 20 random pairings, for either sign: always 2,048: yes
+all as stated

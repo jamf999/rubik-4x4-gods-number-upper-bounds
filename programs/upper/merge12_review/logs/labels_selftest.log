@@ -1,0 +1,5 @@
+ 8 places: 3000 random tables, search = brute force over all pairings every time (1403 with a bad pairing)
+10 places: 3000 random tables, search = brute force over all pairings every time (1482 with a bad pairing)
+12 places: 300 random tables, search = brute force over all pairings every time (167 with a bad pairing)
+24 places: 48 planted pairings (noise 5% to 60%) found and equal to the planted one; not found after one labelling is freed, nor with the wrong parity (144 runs)
+self-test OK, 5 s

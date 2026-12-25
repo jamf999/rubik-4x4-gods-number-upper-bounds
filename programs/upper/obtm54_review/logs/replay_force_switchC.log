@@ -1,0 +1,4 @@
+switchC     4 positions replayed to a legal 3x3x3: stage 1 7..7, stage 2 8..9, stages 1+2 at most 16, stage 3 at most 15, total at most 31
+REPLAY PASSED: force:switchC, 4 positions, seed 28
+  stage 2 ball: 5459616 states within 5 moves  (0 s, 0.39 GB) | route: 1 s, peak 0.39 GB | stage 3 ball: 4 12 136 1424 14272 136892 1325780 13117156  (8 s, 0.80 GB) | st3: 25 s, peak 0.80 GB
+exit 0

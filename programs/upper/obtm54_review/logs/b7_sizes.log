@@ -1,0 +1,58 @@
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (13 s, 0.17 GB)
+column  0 (pattern 0f0000, b on y, parity 0): 2 6 56 492 2388 13152 86172 410924
+column  1 (pattern 0f0000, b on y, parity 1): 0 0 0 0 0 0 0 12
+column  2 (pattern 0f0000, b on x, parity 0): 2 6 56 492 2388 13152 86172 410924
+column  3 (pattern 0f0000, b on x, parity 1): 0 0 0 0 0 0 0 12
+column  4 (pattern 330000, b on y, parity 0): 2 2 4 144 1432 10252 87584 565082
+column  5 (pattern 330000, b on y, parity 1): 0 0 0 0 0 0 0 24
+column  6 (pattern 330000, b on x, parity 0): 2 2 4 144 1432 10252 87584 565082
+column  7 (pattern 330000, b on x, parity 1): 0 0 0 0 0 0 0 24
+column  8 (pattern 3c0000, b on y, parity 0): 2 2 8 200 1824 11200 81028 484688
+column  9 (pattern 3c0000, b on y, parity 1): 0 0 0 0 0 0 0 8
+column 10 (pattern 3c0000, b on x, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 11 (pattern 3c0000, b on x, parity 1): 0 0 0 0 0 0 0 8
+column 12 (pattern 550000, b on y, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 13 (pattern 550000, b on y, parity 1): 0 0 0 0 0 0 0 24
+column 14 (pattern 550000, b on x, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 15 (pattern 550000, b on x, parity 1): 0 0 0 0 0 0 0 24
+column 16 (pattern 5a0000, b on y, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 17 (pattern 5a0000, b on y, parity 1): 0 0 0 0 0 0 0 8
+column 18 (pattern 5a0000, b on x, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 19 (pattern 5a0000, b on x, parity 1): 0 0 0 0 0 0 0 8
+column 20 (pattern 660000, b on y, parity 0): 2 2 4 156 1828 17228 159092 880932
+column 21 (pattern 660000, b on y, parity 1): 0 0 0 0 0 0 0 40
+column 22 (pattern 660000, b on x, parity 0): 2 2 4 156 1828 17228 159092 880932
+column 23 (pattern 660000, b on x, parity 1): 0 0 0 0 0 0 0 40
+column 24 (pattern 990000, b on y, parity 0): 2 2 4 156 1828 17228 159092 880932
+column 25 (pattern 990000, b on y, parity 1): 0 0 0 0 0 0 0 40
+column 26 (pattern 990000, b on x, parity 0): 2 2 4 156 1828 17228 159092 880932
+column 27 (pattern 990000, b on x, parity 1): 0 0 0 0 0 0 0 40
+column 28 (pattern a50000, b on y, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 29 (pattern a50000, b on y, parity 1): 0 0 0 0 0 0 0 8
+column 30 (pattern a50000, b on x, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 31 (pattern a50000, b on x, parity 1): 0 0 0 0 0 0 0 8
+column 32 (pattern aa0000, b on y, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 33 (pattern aa0000, b on y, parity 1): 0 0 0 0 0 0 0 24
+column 34 (pattern aa0000, b on x, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 35 (pattern aa0000, b on x, parity 1): 0 0 0 0 0 0 0 24
+column 36 (pattern c30000, b on y, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 37 (pattern c30000, b on y, parity 1): 0 0 0 0 0 0 0 8
+column 38 (pattern c30000, b on x, parity 0): 2 2 8 200 1824 11200 81028 484688
+column 39 (pattern c30000, b on x, parity 1): 0 0 0 0 0 0 0 8
+column 40 (pattern cc0000, b on y, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 41 (pattern cc0000, b on y, parity 1): 0 0 0 0 0 0 0 24
+column 42 (pattern cc0000, b on x, parity 0): 2 2 4 144 1432 10252 87584 565082
+column 43 (pattern cc0000, b on x, parity 1): 0 0 0 0 0 0 0 24
+column 44 (pattern f00000, b on y, parity 0): 2 6 56 492 2388 13152 86172 410924
+column 45 (pattern f00000, b on y, parity 1): 0 0 0 0 0 0 0 12
+column 46 (pattern f00000, b on x, parity 0): 2 6 56 492 2388 13152 86172 410924
+column 47 (pattern f00000, b on x, parity 1): 0 0 0 0 0 0 0 12
+parity 0, depth 5: in all 24 columns 7424 wing sets = 3712 cuts; in some column 33572
+parity 0, depth 6: in all 24 columns 54228 wing sets = 27114 cuts; in some column 258444
+parity 0, depth 7: in all 24 columns 312700 wing sets = 156350 cuts; in some column 1154104
+parity 1, depth 5: in all 24 columns 0 wing sets = 0 cuts; in some column 0
+parity 1, depth 6: in all 24 columns 0 wing sets = 0 cuts; in some column 0
+parity 1, depth 7: in all 24 columns 8 wing sets = 4 cuts; in some column 76
+every family is closed under complement  (14 s)
+nice -n 10 $RVT/bin/b7 sizes  28.43s user 0.23s system 202% cpu 14.138 total

@@ -1,0 +1,13 @@
+rows 15582, tables of 1.003 GB, 8 threads
+goal columns from $CUBE_DATA/sstm51_review/z10_claim.txt: 21876 classes
+goal states: 3812916 raw
+distance  0:          3812916 raw states   (0 s, 1.03 GB)
+distance  1:          9963276 raw states   (4 s, 2.04 GB)
+distance  2:        212188680 raw states   (8 s, 2.04 GB)
+distance  3:       3162052872 raw states   (11 s, 2.04 GB)
+distance  4:      34625942904 raw states   (15 s, 2.04 GB)
+distance  5:     240110756688 raw states   (19 s, 2.04 GB)
+distance  6:     732651376224 raw states   (22 s, 2.04 GB)
+distance  7:     313398303744 raw states   (25 s, 2.04 GB)
+distance  8:        997250496 raw states   (25 s, 2.04 GB)
+LAYERS DONE: all 1325171647800 raw states reached   25 s, peak 2.04 GB

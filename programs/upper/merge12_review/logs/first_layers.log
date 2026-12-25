@@ -1,0 +1,30 @@
+SSTM 43 turns, plain layers: 48 192 3216 48672 738704 11870320 | pattern in P12: 48 112 1856 29328 412576 6049232  (0 s, 0.36 GB)
+BTM 43 turns, plain layers: 48 288 4848 95488 1788480 36126160 | pattern in P12: 48 168 2488 50304 878360 16293136  (1 s, 1.36 GB)
+BTM 47 turns, plain layers: 48 288 5904 121216 2451128 53997944 | pattern in P12: 48 168 3064 63232 1196408 24567888  (2 s, 1.74 GB)
+SSTM set 43: 43 moves, 15 of cost 2 (each two of cost 1 up to a symmetry), 28 of cost 1 left after dropping copies up to a symmetry: L L2 L' l2 r2 R R2 R' D D2 D' d2 u2 U U2 U' B B2 B' b b2 b' f f2 f' F F2 F'
+86048 rows x 57920 bytes = 4.98 GB a layer, 6 threads, tables 0 s
+depth 0: 48 | start 48
+depth 1: 192 | within 240 (0.000000%) | start states 112, within 0.000000% | 1.5 s, total 2 s, peak 0.23 GB
+depth 2: 3216 | within 3456 (0.000000%) | start states 1856, within 0.000000% | 0.9 s, total 2 s, peak 0.23 GB
+depth 3: 48672 | within 52128 (0.000001%) | start states 29328, within 0.000004% | 0.8 s, total 3 s, peak 0.23 GB
+depth 4: 738704 | within 790832 (0.000016%) | start states 412576, within 0.000053% | 1.4 s, total 5 s, peak 0.23 GB
+depth 5: 11870320 | within 12661152 (0.000260%) | start states 6049232, within 0.000777% | 3.1 s, total 8 s, peak 0.23 GB
+END SSTM set 43: 12661152 of 4872348280800 states, 8 s, peak 0.23 GB
+BTM set 43: 43 moves, 0 of cost 2 (each two of cost 1 up to a symmetry), 38 of cost 1 left after dropping copies up to a symmetry: L L2 L' Ll2 l2 lr2 r2 R R2 R' D D2 D' Dd2 d2 du2 u2 U U2 U' B B2 B' Bb Bb2 Bb' b b2 b' bf bf2 bf' f f2 f' F F2 F'
+86048 rows x 57920 bytes = 4.98 GB a layer, 6 threads, tables 0 s
+depth 0: 48 | start 48
+depth 1: 288 | within 336 (0.000000%) | start states 168, within 0.000000% | 0.8 s, total 1 s, peak 0.23 GB
+depth 2: 4848 | within 5184 (0.000000%) | start states 2488, within 0.000000% | 0.8 s, total 2 s, peak 0.23 GB
+depth 3: 95488 | within 100672 (0.000002%) | start states 50304, within 0.000006% | 0.8 s, total 2 s, peak 0.23 GB
+depth 4: 1788480 | within 1889152 (0.000039%) | start states 878360, within 0.000112% | 2.0 s, total 4 s, peak 0.23 GB
+depth 5: 36126160 | within 38015312 (0.000780%) | start states 16293136, within 0.002062% | 3.8 s, total 8 s, peak 0.23 GB
+END BTM set 43: 38015312 of 4872348280800 states, 8 s, peak 0.23 GB
+BTM set 47: 47 moves, 0 of cost 2 (each two of cost 1 up to a symmetry), 42 of cost 1 left after dropping copies up to a symmetry: L L2 L' Ll2 l2 lr+regrip lr2 lr'+regrip r2 R R2 R' D D2 D' Dd2 d2 du+regrip du2 du'+regrip u2 U U2 U' B B2 B' Bb Bb2 Bb' b b2 b' bf bf2 bf' f f2 f' F F2 F'
+86048 rows x 57920 bytes = 4.98 GB a layer, 6 threads, tables 0 s
+depth 0: 48 | start 48
+depth 1: 288 | within 336 (0.000000%) | start states 168, within 0.000000% | 0.8 s, total 1 s, peak 0.24 GB
+depth 2: 5904 | within 6240 (0.000000%) | start states 3064, within 0.000000% | 0.8 s, total 2 s, peak 0.24 GB
+depth 3: 121216 | within 127456 (0.000003%) | start states 63232, within 0.000008% | 0.9 s, total 2 s, peak 0.24 GB
+depth 4: 2451128 | within 2578584 (0.000053%) | start states 1196408, within 0.000151% | 2.1 s, total 5 s, peak 0.24 GB
+depth 5: 53997944 | within 56576528 (0.001161%) | start states 24567888, within 0.003093% | 3.7 s, total 8 s, peak 0.24 GB
+END BTM set 47: 56576528 of 4872348280800 states, 8 s, peak 0.24 GB

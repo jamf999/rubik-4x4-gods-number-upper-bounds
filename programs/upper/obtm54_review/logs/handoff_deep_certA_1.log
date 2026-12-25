@@ -1,0 +1,3 @@
+certA      250 positions: stage 1 at most 12, stage 2 at most 6, together at most 18; every end is a merged stage 3 start
+HAND-OFF PASSED: deep:certA, 250 positions, seed 52
+exit 0

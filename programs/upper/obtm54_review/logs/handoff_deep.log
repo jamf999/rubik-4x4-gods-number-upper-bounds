@@ -1,0 +1,6 @@
+paperB      22 positions: stage 1 at most 11, stage 2 at most 5, together at most 16; every end is a merged stage 3 start
+paperC       1 positions: stage 1 at most 11, stage 2 at most 5, together at most 16; every end is a merged stage 3 start
+switchA     71 positions: stage 1 at most 7, stage 2 at most 9, together at most 16; every end is a merged stage 3 start
+switchB     26 positions: stage 1 at most 7, stage 2 at most 10, together at most 17; every end is a merged stage 3 start
+HAND-OFF PASSED: deep:auto, 120 positions, seed 54
+exit 0

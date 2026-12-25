@@ -1,0 +1,7 @@
+33 moves; 69 steps: 30 of price 1, 39 of price 2, 0 of price 3; 2100 slot maps  [0.1 s]
+14999140 rows; they stand for 12!/2 matchings  [2 s, 0.53 GB]
+ball 5 + 4 moves = ball 9 on 1250 random groups: 4793 slots, 0 missing, 0 too many  [20 s]
+ball 6 + 3 moves = ball 9 on 20000 random groups: 85807 slots, 0 missing, 0 too many  [26 s]
+ball 7 + 2 moves = ball 9 on 20000 random groups: 79876 slots, 0 missing, 0 too many  [29 s]
+ball 8 + 1 moves = ball 9 on 20000 random groups: 76731 slots, 0 missing, 0 too many  [32 s]
+RESULT s3 nest: right

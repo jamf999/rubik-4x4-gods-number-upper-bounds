@@ -1,0 +1,1667 @@
+% Upper bounds for God's number of the 4x4x4 Rubik's Cube
+% Build with:  latexmk -pdf main.tex
+\documentclass[11pt,letterpaper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{mathtools,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}                      % \FloatBarrier
+\usepackage{siunitx}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+
+\sisetup{group-separator={,},group-minimum-digits=4}
+\setlist{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\relpenalty=10000 \binoppenalty=9000 \emergencystretch=2em
+\hypersetup{
+  pdftitle={Staged upper bounds for God's number of the 4x4x4 Rubik's Cube},
+  pdfsubject={Upper bounds for God's number of the 4x4x4 cube in three metrics, formalised in Lean 4 up to explicit computational axioms}}
+
+% ---- statements ------------------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computation}[theorem]{Computation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{computation}{Computation}{Computations}
+
+% ---- notation (that of the lower-bound paper, with additions) -----------------------------------------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\BTM}{\ensuremath{\mathrm{BTM}}}
+\newcommand{\SSTM}{\ensuremath{\mathrm{SSTM}}}
+\newcommand{\OBTM}{\ensuremath{\mathrm{OBTM}}}
+\newcommand{\DB}{D_{\BTM}}
+\newcommand{\DS}{D_{\SSTM}}
+\newcommand{\DO}{D_{\OBTM}}
+\newcommand{\ww}{\mathsf{w}}
+\newcommand{\cube}{\mbox{$4\times4\times4$}}
+\newcommand{\three}{\mbox{$3\times3\times3$}}
+\newcommand{\LOW}{\mathsf{LOW}}
+\newcommand{\HIGH}{\mathsf{HIGH}}
+\newcommand{\Tst}{T_{33}}                  % the 33 turns of stage 3
+\newcommand{\Tsto}{T_{20}^{\mathrm O}}
+\newcommand{\Tsts}{T_{20}^{\mathrm S}}
+\newcommand{\Tsec}{T_{47}}                 % the 47 turns of stage 2 in BTM
+\newcommand{\Tsecs}{T_{28}^{\mathrm S}}
+\newcommand{\Pat}{\mathcal{A}}             % the twelve patterns
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lay}{lay}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+% names of Lean theorems; line breaks are allowed after underscores
+\ExplSyntaxOn
+\NewDocumentCommand{\lean}{m}
+ {
+  \group_begin: \ttfamily
+  \str_map_inline:nn {#1} { ##1 \str_if_eq:nnT {##1} { _ } { \penalty 50 \scan_stop: } }
+  \group_end:
+ }
+\ExplSyntaxOff
+\DeclareUrlCommand\path{\urlstyle{tt}}
+
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,escapechar=|,xleftmargin=1em,
+  aboveskip=4pt,belowskip=4pt}
+
+% ---- colours of the figures ------------------------------------------------------------------------
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{666666}
+\definecolor{hair}{HTML}{BBBBBB}
+\definecolor{cgrey}{HTML}{D9D9D9}
+\definecolor{cdark}{HTML}{257DE0}
+\definecolor{clight}{HTML}{DCEBFB}
+
+\begin{document}
+
+\title[Staged upper bounds for the $4\times4\times4$ cube]%
+{Staged upper bounds for God's number\\ of the $4\times4\times4$ Rubik's Cube}
+\author{Ethan Stanwood}
+\date{24 December 2026}
+\subjclass[2020]{Primary 20B40; Secondary 05C12, 05C25, 68V20}
+\keywords{Rubik's Cube, God's number, Cayley graph, diameter, breadth-first search, Lean~4, formal verification}
+
+\begin{abstract}
+God's number of a twisty puzzle is the least number of moves that suffices to solve every position.
+For the \cube{} Rubik's Cube it is unknown.
+We show that $49$ moves suffice if any block of layers may be turned, $51$ if only single layers may be turned, and $54$ if only outer blocks may be turned.
+As in the work of Chen and Rokicki from 2013 and 2015, a solution is divided into stages, and the last stage is a \three{} cube, for which $20$ moves are known to suffice.
+Three facts make the stages short: the two wings of an edge look alike, so that there are \num{2048} ways to name all wings, and the best one may be used; the first stage aims only at arrangements of the centres from which the second stage is known to be short; and if blocks may be turned, turning two opposite outer layers together counts as one move.
+The heavy parts are complete computer searches in spaces of up to $2.8\cdot10^{13}$ states.
+Every search on which a bound depends was made twice, with separately written programs.
+All other steps are formalised in Lean~4: the Lean kernel derives the three bounds from the definition of the cube and from nine explicit axioms, namely the theorem on the \three{} cube and eight results of searches.
+The bounds $49$ and $51$ are lower than all bounds that we have found in the literature.
+The bound $54$ is not new: it was claimed in July 2026, and later preprints, which we have not checked, claim $53$ and $52$.
+\end{abstract}
+
+\maketitle
+
+% =====================================================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem and the bounds}
+\emph{God's number} of a twisty puzzle is the least $D$ such that every position can be solved in at most $D$ moves.
+For the \three{} cube it is $20$ if every turn of a face counts as one move~\cite{RKDD13,RKDD14}.
+For the \cube{} cube it is not known.
+In~\cite{SW26} we proved lower bounds for it; this paper is about upper bounds.
+We use the model of the cube, the metrics and the notation of~\cite{SW26} and repeat here what is needed.
+
+A \emph{block} is a non-empty set of at most three consecutive layers along one of the three axes, and a move turns a block by $90$, $180$ or $270$ degrees.
+We consider three metrics.
+\begin{itemize}
+\item \BTM{} (block turn metric): every block may be turned.
+\item \SSTM{} (single-slice turn metric): only single layers may be turned.
+\item \OBTM{} (outer-block turn metric): only blocks that contain an outer layer may be turned.
+\end{itemize}
+Let $\DB$, $\DS$ and $\DO$ be God's number in these metrics.
+
+\begin{theorem}[\lean{btm_le_49}, \lean{sstm_le_51}, \lean{obtm_le_54}]\label{thm:main}
+\[
+\DB\le49,\qquad \DS\le51,\qquad \DO\le54 .
+\]
+\end{theorem}
+
+The proof rests on computer searches and on the theorem that the \three{} cube needs at most $20$ moves.
+It is formalised in Lean~4~\cite{Lean4} with the library Mathlib~\cite{Mathlib20}, in the following sense.
+Nine statements are taken as axioms: the theorem on the \three{} cube and eight results of complete searches (\cref{tab:axioms}; the table contains three more, which are used only in a second proof of the first bound).
+Starting from the definition of the cube and from these axioms, the Lean kernel checks the three bounds.
+That the searches give what the axioms say is not verified in Lean.
+Every search on which a bound depends was made with two programs that were written separately (\cref{sec:comp}).
+
+Together with the lower bounds of~\cite{SW26} we obtain
+\begin{equation}\label{eq:both}
+30\le\DB\le49,\qquad 33\le\DS\le51,\qquad 35\le\DO\le54 .
+\end{equation}
+\Cref{tab:bounds} compares these bounds with earlier ones.
+
+\begin{table}[ht]
+\centering
+\caption{Bounds for God's number of the \cube{} cube.
+The lower bound $35$ was first published by Rokicki~\cite{Rok11}, and the values $30$ and $33$ were first announced by Lee~\cite{Lee26}; all three are proved in~\cite{SW26}.
+The upper bounds of 2015 were announced in a forum~\cite{RC15}; the entries in the last row come from unrefereed preprints and a data set, and we have not checked them.}
+\label{tab:bounds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \BTM & \SSTM & \OBTM\\
+\midrule
+Lower bound \cite{SW26} & 30 & 33 & 35\\
+Upper bound, \cref{thm:main} & 49 & 51 & 54\\
+\midrule
+Upper bound of 2015, Rokicki (\BTM), Chen (\SSTM, \OBTM) & 53 & 53 & 55\\
+Lowest upper bound claimed in 2026 & 50 \cite{Seth26a} & 52 \cite{Byun26} & 52 \cite{Lv26,Seth26b}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The method}\label{ssec:method}
+A solution is divided into four stages, and each of them brings the cube into a smaller set of positions (\cref{fig:stages}).
+\begin{enumerate}
+\item \emph{Stage 1} deals with the centres.
+It collects the eight centre stickers of two opposite colours, the \emph{special pair}, on two opposite faces.
+\item \emph{Stage 2} deals with the wings.
+The $24$ wings form $12$ pairs of wings with equal colours.
+This stage brings one wing of each pair to one of twelve chosen places and the other wing to one of the other twelve places.
+At its end every pair of opposite colours occupies two opposite faces.
+\item \emph{Stage 3} joins the two wings of every pair and completes the faces of the centres.
+\item Now the cube behaves like a \three{} cube, and \emph{stage 4} solves it by turning only outer layers.
+\end{enumerate}
+If stage $k$ never needs more than $m_k$ moves, then God's number is at most $m_1+m_2+m_3+m_4$.
+\Cref{tab:sums} shows the numbers.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,text=ink,
+  box/.style={draw=muted,rounded corners=2pt,align=center,inner sep=4pt,minimum height=1.35cm,text width=2.1cm},
+  arr/.style={-{Stealth[length=5pt]},draw=ink,line width=0.6pt}]
+\node[box] (a) at (0,0) {any\\position};
+\node[box] (b) at (3.7,0) {special pair on two opposite faces};
+\node[box] (c) at (7.4,0) {wings divided, centres on axes};
+\node[box] (d) at (11.1,0) {wings joined, centres solved};
+\node[box,text width=1.35cm] (e) at (14.4,0) {solved};
+\draw[arr] (a) -- node[above]{1} (b);
+\draw[arr] (b) -- node[above]{2} (c);
+\draw[arr] (c) -- node[above]{3} (d);
+\draw[arr] (d) -- node[above]{4} (e);
+\end{tikzpicture}
+\caption{The four stages.}
+\label{fig:stages}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{The largest number of moves in each stage.
+In \SSTM{} and \OBTM{} the length of stage 2 depends on the length of stage 1.}
+\label{tab:sums}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+metric & stages 1 and 2 & stage 3 & stage 4 & sum\\
+\midrule
+\BTM & $7+8=15$ & 14 & 20 & 49\\
+\SSTM & $9+7$, $7+9$, $10+6$ or $11+5$, always $16$ & 15 & 20 & 51\\
+\OBTM & $11+7$ or $12+6$, always $18$ & 16 & 20 & 54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three facts keep these numbers small.
+\begin{itemize}
+\item \emph{Names of the wings.}
+The cube does not care which wing of a pair goes to which half of the places, as long as the number of exchanged names is even.
+This leaves $2^{11}=\num{2048}$ admissible choices, and stage 2 may use the best one, as Chen noticed~\cite{Chen13,RC15}.
+The results of the searches are therefore statements about \emph{all} perfect matchings of the $24$ wing places.
+\item \emph{Good columns.}
+How long stage 2 can take depends on how stage 1 ends.
+We compute for which arrangements of the centres (the \emph{good columns}) stage 2 is short for all positions of the wings, and stage 1 aims only at these.
+\item \emph{Compound moves.}
+If any block may be turned, then turning the two outer layers along an axis in the same direction counts as one move: it is the turn of the two inner layers in the other direction, followed by a rotation of the whole cube, and such rotations are free.
+\end{itemize}
+
+\subsection{Earlier work and what is new}\label{ssec:earlier}
+The four stages are Chen's, who obtained them from a method of Tsai by joining two steps.
+In 2013 Chen used them in a post to a web forum to show $\DO\le57=8+13+16+20$~\cite{Chen13}.
+In March 2015 Rokicki repeated this computation, carried it over to the other metrics and announced $\DB\le53=7+12+14+20$; in comments on the same page Chen announced $\DO\le55=12+7+16+20$ and $\DS\le53=11+7+15+20$~\cite{RC15}.
+For the last two bounds Chen had changed the first two stages.
+The new first stage brings every pair of opposite colours to two opposite faces and also fixes the sign of the permutation of the wings, and the new second stage uses the free choice of the names of the wings.
+In 2013 this choice had only served to avoid the few states of stage 2 that need $14$ moves~\cite{Chen13}.
+
+In 2026 several people claimed better bounds.
+They are, in the order of time: $\DO\le54$ by Kuznetsov~\cite{Kuz26}; $\DO\le53$ and $\DB\le51$ by Byun~\cite{Byun26o,Byun26b}; $\DS\le52$ by Byun~\cite{Byun26}; $\DO\le52$ by Lv~\cite{Lv26}; $\DB\le50$ by Seth~\cite{Seth26a}; and $\DO\le52$ by Seth~\cite{Seth26b}.
+All of them start from Chen's stages.
+None of these texts is refereed.
+We have not checked these bounds, and nothing in this paper depends on them.
+On 20~December 2026 Lee added the compound moves to stage 3 in \BTM{} and found, relying on Seth's search for all but $56$ states, that $14$ moves are then enough; the bound $49$ was left open~\cite{Lee26}.
+Lee published this stage 3 first; we found it independently a few days later (\cref{sec:s3}).
+
+Our proof for \OBTM{} has the same structure as Kuznetsov's.
+Both allow $7$ moves for stage 2 if at most $11$ moves were needed before, and both use certificates which show that $6$ moves are enough for the few positions at distance $12$.
+We learned this plan from the work of Byun, who extends the certificates to the positions at distance $11$~\cite{Byun26o}.
+One of the two routes that we use for \SSTM{} is the same plan in that metric, where Byun has used it before~\cite{Byun26}.
+All computations, including stage 3, were made again with our own programs.
+Where numbers of states had been published before, they agree with ours (\cref{ssec:published}).
+
+The following is, as far as we know, new.
+We searched for earlier results until 24~December 2026: in the forum of~\cite{Chen13,RC15}, on arXiv, Zenodo and GitHub, and with a search engine; the forum speedsolving.com could be read only in part.
+\begin{enumerate}
+\item The bound $\DB\le49$, by a proof that uses one route for all positions (\cref{sec:btm}), and a second proof by a different treatment of stages 1 and 2 (\cref{ssec:second}).
+What is new in the sum $15+14+20$ is the first term: $7+8=15$ moves are enough for the stages 1 and 2, and the best published value was $16$, by Seth~\cite{Seth26a}.
+That $14$ moves are enough for stage 3 is not new: Lee published this first~\cite{Lee26}, and we found it independently a few days later.
+\item The search for good columns among all columns, a first stage whose only goals are good columns (in \BTM), and the compound moves as additional turns in stage 2 (in \BTM).
+The ideas behind this are older.
+That stage 2 is short after Chen's first stage was known.
+In \OBTM{} Lv lets stage 1 also end at certain arrangements of the centres at distance $3$ and $4$ from Chen's goals, from which $8$ and $9$ moves are enough for all pairings~\cite{Lv26}, and Seth uses the arrangements at distance $1$, with $8$ moves, in the same way~\cite{Seth26b}.
+The archive of~\cite{Seth26b} also contains a test of such a plan for $49$ moves in \BTM, which was not carried out because of the computing time.
+That turning both outer layers together costs only one block turn is part of the arguments with which Byun and Seth save a move between the stages 2 and 3~\cite{Byun26b,Seth26a}, and Lee uses it in stage 3~\cite{Lee26}.
+\item The bound $\DS\le51$, by a choice between two routes that depends on the position (\cref{sec:sstm}).
+Such a choice is not new in itself.
+Chen examined already in 2013 whether the choice among the three pairs of colours shortens the first stage~\cite{Chen13}, and in Lv's proof for \OBTM{} both the pair of colours and the goal of stage 1 depend on the position~\cite{Lv26}.
+We know of no earlier proof for \SSTM{} that uses it.
+\item The formalisation.
+We state exactly which facts about the cube the searches have to supply, and Lean checks that these facts imply the bounds.
+This includes the two points at which staged proofs are most easily wrong: that every end of stage 2 is an admissible start of stage 3 (\cref{thm:handoff}), and that a cube with joined wings and solved centres is a \three{} cube with the right parities (\cref{thm:three}).
+(Lv's archive also contains a Lean project~\cite{Lv26}.
+Its main theorem derives the bound from four hypotheses about a set of positions with moves, and other files check single words and certificates; that the cube satisfies the hypotheses is not proved in Lean.)
+\end{enumerate}
+
+\subsection{Status of the statements}\label{ssec:status}
+The paper contains statements with different kinds of support, and we label them accordingly.
+\begin{itemize}
+\item \textbf{Theorems, lemmas and corollaries} are proved in Lean~4.
+The names of the Lean declarations are given in parentheses, and the text explains the proofs.
+If a proof uses one of the computational axioms, we say so; those that use none depend only on the three standard axioms of Lean.
+\item \textbf{Computations} are results of programs that were run outside Lean.
+If a computation is declared as an axiom in Lean, the name of the axiom is given.
+\item \textbf{Propositions} are proved in the text only.
+They explain why the programs do what they should do; no Lean proof uses them.
+\item \textbf{Remarks} contain side results; we say what they rest on.
+\end{itemize}
+The bounds rest on the following statements.
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.7\textwidth}@{}}
+\toprule
+bound & rests on\\
+\midrule
+$\DB\le49$ & \cref{comp:good,comp:s1btm,comp:s3btm}, and the bound $20$ for the \three{} cube\\
+$\DB\le49$, second proof & \cref{comp:s1second,comp:s2second,comp:last,comp:s3btm}, and the bound $20$\\
+$\DO\le54$ & \cref{comp:coobtm,comp:s1obtm,comp:certobtm,comp:s3}, and the bound $20$\\
+$\DS\le51$ & \cref{comp:co7,comp:co9,comp:s1sstm,comp:scan,comp:cert,comp:s3}, and the bound $20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Outline}
+\Cref{sec:cube} recalls the model of the cube and introduces wings, centres and their signs.
+\Cref{sec:stages} defines the stages and proves that they fit together.
+\Cref{sec:search} explains why the searches may use symmetries and other short cuts.
+\Cref{sec:s3} contains the results on stage 3.
+\Cref{sec:btm,sec:obtm,sec:sstm} prove the three bounds.
+\Cref{sec:lean} describes the formal proof and its axioms, and \cref{sec:comp} the computations, how they were checked, and how to repeat them.
+\Cref{sec:disc} discusses what remains.
+
+% =====================================================================================================
+\section{The cube}\label{sec:cube}
+
+\subsection{Places, turns and colourings}\label{ssec:model}
+This subsection repeats the definitions of~\cite[Section~2]{SW26}, where they are explained in more detail.
+Let $X$ be the set of all $x=(x_0,x_1,x_2)\in\{0,1,\dots,5\}^3$ with exactly one coordinate in $\{0,5\}$.
+Its $96$ elements are the \emph{places}; they are the unit squares on the surface of the cube, sixteen on each of the six \emph{faces} $x_a=0$ and $x_a=5$, where $a\in\Z/3$.
+We call the faces $x_0=0,5$ also L and R, the faces $x_1=0,5$ also D and U, and the faces $x_2=0,5$ also B and F.
+The \emph{layer} of a place along the axis $a$ is
+\[
+\lay_a(x)=\min(\max(x_a,1),4)-1\in\{0,1,2,3\}.
+\]
+Layers $0$ and $3$ are the outer layers, and $1$ and $2$ are the inner layers.
+The quarter turn of the whole cube about the axis $a$ is $o_a\colon (x_a,x_{a+1},x_{a+2})\mapsto(x_a,\,5-x_{a+2},\,x_{a+1})$.
+The \emph{layer turn} $r_{a,j}$ acts as $o_a$ on the places in layer $j$ along the axis $a$ and as the identity on all other places.
+Let $\Gamma\le\Sym(X)$ be the group generated by the twelve layer turns and let $O=\langle o_0,o_1,o_2\rangle$ be the group of the $24$ rotations of the cube.
+The group $\Gamma$ has four orbits of $24$ places each: the \emph{corner} places, the \emph{centre} places, and two orbits $\ww$ and $\ww'$ that consist of the places of the wing stickers.
+The $24$ \emph{wings} are the pieces between the corners along the edges, two on each edge; every wing has one sticker in $\ww$ and one in~$\ww'$.
+
+A \emph{colouring} is a map $s$ from $X$ to the set of the six faces, whose elements serve as colours.
+The group $\Gamma$ acts on colourings by $(gs)(x)=s(g^{-1}x)$.
+Let $s_0$ be the colouring that maps each place to its own face.
+A colouring is \emph{solved} if it is constant on each face.
+The set of the \emph{reachable} colourings is $\Gamma s_0$.
+
+For $v\in(\Z/4)^4$ we call $r_a^v=r_{a,0}^{v_0}r_{a,1}^{v_1}r_{a,2}^{v_2}r_{a,3}^{v_3}$ a \emph{turn} about the axis $a$.
+A \emph{move} is given by an axis $a$, two layers $0\le i\le j\le3$ with $(i,j)\ne(0,3)$ and a number $t\in\{1,2,3\}$ of quarter turns; it acts as the turn $r_{a,i}^t\cdots r_{a,j}^t$.
+In \BTM{} all these moves are allowed, in \SSTM{} those with $i=j$, and in \OBTM{} those with $i=0$ or $j=3$.
+Let $M$ be one of these metrics.
+A colouring is \emph{solvable in $n$ moves} (of $M$) if some sequence of at most $n$ allowed moves turns it into a solved colouring.
+God's number $D_M$ is the least $n$ such that every reachable colouring is solvable in $n$ moves (\lean{godsNumber}).
+
+In~\cite{SW26} the positions of the cube are the colourings $gs_0$ for which one corner has not moved, so that every reachable colouring is the image of exactly one position under exactly one rotation.
+There are \num{7401196841564901869874093974498574336000000000} positions.
+By the next lemma the numbers $D_M$ are the same if one considers all reachable colourings, and this is more convenient here.
+
+\subsection{Rotations are free}
+We say that a turn \emph{counts as one move} of $M$ if it is an allowed move of $M$ followed by a rotation of the whole cube about the same axis, that is, if it has the form $o_a^kr_{a,i}^t\cdots r_{a,j}^t$ (\lean{OneMove}).
+
+\begin{lemma}[\lean{solvable_rot}, \lean{solvable_run}]\label{lem:add}
+Let $M$ be one of the three metrics and let $s$ be a colouring.
+\begin{enumerate}[label=(\roman*)]
+\item If $\rho\in O$ and $\rho s$ is solvable in $n$ moves, then $s$ is solvable in $n$ moves.
+\item Let $m_1,\dots,m_k$ be turns that count as one move.
+If $m_k\cdots m_1s$ is solvable in $n$ moves, then $s$ is solvable in $k+n$ moves.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Conjugation by a rotation maps the moves of $M$ to moves of $M$: it changes the axis, and it may reverse the order of the layers and the direction.
+Let $b_1,\dots,b_n$ be moves such that $b_n\cdots b_1\rho s$ is solved.
+Then $\rho^{-1}b_n\cdots b_1\rho s=b_n'\cdots b_1's$ with $b_i'=\rho^{-1}b_i\rho$ is solved as well, because a rotation permutes the faces.
+(ii) For $k=1$ let $m_1=\rho b$ with a move $b$ and a rotation $\rho$.
+By (i) the colouring $bs$ is solvable in $n$ moves, so $s$ is solvable in $n+1$ moves.
+The general case follows by induction.
+\end{proof}
+
+Part (ii) is the reason why the lengths of the stages can be added.
+It also shows that a block of three layers never has to be considered separately, since it is a single outer layer followed by a rotation (\lean{three_layers}).
+
+\begin{lemma}[\lean{compound_eq}, \lean{compounds_btm}]\label{lem:compound}
+For $a\in\{0,1\}$ and $t=\pm1$ the turn
+\[
+r_{a,0}^{\,t}\,r_{a,3}^{\,t}=o_a^{\,t}\,r_{a,1}^{\,-t}\,r_{a,2}^{\,-t}
+\]
+counts as one move of \BTM.
+\end{lemma}
+We call these four turns the \emph{compound moves}.
+Cubers write them as $\mathrm{R\,L'}$, $\mathrm{R'\,L}$, $\mathrm{U\,D'}$ and $\mathrm{U'\,D}$.
+
+\begin{lemma}[\lean{solvable_rename}]\label{lem:rename}
+Let $g\in\Gamma$ and $\rho\in O$.
+If $g\rho s_0$ is solvable in $n$ moves, then so is $gs_0$.
+\end{lemma}
+\begin{proof}
+There is a permutation $\kappa$ of the six colours with $s_0(\rho^{-1}x)=\kappa(s_0(x))$ for all $x$.
+Hence $g\rho s_0=\kappa\circ(gs_0)$, and whether a colouring is solved does not depend on the names of the colours.
+\end{proof}
+
+\subsection{Wings, partners and the two halves}\label{ssec:wings}
+We identify the place of a wing with the place of its sticker in $\ww$, so that there are $24$ wing places, two on each edge of the cube.
+A wing place lies in an outer layer along two axes and in an inner layer along the third.
+Let $\mu$ be the permutation that exchanges the two wing places of every edge (\lean{mate}).
+It keeps the layers along the first two axes and maps the layer $j$ along the third to $3-j$ (\lean{mate_spec}).
+
+Let $g\in\Gamma$.
+We write $g$ also for the permutation of the $24$ wing places that $g$ induces: the wing whose home is the place $i$, that is, its place in $s_0$, lies in $gs_0$ on the place $g(i)$.
+Two wings are \emph{partners} if their homes are exchanged by $\mu$; partners have the same two colours.
+The \emph{pairing} of $g$ is the involution
+\[
+M_g=g\mu g^{-1} ,
+\]
+which maps the place of every wing to the place of its partner (\lean{pairing}).
+A \emph{pairing} in general is a permutation $M$ of the wing places with $M^2=1$ and without fixed points, that is, a perfect matching of the $24$ places.
+There are $23\cdot21\cdots3\cdot1=\num{316234143225}$ pairings.
+For $h\in\Gamma$ we have $M_{hg}=hM_gh^{-1}$.
+Rotations commute with $\mu$ (\lean{Rot.mate}).
+
+We divide the wing places into two halves.
+For a wing place $i$ count the axes $a$ with $\lay_a(i)\le1$, and add $1$ if $i$ lies in an inner layer along the axis $2$.
+If the result is even, $i$ belongs to the set $\LOW$, otherwise to the set $\HIGH$ (\lean{low}); see \cref{fig:cube}(a).
+
+\begin{lemma}[\lean{low_mate}, \lean{T33_low}]\label{lem:low}
+\begin{enumerate}[label=(\roman*)]
+\item The involution $\mu$ exchanges $\LOW$ and $\HIGH$, so each half contains one of the two wing places of every edge.
+\item Half turns of single layers and quarter turns of the outer layers along the axes $0$ and $1$ map $\LOW$ to $\LOW$ and $\HIGH$ to $\HIGH$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\sigma_a(i)=-1$ if $\lay_a(i)\le1$ and $\sigma_a(i)=1$ otherwise, and let $\varepsilon(i)=-1$ if $i$ lies in an inner layer along the axis $2$ and $\varepsilon(i)=1$ otherwise.
+Then $i\in\LOW$ if and only if $\sigma_0\sigma_1\sigma_2\varepsilon=1$.
+The involution $\mu$ changes one of the three signs $\sigma_a$ and keeps $\varepsilon$.
+A half turn changes two of the signs $\sigma_a$ and keeps $\varepsilon$.
+A quarter turn about the axis $a$ exchanges the signs along the other two axes and then reverses one of them, so it changes $\sigma_0\sigma_1\sigma_2$.
+If it turns an outer layer along the axis $0$ or $1$, then a wing that lies in an inner layer along the axis $2$ is moved to a place that lies in an inner layer along the third axis, and conversely, so $\varepsilon$ changes as well.
+\end{proof}
+
+A quarter turn of any other single layer exchanges the two halves for the wings that it moves, by the same computation.
+Rotations of the whole cube need not preserve the halves.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\small,text=ink,
+ corner/.style={fill=cgrey,draw=muted,line width=0.4pt},centre/.style={fill=white,draw=muted,line width=0.4pt},
+ low/.style={fill=cdark,draw=muted,line width=0.4pt},high/.style={fill=clight,draw=muted,line width=0.4pt}]
+% BEGIN scripts/figure_cube.py
+\draw[centre] (-0.866,2.500) -- (0.000,2.000) -- (-0.866,1.500) -- (-1.732,2.000) -- cycle;
+\draw[centre] (-1.732,-1.000) -- (-0.866,-1.500) -- (-0.866,-0.500) -- (-1.732,0.000) -- cycle;
+\draw[centre] (-1.732,-2.000) -- (-0.866,-2.500) -- (-0.866,-1.500) -- (-1.732,-1.000) -- cycle;
+\draw[centre] (-2.598,-0.500) -- (-1.732,-1.000) -- (-1.732,0.000) -- (-2.598,0.500) -- cycle;
+\draw[centre] (-2.598,-1.500) -- (-1.732,-2.000) -- (-1.732,-1.000) -- (-2.598,-0.500) -- cycle;
+\draw[centre] (0.000,2.000) -- (0.866,1.500) -- (0.000,1.000) -- (-0.866,1.500) -- cycle;
+\draw[centre] (0.000,3.000) -- (0.866,2.500) -- (0.000,2.000) -- (-0.866,2.500) -- cycle;
+\draw[centre] (0.866,2.500) -- (1.732,2.000) -- (0.866,1.500) -- (0.000,2.000) -- cycle;
+\draw[centre] (1.732,-1.000) -- (1.732,0.000) -- (0.866,-0.500) -- (0.866,-1.500) -- cycle;
+\draw[centre] (1.732,-2.000) -- (1.732,-1.000) -- (0.866,-1.500) -- (0.866,-2.500) -- cycle;
+\draw[centre] (2.598,-0.500) -- (2.598,0.500) -- (1.732,0.000) -- (1.732,-1.000) -- cycle;
+\draw[centre] (2.598,-1.500) -- (2.598,-0.500) -- (1.732,-1.000) -- (1.732,-2.000) -- cycle;
+\draw[corner] (-0.866,-0.500) -- (0.000,-1.000) -- (0.000,0.000) -- (-0.866,0.500) -- cycle;
+\draw[corner] (-0.866,-3.500) -- (0.000,-4.000) -- (0.000,-3.000) -- (-0.866,-2.500) -- cycle;
+\draw[corner] (-2.598,2.500) -- (-1.732,2.000) -- (-2.598,1.500) -- (-3.464,2.000) -- cycle;
+\draw[corner] (-3.464,-2.000) -- (-2.598,-2.500) -- (-2.598,-1.500) -- (-3.464,-1.000) -- cycle;
+\draw[corner] (-3.464,1.000) -- (-2.598,0.500) -- (-2.598,1.500) -- (-3.464,2.000) -- cycle;
+\draw[corner] (0.000,1.000) -- (0.866,0.500) -- (0.000,0.000) -- (-0.866,0.500) -- cycle;
+\draw[corner] (0.000,4.000) -- (0.866,3.500) -- (0.000,3.000) -- (-0.866,3.500) -- cycle;
+\draw[corner] (0.866,-0.500) -- (0.866,0.500) -- (0.000,0.000) -- (0.000,-1.000) -- cycle;
+\draw[corner] (0.866,-3.500) -- (0.866,-2.500) -- (0.000,-3.000) -- (0.000,-4.000) -- cycle;
+\draw[corner] (2.598,2.500) -- (3.464,2.000) -- (2.598,1.500) -- (1.732,2.000) -- cycle;
+\draw[corner] (3.464,-2.000) -- (3.464,-1.000) -- (2.598,-1.500) -- (2.598,-2.500) -- cycle;
+\draw[corner] (3.464,1.000) -- (3.464,2.000) -- (2.598,1.500) -- (2.598,0.500) -- cycle;
+\draw[high] (-0.866,-2.500) -- (0.000,-3.000) -- (0.000,-2.000) -- (-0.866,-1.500) -- cycle;
+\draw[high] (-0.866,3.500) -- (0.000,3.000) -- (-0.866,2.500) -- (-1.732,3.000) -- cycle;
+\draw[high] (-1.732,-3.000) -- (-0.866,-3.500) -- (-0.866,-2.500) -- (-1.732,-2.000) -- cycle;
+\draw[high] (-1.732,2.000) -- (-0.866,1.500) -- (-1.732,1.000) -- (-2.598,1.500) -- cycle;
+\draw[high] (-2.598,0.500) -- (-1.732,0.000) -- (-1.732,1.000) -- (-2.598,1.500) -- cycle;
+\draw[high] (-3.464,0.000) -- (-2.598,-0.500) -- (-2.598,0.500) -- (-3.464,1.000) -- cycle;
+\draw[high] (0.866,-2.500) -- (0.866,-1.500) -- (0.000,-2.000) -- (0.000,-3.000) -- cycle;
+\draw[high] (0.866,1.500) -- (1.732,1.000) -- (0.866,0.500) -- (0.000,1.000) -- cycle;
+\draw[high] (1.732,0.000) -- (1.732,1.000) -- (0.866,0.500) -- (0.866,-0.500) -- cycle;
+\draw[high] (1.732,3.000) -- (2.598,2.500) -- (1.732,2.000) -- (0.866,2.500) -- cycle;
+\draw[high] (2.598,-2.500) -- (2.598,-1.500) -- (1.732,-2.000) -- (1.732,-3.000) -- cycle;
+\draw[high] (3.464,0.000) -- (3.464,1.000) -- (2.598,0.500) -- (2.598,-0.500) -- cycle;
+\draw[low] (-0.866,-1.500) -- (0.000,-2.000) -- (0.000,-1.000) -- (-0.866,-0.500) -- cycle;
+\draw[low] (-0.866,1.500) -- (0.000,1.000) -- (-0.866,0.500) -- (-1.732,1.000) -- cycle;
+\draw[low] (-1.732,0.000) -- (-0.866,-0.500) -- (-0.866,0.500) -- (-1.732,1.000) -- cycle;
+\draw[low] (-1.732,3.000) -- (-0.866,2.500) -- (-1.732,2.000) -- (-2.598,2.500) -- cycle;
+\draw[low] (-2.598,-2.500) -- (-1.732,-3.000) -- (-1.732,-2.000) -- (-2.598,-1.500) -- cycle;
+\draw[low] (-3.464,-1.000) -- (-2.598,-1.500) -- (-2.598,-0.500) -- (-3.464,0.000) -- cycle;
+\draw[low] (0.866,-1.500) -- (0.866,-0.500) -- (0.000,-1.000) -- (0.000,-2.000) -- cycle;
+\draw[low] (0.866,3.500) -- (1.732,3.000) -- (0.866,2.500) -- (0.000,3.000) -- cycle;
+\draw[low] (1.732,-3.000) -- (1.732,-2.000) -- (0.866,-2.500) -- (0.866,-3.500) -- cycle;
+\draw[low] (1.732,2.000) -- (2.598,1.500) -- (1.732,1.000) -- (0.866,1.500) -- cycle;
+\draw[low] (2.598,0.500) -- (2.598,1.500) -- (1.732,1.000) -- (1.732,0.000) -- cycle;
+\draw[low] (3.464,-1.000) -- (3.464,0.000) -- (2.598,-0.500) -- (2.598,-1.500) -- cycle;
+% END scripts/figure_cube.py
+\node at (0,4.45) {U};
+\node[anchor=east] at (-3.55,-0.05) {F};
+\node[anchor=west] at (3.55,-0.05) {R};
+\draw[-{Stealth[length=4pt]},muted] (-3.35,-2.35) -- node[below left,font=\footnotesize,inner sep=1pt]{axis 0} (-1.60,-3.36);
+\draw[-{Stealth[length=4pt]},muted] (3.35,-2.35) -- node[below right,font=\footnotesize,inner sep=1pt]{axis 2} (1.60,-3.36);
+\draw[-{Stealth[length=4pt]},muted] (4.35,-1.55) -- node[right,font=\footnotesize,inner sep=2pt]{axis 1} (4.35,0.45);
+\node at (0,-5.05) {(a)};
+% the twelve patterns
+\begin{scope}[xshift=4.6cm,yshift=0.35cm]
+\newcommand{\pat}[6]{% x y alpha beta gamma epsilon
+ \foreach \z in {0,1} \foreach \u in {0,1} \foreach \w in {0,1} {
+  \pgfmathtruncatemacro{\v}{mod(#3*\u+#4*\w+#5*\z+#6,2)}
+  \ifnum\v=0 \fill[cdark] (#1+\z*1.15+\u*0.45,#2+\w*0.45) rectangle ++(0.45,0.45);\fi
+  \draw[muted,line width=0.4pt] (#1+\z*1.15+\u*0.45,#2+\w*0.45) rectangle ++(0.45,0.45);}}
+\foreach \a/\b/\c/\r/\t in {0/0/1/3/{$\zeta=0,1$}, 1/0/0/2/{$\xi=0,1$}, 0/1/0/1/{$\eta=0,1$}, 1/0/1/0/{$\xi+\zeta=0,1$}, 0/1/1/-1/{$\eta+\zeta=0,1$}, 1/1/0/-2/{$\xi+\eta=0,1$}} {
+  \pat{3.2}{\r*1.45-0.7}{\a}{\b}{\c}{0}
+  \pat{6.1}{\r*1.45-0.7}{\a}{\b}{\c}{1}
+  \node[anchor=east,font=\footnotesize] at (2.9,\r*1.45-0.25) {\t};}
+\foreach \x in {3.2,6.1} {\node[font=\footnotesize] at (\x+0.45,4.95) {B}; \node[font=\footnotesize] at (\x+1.60,4.95) {F};}
+\node at (4.4,-5.62) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The faces U, F and R. Corners are grey and centres are white. The wings on the places of $\LOW$ are dark, those on the places of $\HIGH$ are light.
+(b) The twelve patterns of \cref{def:patterns}. Each pattern consists of the four centres of B and the four centres of F, both seen from the front; the dark squares form the pattern.}
+\label{fig:cube}
+\end{figure}
+
+\subsection{Signs}\label{ssec:signs}
+For $g\in\Gamma$ let $p_g=\pm1$ be the sign of the permutation of the $24$ wing places that $g$ induces.
+We call it the \emph{wing sign} of $g$.
+A quarter turn of an outer layer permutes the wings in two cycles of length $4$ and a quarter turn of an inner layer in one.
+So $p_g$ counts the quarter turns of inner layers modulo $2$; it is $1$ for rotations of the whole cube, in which two inner layers turn.
+
+\begin{lemma}[\lean{sign_of_comm}, \lean{exists_flip}]\label{lem:sign}
+Let $\tau$ be a permutation of the wing places that commutes with $\mu$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\tau$ maps $\LOW$ to $\LOW$, then $\sgn\tau=1$.
+\item In general there is a permutation $\varepsilon$ that exchanges the two wing places of some edges and fixes all other places, such that $\tau\varepsilon$ maps $\LOW$ to $\LOW$.
+Then $\sgn\tau=\sgn\varepsilon=(-1)^f$, where $f$ is the number of these edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The restriction of $\tau$ to $\HIGH$ is the conjugate under $\mu$ of its restriction to $\LOW$, so both have the same sign.
+(ii) Let $\varepsilon$ exchange the two places of those edges for which $\tau$ maps the place in $\LOW$ to $\HIGH$.
+Then $\varepsilon$ commutes with $\mu$, and (i) applies to $\tau\varepsilon$.
+\end{proof}
+
+\subsection{Centres and their patterns}\label{ssec:centres}
+The \emph{centre colours} of $g\in\Gamma$ are the restriction $c_g$ of the colouring $gs_0$ to the $24$ centre places.
+Every colour occurs at four centre places; we call such maps \emph{balanced} (\lean{colours_balanced}).
+The colours of two opposite faces form a \emph{pair of colours}: the pair $0$ consists of L and R, the pair $1$ of D and U, and the pair $2$ of B and F.
+The first-named colour is the \emph{first colour} of the pair.
+We say that a pair of colours $P$ is \emph{on the axis} $a$ if its two colours occupy exactly the eight centre places of the two faces $x_a=0$ and $x_a=5$ (\lean{OnAxis}).
+
+\begin{definition}[\lean{InP12}]\label{def:patterns}
+For a centre place on the face B or F let $\xi=1$ if it is on the right side ($\lay_0=2$) and $\xi=0$ otherwise, $\eta=1$ if it is in the upper half ($\lay_1=2$) and $\eta=0$ otherwise, and $\zeta=1$ if it is on F and $\zeta=0$ if it is on B.
+Let $P$ be a pair of colours on the axis $2$.
+The \emph{pattern} of $P$ is the set of the four places with the first colour of $P$.
+Let $\Pat$ be the set of the twelve patterns of the form
+\[
+\alpha\xi+\beta\eta+\gamma\zeta\equiv\epsilon \pmod 2,\qquad (\alpha,\beta,\gamma)\notin\{(0,0,0),(1,1,1)\} .
+\]
+\end{definition}
+
+There are $\binom84=70$ patterns.
+The twelve patterns in $\Pat$ are shown in \cref{fig:cube}(b).
+They are the patterns that arise from the pattern $\zeta=0$ of the solved cube by the turns that are allowed in stage 3 (a check by computer; see \cref{ssec:own}).
+
+% =====================================================================================================
+\section{The stages}\label{sec:stages}
+
+In this section we define the goals of the stages and prove that the end of each stage is an admissible start of the next one.
+All proofs are formalised, except that of \cref{prop:legal}.
+
+\subsection{Names for the wings}\label{ssec:names}
+Partners have the same colours, and the final position does not tell us how the two wings of an edge were distributed in between.
+We may therefore choose which of the two is brought to $\LOW$.
+
+\begin{definition}\label{def:naming}
+Let $M$ be a pairing and $p=\pm1$.
+A \emph{naming} for $(M,p)$ is a permutation $\varphi$ of the $24$ wing places with
+\[
+\varphi\mu\varphi^{-1}=M \qquad\text{and}\qquad \sgn\varphi=p .
+\]
+A naming for $g\in\Gamma$ is a naming for $(M_g,p_g)$.
+\end{definition}
+
+We read $\varphi(i)=j$ as follows: the wing on the place $j$ gets the name $i$.
+The first condition says that partners get the names of partners.
+The permutation $g$ itself is a naming for $g$, the one with the true names.
+If $\varphi$ is a naming for $g$ and $h\in\Gamma$, then $h\varphi$ is a naming for $hg$.
+
+\begin{proposition}\label{prop:legal}
+Let $M$ be a pairing and $p=\pm1$.
+A set $S$ of wing places has the form $S=\varphi(\LOW)$ with a naming $\varphi$ for $(M,p)$ if and only if $S$ contains exactly one place of each of the twelve pairs of $M$ and a certain parity condition holds; there are exactly $2^{11}=\num{2048}$ such sets.
+If in such a set one place is replaced by its partner, the parity condition is violated.
+\end{proposition}
+\begin{proof}
+Let $S$ contain one place of each pair of $M$.
+The permutations $\varphi$ with $\varphi\mu\varphi^{-1}=M$ and $\varphi(\LOW)=S$ are given by the bijections from $\LOW$ to $S$, since $\varphi\mu=M\varphi$.
+Two of them differ by a permutation that commutes with $\mu$ and maps $\LOW$ to $\LOW$, so by \cref{lem:sign} they have the same sign.
+Denote it by $\sigma(S)$.
+If $S'$ arises from $S$ by replacing the place $x$ by $M(x)$, then we get a permutation for $S'$ by composing one for $S$ with the transposition of $x$ and $M(x)$, so $\sigma(S')=-\sigma(S)$.
+Hence exactly half of the $2^{12}$ sets satisfy $\sigma(S)=p$.
+\end{proof}
+
+We call the sets of \cref{prop:legal} the \emph{legal sets} of $(M,p)$.
+
+\subsection{Stage 2 and good columns}
+\begin{definition}[\lean{Goal2}, \lean{Target}, \lean{AtGoal2}]\label{def:goal2}
+Let $P$ be a pair of colours, $c$ a colouring of the centre places and $p=\pm1$.
+We call $(c,p)$ a \emph{target} for $P$ if every pair of colours is on an axis, $P$ is on the axis $2$ with a pattern in $\Pat$, and $p=1$.
+
+Let $\varphi$ be a permutation of the wing places.
+The pair $(\varphi,c)$ is a \emph{goal of stage 2} for $P$ if $(c,\sgn\varphi)$ is a target for $P$ and $\varphi(\LOW)$ is $\LOW$ or $\HIGH$.
+We say that $g\in\Gamma$ is \emph{at the goal of stage 2} if $(\varphi,c_g)$ is such a goal for some $P$ and some naming $\varphi$ for $g$.
+\end{definition}
+
+For a set $T$ of turns, a \emph{word} of length $n$ in $T$ is a sequence of $n$ elements of $T$; it acts as the product of its elements, the first one acting first.
+An element $h\in\Gamma$ acts on colourings of the centre places by $(hc)(x)=c(h^{-1}x)$.
+
+\begin{definition}[\lean{Good}]\label{def:good}
+Let $T$ be a set of turns, $n\ge0$ and $P$ a pair of colours.
+The pair $(c,p)$ is \emph{good for $n$ turns from $T$} if for \emph{every} pairing $M$ there are a naming $\varphi$ for $(M,p)$, a word $w$ in $T$ of length at most $n$ and a rotation $\rho$ such that $(\rho w\varphi,\rho wc)$ is a goal of stage 2 for~$P$.
+\end{definition}
+
+Thus, if the centre colours and the wing sign of $g$ are good for $n$ turns, then stage 2 takes at most $n$ turns, whatever the positions of the wings are.
+
+\begin{lemma}[\lean{Good.column}]\label{lem:column}
+Whether $(c,p)$ is good for $n$ turns from $T$ depends only on the places of the three pairs of colours, the places of the first colour of $P$, and $p$.
+\end{lemma}
+
+If $P$ is on the axis $2$, we call these data the \emph{column} of $(c,p)$.
+There are
+\[
+\binom{16}{8}\cdot\binom84\cdot2=\num{12870}\cdot70\cdot2=\num{1801800}
+\]
+columns: the places of one of the other two pairs among the sixteen centre places of the four side faces, the pattern of $P$, and the sign.
+
+\subsection{Stage 1}
+\begin{definition}[\lean{Reach1}]\label{def:reach}
+Let $T$ be a set of turns, $n\ge0$ and let $\mathcal G$ be a set of pairs $(c,p)$.
+We say that $(c,p)$ is \emph{within $n$ turns of $\mathcal G$} if there are a word $w$ in $T$ of length at most $n$ and a rotation $\rho$ with $(\rho wc,\;p_{\rho w}\,p)\in\mathcal G$.
+\end{definition}
+
+\begin{lemma}[\lean{reach_solves}, \lean{good_solves}]\label{lem:compose}
+Let $T$ be a set of turns that count as one move of the metric $M$, and let $g\in\Gamma$.
+\begin{enumerate}[label=(\roman*)]
+\item Suppose that $(c_g,p_g)$ is within $n$ turns of $\mathcal G$, and that $qs_0$ is solvable in $k$ moves for all $q\in\Gamma$ with $(c_q,p_q)\in\mathcal G$.
+Then $gs_0$ is solvable in $n+k$ moves.
+\item Suppose that $(c_g,p_g)$ is good for $n$ turns from $T$, and that $qs_0$ is solvable in $k$ moves for all $q\in\Gamma$ that are at the goal of stage 2.
+Then $gs_0$ is solvable in $n+k$ moves.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In both cases there are a word $w$ of at most $n$ turns and a rotation $\rho$ such that $q=\rho wg$ satisfies the second assumption; in (ii) one uses the definition for the pairing $M=M_g$.
+Now apply \cref{lem:add}.
+\end{proof}
+
+\subsection{Stage 3}\label{ssec:stage3}
+Let $\Tst$ be the set of the following $33$ turns (\lean{T33}): the half turns of the seven blocks of at most two layers along each axis, the quarter turns of the two outer layers along the axes $0$ and $1$, and the four compound moves of \cref{lem:compound}.
+Let $\Tsto$ and $\Tsts$ be the sets of those turns in $\Tst$ that are moves of \OBTM{} and of \SSTM, respectively; each of them has $20$ elements (\lean{T20o}, \lean{T20s}).
+The turns in $\Tst$ map $\LOW$ to $\LOW$, induce even permutations of the wing places, keep every pair of colours on its axis, and map patterns in $\Pat$ to patterns in $\Pat$.
+
+\begin{definition}[\lean{Start3}, \lean{Near3}, \lean{Goal3}, \lean{Stage3}]\label{def:stage3}
+A \emph{state of stage 3} is a triple $(M,c,b)$ with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item $M=\varphi\mu\varphi^{-1}$ for an even permutation $\varphi$ of the wing places with $\varphi(\LOW)=\LOW$.
+\item $c$ is a balanced colouring of the centre places for which the pair of colours $P$ is on the axis $P$, for $P=0,1,2$, and the pattern of the pair $2$ is in $\Pat$.
+\item $b=\pm1$.
+\end{enumerate}
+A turn $m=r_a^v$ in $\Tst$ maps $(M,c,b)$ to $(mMm^{-1},mc,\chi(m)b)$, where $\chi(m)$ is $-1$ to the number of inner layers that make a half turn in $m$, that is, of the $j\in\{1,2\}$ with $v_j=2$ (\lean{chi}).
+The four \emph{goals of stage 3} are the states $(\mu,\rho c_0,1)$, where $c_0$ is the solved colouring of the centre places and $\rho\in\{1,o_0^2,o_1^2,o_2^2\}$.
+For $T\subseteq\Tst$ we say that \emph{stage 3 needs at most $n$ turns from $T$} if every state of stage 3 is brought to a goal by some word in $T$ of length at most $n$.
+\end{definition}
+
+A pairing as in (a) maps $\LOW$ bijectively to $\HIGH$.
+There are $12!$ such bijections, and half of them come from an even $\varphi$.
+Hence there are
+\begin{equation}\label{eq:s3size}
+\frac{12!}2\cdot70\cdot70\cdot12\cdot2=\num{28165294080000}
+\end{equation}
+states.
+The sign $b$ prepares the last stage: it compares the permutation of the twelve edges with that of the eight corners.
+For a permutation $\psi$ of the wing places with $\psi(\LOW)=\LOW$ let $\sgn_{\LOW}\psi$ be the sign of its restriction to $\LOW$, and for $g\in\Gamma$ let $q_g$ be the sign of the permutation of the $24$ corner places.
+
+\begin{theorem}[\lean{goal2_ready}]\label{thm:handoff}
+Let $g\in\Gamma$ be at the goal of stage 2.
+Then there are a rotation $\sigma$ and a permutation $\varepsilon$ that exchanges the two wing places of an even number of edges and fixes all other places, such that $g'=g\sigma$ has the following properties: $\psi=g'\varepsilon$ maps $\LOW$ to $\LOW$, and $(M_{g'},\,c_{g'},\,\sgn_{\LOW}\psi\cdot q_{g'})$ is a state of stage 3.
+\end{theorem}
+\begin{proof}
+Let $\varphi$ be a naming for $g$ such that $(\varphi,c_g)$ is a goal of stage 2 for the pair of colours $P$.
+In particular $p_g=\sgn\varphi=1$.
+
+\emph{Colours.}
+Each of the three pairs of colours is on an axis, and different pairs are on different axes.
+The rotations induce all $3!$ permutations of the axes.
+Hence there is a rotation $\sigma$ such that the renaming of the colours that belongs to $\sigma$ (\cref{lem:rename}) gives the colours on the axis $a$ the names of the pair $a$, for $a=0,1,2$.
+So $c_{g'}$ has the pair $a$ on the axis $a$.
+The pattern of the pair $2$ is now the pattern of $P$ or its complement, and $\Pat$ contains with every pattern its complement.
+
+\emph{Wings.}
+Since $\sigma$ commutes with $\mu$ and is even on the wings, $M_{g'}=M_g$ and $p_{g'}=1$.
+If $\varphi(\LOW)=\HIGH$, we replace $\varphi$ by $\varphi\mu$; this is again a naming for $g$, since $\mu$ consists of twelve transpositions and is even.
+So we may assume that $\varphi(\LOW)=\LOW$.
+Now $\varphi\mu\varphi^{-1}=M_{g'}=g'\mu g'^{-1}$, so $\tau=\varphi^{-1}g'$ commutes with $\mu$, and by \cref{lem:sign} there is an $\varepsilon$ that exchanges the places of $f$ edges such that $\tau\varepsilon$ maps $\LOW$ to $\LOW$.
+Then $\psi=g'\varepsilon=\varphi\tau\varepsilon$ maps $\LOW$ to $\LOW$.
+Moreover $\sgn\psi=\sgn\varphi\cdot\sgn(\tau\varepsilon)=1$ by \cref{lem:sign}(i), and since $\sgn g'=1$, also $(-1)^f=\sgn\varepsilon=1$.
+Finally, $\varepsilon$ commutes with $\mu$, so $\psi\mu\psi^{-1}=M_{g'}$, and $\psi$ is even.
+\end{proof}
+
+\Cref{thm:handoff} is what the \emph{evenness} of the namings is good for: since $f$ is even, no single flipped edge is left over for the last stage, where it could not be repaired.
+It also explains the target of stage 2.
+If the wing sign were $-1$, then no naming with $\varphi(\LOW)=\LOW$ would lead to a state of stage 3.
+
+\subsection{Stage 4}\label{ssec:stage4}
+\begin{theorem}[\lean{paired_is_face}]\label{thm:three}
+Let $g\in\Gamma$ have solved centres, $c_g=c_0$.
+Suppose that $g$ acts on the wing places as $\alpha\varepsilon$, where
+\begin{itemize}
+\item $\alpha$ commutes with $\mu$, maps $\LOW$ to $\LOW$ and satisfies $\sgn_{\LOW}\alpha=q_g$, and
+\item $\varepsilon$ exchanges the two wing places of an even number of edges and fixes all other places.
+\end{itemize}
+Then $gs_0=fs_0$ for a product $f$ of turns of single outer layers.
+\end{theorem}
+\begin{proof}
+A corner lies in outer layers only.
+So there is a product $f_1$ of turns of outer layers that acts on the corner places in the same way as $g$.
+A turn of an outer layer moves the wings edge by edge, flips an even number of edges, and induces permutations of the same sign on the twelve edges and on the corners.
+Therefore $h=f_1^{-1}g$ fixes all corner places and acts on the wing places as $\alpha'\varepsilon'$, where $\alpha'$ is as $\alpha$, with $\sgn_{\LOW}\alpha'=1$, and $\varepsilon'$ as $\varepsilon$.
+These permutations form a group that is generated by the $10$ three-cycles $(0\;1\;j)$ of edges and the $11$ simultaneous flips of the edges $0$ and $j$.
+For each of these $21$ generators there is an explicit word in the turns of the outer layers that acts in this way on the wings and trivially on the corners; the kernel evaluates these words.
+So there is a product $f_2$ of turns of outer layers that agrees with $h$ on the corner places and the wings.
+Put $f=f_1f_2$.
+Then $gs_0$ and $fs_0$ agree on the places of the corners and wings, and on the centre places both are solved, because turns of outer layers permute the centres of each face.
+\end{proof}
+
+\begin{theorem}[Rokicki, Kociemba, Davidson and Dethridge~\cite{RKDD13}; axiom \lean{cube3_diameter}]\label{thm:cube3}
+Every colouring $fs_0$, where $f$ is a product of turns of single outer layers, can be solved by at most $20$ turns of single outer layers.
+\end{theorem}
+
+This is the statement that God's number of the \three{} cube is at most $20$.
+If only outer layers turn, then the four centres of a face stay together, and so do the two wings of every edge, and the \cube{} cube is a \three{} cube with a wide middle layer.
+
+\begin{theorem}[\lean{stage3_solves}]\label{thm:s34}
+Let $T\subseteq\Tst$ be a set of turns that count as one move of the metric $M$, and suppose that stage 3 needs at most $n$ turns from $T$.
+If $g\in\Gamma$ is at the goal of stage 2, then $gs_0$ is solvable in $n+20$ moves.
+\end{theorem}
+\begin{proof}
+Take $g'$, $\varepsilon$ and $\psi$ from \cref{thm:handoff}.
+By \cref{lem:rename} it is enough to solve $g's_0$.
+There is a word $w$ in $T$ of length at most $n$ that brings the state of $g'$ to a goal $(\mu,\rho c_0,1)$.
+Let $u=\rho^{-1}wg'$.
+Then $c_u=c_0$.
+On the wing places $u$ acts as $\alpha\varepsilon$ with $\alpha=\rho^{-1}w\psi$.
+Here $\alpha$ commutes with $\mu$, because $w M_{g'}w^{-1}=\mu$, and it maps $\LOW$ to $\LOW$, because $w$, $\psi$ and the half turn $\rho$ do.
+For every turn $m$ in $\Tst$ one has $\chi(m)=\sgn_{\LOW}m\cdot q_m$ (\lean{T33_chi}).
+So the third component of the goal gives $\sgn_{\LOW}(w\psi)\cdot q_{wg'}=1$, and since $\sgn_{\LOW}\rho=q_\rho$ (\lean{half_legal}), it follows that $\sgn_{\LOW}\alpha=q_u$.
+By \cref{thm:three,thm:cube3} the colouring $us_0$ is solved by at most $20$ turns of outer layers.
+These are moves in all three metrics.
+Now \cref{lem:add} gives the claim.
+\end{proof}
+
+% =====================================================================================================
+\section{How the searches work}\label{sec:search}
+
+The axioms of the formal proof are statements about all states of a stage.
+The programs do not visit all these states one after the other; they use symmetries and other short cuts.
+In this section we explain them and prove that they are allowed.
+The bounds do not depend on this section in the formal sense, but it is the reason to believe the axioms.
+
+\subsection{Distances}\label{ssec:distances}
+Let $S$ be a set of states, $T$ a set of maps $S\to S$, the moves, and let some states be goals.
+We say that a state is \emph{within} $n$ if at most $n$ moves from $T$ lead from it to a goal (\lean{Search.Within}).
+Let $B_n$ be the set of these states, and $U_n$ its complement.
+
+\begin{lemma}\label{lem:search}
+\begin{enumerate}[label=(\roman*)]
+\item \textup{(Symmetry; \lean{within_symm_iff}.)}
+Let $\sigma$ be a bijection of $S$ that maps goals to goals, as does $\sigma^{-1}$, and suppose that $T$ contains with $m$ also $\sigma m\sigma^{-1}$ and $\sigma^{-1}m\sigma$.
+Then $x\in B_n$ if and only if $\sigma(x)\in B_n$.
+\item \textup{(Axis splitting; \lean{not_within_axes}.)}
+Let $T$ be the union of sets $T_a$, where $a$ runs over a non-empty set.
+Then $x\in U_{n+1}$ if and only if for every $a$ neither $x$ nor any $m(x)$ with $m\in T_a$ is in $B_n$.
+\item \textup{(Last layers; \lean{last_layer}.)}
+We have $x\in U_{n+1}$ if and only if $x\in U_n$ and $m(x)\in U_n$ for all $m\in T$.
+\item \textup{(Two balls; \lean{within_add}.)}
+We have $x\in B_{a+b}$ if and only if some sequence of at most $b$ moves leads from $x$ into $B_a$.
+\item \textup{(Projection; \lean{within_project}.)}
+Let $\pi$ be a map from positions to states that is compatible with the moves.
+If $\pi(y)\in B_n$, then at most $n$ moves lead from $y$ to a position $y'$ for which $\pi(y')$ is a goal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All statements follow by induction from the fact that a state is in $B_{n+1}$ if and only if it is in $B_n$ or some move leads from it into $B_n$.
+\end{proof}
+
+Part (iii) is useful when almost all states have been reached: then $U_n$ is small, and $U_{n+1}$ can be computed from $U_n$ alone.
+Part (ii) is used for one step of the search of stage 3, in which $U_n$ is still too large to be stored in memory.
+
+\subsection{Symmetries}\label{ssec:symmetry}
+The $48$ symmetries of the geometric cube, the rotations and the reflections, permute the places.
+A symmetry $\sigma$ maps axes to axes and layers to layers, and it maps a turn to a turn about another axis or in the other direction.
+On the wing places, on the centre places and on the turns this is given by explicit tables in Lean, and the kernel checks that they fit together (\lean{sym_table}, \lean{sym_turn}).
+Sixteen of the symmetries map the axis $2$ to itself (\lean{keeps_card}).
+
+\begin{theorem}\label{thm:symmetry}
+\begin{enumerate}[label=(\roman*)]
+\item \textup{(\lean{Reach1.recolour}, \lean{sym_btm_stage1}, \lean{sym_obtm_stage1}, \lean{sym_sstm_p12}, \lean{sym_sstm_zg}.)}
+Let $\mathcal G$ be one of the goals of stage 1 in \cref{sec:btm,sec:obtm,sec:sstm}.
+Whether $(c,p)$ is within $n$ moves of $\mathcal G$ does not change if a symmetry is applied to $c$, or if the names of the colours are changed in a way that keeps $\mathcal G$.
+\item \textup{(\lean{Good.sym}, \lean{Good.recolour}.)}
+Let $T$ be $\Tsec$, $\Tsecs$ or the set of all moves of a metric.
+Whether $(c,p)$ is good for $n$ turns from $T$ does not change if one of the $16$ symmetries that keep the axis $2$ is applied to $c$, if the two colours of $P$ are exchanged, or if the other two pairs of colours are exchanged.
+\item \textup{(\lean{Start3.sym}, \lean{sym_stage3_btm}, \lean{sym_stage3_obtm}, \lean{sym_stage3_sstm}, \lean{keeps3_card}.)}
+There are $64$ maps, given by the $16$ symmetries together with exchanges of the two colours of a pair, that map the states of stage 3 to states of stage 3 and preserve the distance to the goals for $T=\Tst$, $\Tsto$ and $\Tsts$.
+\end{enumerate}
+\end{theorem}
+
+The sets of turns $\Tsec$ and $\Tsecs$ are defined in \cref{ssec:zg8s2,ssec:sstmcols}.
+By \cref{thm:symmetry} it is enough to examine one state of each class of states under these maps.
+\Cref{tab:classes} gives the numbers of classes.
+We computed them with Burnside's lemma from the maps that are defined in the Lean files (\cref{ssec:own}), and they are the numbers that the search programs report.
+
+\begin{table}[ht]
+\centering
+\caption{States and classes.
+A state of stage 1 consists of the eight places of the special pair, the four places of its first colour, the eight places of one of the other pairs, and the wing sign.}
+\label{tab:classes}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & states & maps & classes\\
+\midrule
+stage 1: $\binom{24}8\cdot\binom84\cdot\binom{16}8\cdot2$ & \num{1325171647800} & 192 & \num{6902491710}\\
+columns, start of stage 2 & \num{1801800} & 64 & \num{30472}\\
+columns with a pattern in $\Pat$ & \num{308880} & 64 & \num{5856}\\
+stage 3, see \eqref{eq:s3size} & \num{28165294080000} & 64 & \num{440113212144}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Deciding whether a column is good}\label{ssec:pairings}
+Fix a set $T$ of turns, a number $n$ and a column $(c,p)$ of the pair $P$.
+A \emph{wing set} is a set of twelve wing places; there are $\binom{24}{12}=\num{2704156}$ wing sets.
+We say that the wing set $S$ is \emph{reached} if there are a word $w$ in $T$ of length at most $n$ and a rotation $\rho$ such that $(\rho wc,p_{\rho w}p)$ is a target for $P$ and $\rho w$ maps $S$ to $\LOW$ or $\HIGH$.
+Let $U$ be the set of the wing sets that are not reached.
+A breadth-first search from the goals finds the reached sets of all columns at once.
+Its states are the pairs of a wing set and a column, of which there are
+\[
+\num{2704156}\cdot\num{1801800}=\num{4872348280800} .
+\]
+
+\begin{proposition}\label{prop:good}
+The column $(c,p)$ is good for $n$ turns from $T$ if and only if there is no pairing $M$ for which all \num{2048} legal sets of $(M,p)$ belong to $U$.
+\end{proposition}
+\begin{proof}
+Let $\varphi$ be a naming for $(M,p)$ and $S=\varphi(\LOW)$.
+Then $(\rho w\varphi,\rho wc)$ is a goal of stage 2 if and only if $\rho w(S)$ is $\LOW$ or $\HIGH$ and $(\rho wc,\sgn(\rho w\varphi))$ is a target, and $\sgn(\rho w\varphi)=p_{\rho w}p$.
+So $M$ satisfies the condition of \cref{def:good} if and only if one of its legal sets is reached.
+\end{proof}
+
+We call a pairing \emph{bad} for $U$ and $p$ if all its legal sets belong to $U$.
+If $|U|<\num{2048}$, there is no bad pairing (the \emph{counting test}).
+In general we have to search among the \num{316234143225} pairings.
+This is done by choosing the pairs one after the other and stopping as soon as a partial choice cannot be completed.
+Two different ways to do this were used.
+
+\emph{First method} (the search programs).
+Fix an order of the wing places.
+For a pairing $M$ let $S_0$ be the set of the smaller places of all pairs.
+There are \num{208012} candidates for this set.
+If $M$ is bad and $S_0$ is legal, then all sets that arise from $S_0$ by exchanging partners in an even number of pairs belong to $U$; if $S_0$ is not legal, this holds for an odd number of pairs.
+For every candidate $S_0$ and each of the two cases, the program assigns partners to the places of $S_0$ one after the other and stops when an exchange within the pairs that are already fixed leads to a set outside $U$.
+
+\emph{Second method} (the rechecks).
+It is based on the following observation.
+
+\begin{proposition}\label{prop:pairs}
+Let $\{x_1,y_1\},\dots,\{x_k,y_k\}$ be disjoint pairs of wing places, $0\le k\le11$, and let $F$ be the set of the other $24-2k$ places.
+Let $A_k$ be the set of all sets $R\subset F$ of size $12-k$ such that $R\cup\{z_1,\dots,z_k\}\in U$ for all choices $z_i\in\{x_i,y_i\}$ in which the number of $i$ with $z_i=y_i$ is even, and let $B_k$ be the same with ``odd'' instead of ``even''.
+\begin{enumerate}[label=(\roman*)]
+\item If a bad pairing contains the $k$ pairs, then $|A_k|\ge2^{11-k}$ and $|B_k|\ge2^{11-k}$.
+\item For a further pair $\{x,y\}\subset F$ one has
+\[
+A_{k+1}=\{R: R\cup\{x\}\in A_k,\ R\cup\{y\}\in B_k\},\qquad
+B_{k+1}=\{R: R\cup\{x\}\in B_k,\ R\cup\{y\}\in A_k\} .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $R$ contain one place of each of the $12-k$ other pairs of the bad pairing.
+By \cref{prop:legal} the sets $R\cup\{z_1,\dots,z_k\}$ are legal either for all choices with an even number of $y_i$ and no other, or for all choices with an odd number and no other.
+So $R\in A_k$ or $R\in B_k$, respectively, and if one place of $R$ is replaced by its partner, the two cases are exchanged.
+Since $k\le11$, each case occurs for half of the $2^{12-k}$ sets $R$.
+Part (ii) follows from the definitions.
+\end{proof}
+
+The second method chooses the partner of the next place in all possible ways, computes $A_{k+1}$ and $B_{k+1}$ from $A_k$ and $B_k$, and goes back if one of them is too small.
+
+\subsection{Certificates}\label{ssec:certificates}
+In \SSTM{} and \OBTM{} some states of stage 1 remain for which no route is short enough.
+For such a state $(c,p)$ one can still show directly that it is good for $n$ moves.
+Let $w_1,\dots,w_r$ be words of moves, of lengths $\ell_1,\dots,\ell_r$, and let $\rho_1,\dots,\rho_r$ be rotations such that $(c_j,1)=(\rho_jw_jc,\,p_{\rho_jw_j}p)$ is a target for $P$.
+Let $F_k(c_j)$ be the set of the wing sets that are reached from the column $(c_j,1)$ in the sense of \cref{ssec:pairings} with at most $k$ moves.
+If a wing set $S$ satisfies $\rho_jw_j(S)\in F_{n-\ell_j}(c_j)$ for some $j$, then it is reached from $(c,p)$ with $n$ moves.
+
+\begin{proposition}\label{prop:cert}
+Let $U$ be the set of the wing sets $S$ with $\rho_jw_j(S)\notin F_{n-\ell_j}(c_j)$ for all $j$.
+If there is no bad pairing for $U$ and $p$, then $(c,p)$ is good for $n$ moves.
+\end{proposition}
+\begin{proof}
+All wing sets outside $U$ are reached, so the claim follows from \cref{prop:good}, whose proof applies to every $(c,p)$.
+\end{proof}
+
+The list $w_1,\dots,w_r$ is a \emph{certificate} for $(c,p)$.
+It is short, and it can be checked without knowing how it was found.
+As far as we know, certificates of this kind and the counting test were first used by Kuznetsov, for the positions at distance $12$ in \OBTM~\cite{Kuz26}; Byun, Lv and Seth use them as well~\cite{Byun26o,Lv26,Seth26a,Seth26b}.
+
+% =====================================================================================================
+\section{Stage 3}\label{sec:s3}
+
+Stage 3 is the longest of the searches.
+Its states are the \num{28165294080000} triples of \cref{def:stage3}.
+
+\begin{computation}[axioms \lean{obtm_stage3}, \lean{sstm_stage3}]\label{comp:s3}
+Stage 3 needs at most $16$ turns from $\Tsto$ and at most $15$ turns from $\Tsts$.
+Without the four compound moves, that is, with the other $29$ turns of $\Tst$, it needs at most $15$ turns, and exactly \num{224} states need~$15$.
+The numbers of states at each distance are given in \cref{tab:s3}.
+\end{computation}
+
+\begin{table}[ht]
+\centering
+\caption{The number of states of stage 3 at each distance from the four goals.
+The first three columns were computed twice.
+In the last column the entries for the distances $0$ to $10$ were computed twice and those for $11$ to $14$ once; no bound depends on this column.}
+\label{tab:s3}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \OBTM & \SSTM & \BTM & \BTM\\
+distance & 20 turns & 20 turns & 29 turns & 33 turns\\
+\midrule
+0 & \num{4} & \num{4} & \num{4} & \num{4}\\
+1 & \num{12} & \num{12} & \num{12} & \num{12}\\
+2 & \num{136} & \num{160} & \num{196} & \num{228}\\
+3 & \num{1424} & \num{1676} & \num{2400} & \num{2992}\\
+4 & \num{14272} & \num{18660} & \num{31256} & \num{41320}\\
+5 & \num{136892} & \num{211448} & \num{411236} & \num{582836}\\
+6 & \num{1325780} & \num{2382216} & \num{5394424} & \num{8123724}\\
+7 & \num{13117156} & \num{27315600} & \num{71473680} & \num{114252464}\\
+8 & \num{131479736} & \num{314794288} & \num{937808584} & \num{1582278324}\\
+9 & \num{1291173056} & \num{3560966264} & \num{11898095880} & \num{20834004380}\\
+10 & \num{12284661076} & \num{38598242136} & \num{143836041800} & \num{255129104960}\\
+11 & \num{112703487376} & \num{388883168976} & \num{1520540889888} & \num{2549899099380}\\
+12 & \num{920140388844} & \num{3186856984936} & \num{10286905051488} & \num{13887737605312}\\
+13 & \num{5527990171852} & \num{14331348956376} & \num{15835737719904} & \num{11417898740608}\\
+14 & \num{15510364614384} & \num{10179455370632} & \num{365361159024} & \num{32090243456}\\
+15 & \num{6072735852016} & \num{36245666616} & \num{224} & \\
+16 & \num{7637655984} & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each of the three searches consists of three steps.
+First, a breadth-first search from the goals finds the set $B_A$ of all states within $A$ moves, which is kept in memory.
+Here $A=10$ in \BTM{} and \SSTM{} and $A=11$ in \OBTM.
+Then several layers are computed at once: with \cref{lem:search}(ii) and (iv) the program finds the set $U_L$ of all states that are farther away than $L=13$ in \BTM, $L=14$ in \SSTM{} and $L=15$ in \OBTM.
+Finally the last layers follow from \cref{lem:search}(iii).
+All sets are exact, so the numbers of states in the layers must add up to the number of all states; this was checked in every run.
+
+The first program arranges the classes in rows of equal pairings, with \num{14999140} rows and \num{29400} columns.
+The second program was written for the recheck.
+It uses its own description of the cube and arranges the classes the other way round, with \num{2520} rows for the arrangements of the centres and $\num{239500800}=12!/2$ columns for the pairings.
+The two programs agree in every number of the first three columns of \cref{tab:s3}.
+They share the ideas of \cref{lem:search} and the choice of $A$ and $L$, but no code.
+The searches for these three columns are not new.
+Chen made the one for \OBTM{} in 2013~\cite{Chen13}, and in 2015 Rokicki published the numbers of states for all three, with one goal instead of four~\cite{RC15}.
+Each of the $49$ numbers of Rokicki is exactly a quarter of ours.
+Byun and Seth repeated the searches for \BTM{} and \OBTM~\cite{Byun26o,Byun26b,Seth26a,Seth26b}.
+
+\begin{computation}[axiom \lean{btm_stage3}]\label{comp:s3btm}
+Stage 3 needs at most $14$ turns from $\Tst$.
+\end{computation}
+\begin{proof}[Derivation]
+Since $\Tst$ contains the $29$ turns of \cref{comp:s3}, only the \num{224} states at distance $15$ have to be considered.
+Each of them was solved with at most $14$ turns from $\Tst$ by two programs: $192$ of them need $14$ turns, and $32$ need $13$.
+A third program confirmed this for one state of each of the five classes into which the \num{224} states fall under the $64$ maps of \cref{thm:symmetry}(iii).
+\end{proof}
+Lee published the result of \cref{comp:s3btm} first, on 20~December 2026 (in the folder \path{solver/bt49/tail} of the repository~\cite{Lee26}); we found it independently a few days later.
+Lee gives words of $13$ moves for $8$ and of $14$ moves for $48$ of the $56$ states at distance $15$ in Rokicki's count, and relies on Seth's search for the other states.
+Our numbers $32$ and $192$ are four times as large, because we have four goals and not one.
+Lee's words work for our \num{224} states, too: for each state exactly one of the $56$ words leads to a goal of stage 3, and its length is the distance that we found (\path{checks/lee_words.py}).
+
+\begin{remark}\label{rem:direct}
+The last column of \cref{tab:s3} comes from a search with all $33$ turns.
+It also gives the maximum $14$, but it was run only once, and no bound in this paper uses it.
+\end{remark}
+
+% =====================================================================================================
+\section{Block turns: \texorpdfstring{$\DB\le49$}{D(BTM) <= 49}}\label{sec:btm}
+
+\subsection{Good columns}\label{ssec:zg8s2}
+Let $\Tsec$ be the set of the following $47$ turns (\lean{T47}): the $33$ turns in $\Tst$ and the $14$ quarter turns of the blocks of one or two layers about the axis $2$.
+They keep the eight centre places of the faces B and F together.
+Each of them counts as one move of \BTM{} (\lean{T47_btm}), and up to rotations of the whole cube every move that keeps these eight places together is among them (\cref{ssec:own}).
+
+\begin{computation}\label{comp:good}
+At least \num{315612} of the \num{1801800} columns, namely \num{6125} of the \num{30472} classes, are good for $8$ turns from $\Tsec$.
+\end{computation}
+
+We denote the set of these \num{315612} columns by $\mathcal Z$.
+A breadth-first search from the goals of stage 2 shows that \num{414403404712} of the \num{4872348280800} pairs of a wing set and a column are within $8$ turns.
+Then the classes of columns were examined, those with the most reached wing sets first, until a time limit of $40$ minutes.
+The first program found \num{6125} good classes and $65$ bad ones, left $6$ undecided, and did not reach the remaining \num{24276}.
+The second program computed the reached sets again and searched for bad pairings with the second method of \cref{ssec:pairings}.
+It proved that all \num{6125} classes are good and that the $65$ classes are bad.
+(It also showed that the $6$ undecided classes are good, but we do not use this.)
+In the good classes the reached wing sets are between $14.80\%$ and $99.15\%$ of all wing sets.
+So the counting test does not suffice here, and the search for bad pairings is essential.
+
+\subsection{Stage 1}
+\begin{computation}[axiom \lean{btm_stage1}, together with \cref{comp:good}]\label{comp:s1btm}
+Let $P$ be the pair of the colours \textup{B} and \textup{F}, and let $\mathcal G$ be the set of all $(c,p)$ for which $P$ is on the axis $2$ and the column of $(c,p)$ belongs to~$\mathcal Z$.
+Every $(c,p)$ with a balanced $c$ is within $7$ moves of $\mathcal G$.
+The numbers of states and classes at each distance are given in \cref{tab:s1btm}.
+\end{computation}
+
+\begin{table}[ht]
+\centering
+\caption{Stage 1 in \BTM: the distance to the good columns.
+The states at distance $0$ are the good columns on each of the three axes.}
+\label{tab:s1btm}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+distance & classes & states\\
+\midrule
+0 & \num{6125} & \num{946836}\\
+1 & \num{30281} & \num{5398452}\\
+2 & \num{687621} & \num{130846056}\\
+3 & \num{13733574} & \num{2630421240}\\
+4 & \num{224907699} & \num{43162918704}\\
+5 & \num{2246606520} & \num{431294304240}\\
+6 & \num{4193305980} & \num{805091724768}\\
+7 & \num{223213910} & \num{42855087504}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The special pair is fixed here; it is not necessary to choose the best of the three pairs.
+Both programs reach all \num{6902491710} classes and agree in every number of \cref{tab:s1btm}.
+The second one starts from its own list of good columns.
+In addition, about five million states were solved by a search without a table, and none of them needed more than $7$ moves.
+
+\subsection{The bound}
+\begin{theorem}[\lean{btm_le_49}]\label{thm:btm}
+$\DB\le7+8+14+20=49$.
+\end{theorem}
+\begin{proof}
+Let $g\in\Gamma$.
+By \cref{comp:s1btm} the pair $(c_g,p_g)$ is within $7$ moves of $\mathcal G$.
+If $(c_q,p_q)\in\mathcal G$, then $(c_q,p_q)$ is good for $8$ turns from $\Tsec$.
+By \cref{thm:s34} and \cref{comp:s3btm} every colouring $q's_0$, where $q'$ is at the goal of stage 2, is solvable in $14+20$ moves.
+So \cref{lem:compose}(ii) shows that $qs_0$ is solvable in $8+14+20$ moves, and \cref{lem:compose}(i) that $gs_0$ is solvable in $7+8+14+20$ moves.
+\end{proof}
+
+To test the whole chain, \num{3600} positions were solved in this way, and the solutions were replayed on a model of the cube that is made of $96$ stickers.
+\Cref{tab:replays} shows the result; the largest numbers of moves in the four stages are $7$, $8$, $14$ and $20$, and the longest solution has $48$ moves.
+One of the longest is shown in \cref{fig:example}.
+
+\begin{figure}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.80\textwidth}@{}}
+\toprule
+% BEGIN scripts/example.py
+stage 1, $7$ moves & $x_{0}$ $z_{01}^{2}$ $x_{01}$ $z_{01}$ $y_{12}^{2}$ $x_{01}$ $y_{2}$\\
+stage 2, $8$ moves & $z_{12}$ $x_{3}^{-1}$ $z_{01}^{-1}$ $x_{12}^{2}$ $y_{01}^{2}$ $z_{1}^{-1}$ $y_{12}^{-1}$ $x_{23}^{-1}$\\
+stage 3, $13$ moves & $z_{1}^{2}$ $x_{23}^{2}$ $z_{0}^{-1}$ $y_{1}^{2}$ $x_{1}^{2}$ $y_{12}^{-1}$ $x_{3}$ $y_{01}^{2}$ $x_{0}^{2}$ $y_{3}^{-1}$ $x_{0}^{-1}$ $z_{23}^{2}$ $y_{01}^{2}$\\
+stage 4, $20$ moves & $x_{0}$ $y_{0}^{2}$ $x_{0}^{-1}$ $y_{0}^{-1}$ $z_{3}^{2}$ $x_{0}$ $y_{3}^{2}$ $z_{3}$ $x_{3}^{2}$ $y_{0}$ $z_{3}^{-1}$ $y_{0}^{2}$ $x_{3}^{2}$ $z_{3}^{2}$ $x_{3}^{2}$ $y_{3}^{2}$ $x_{3}^{2}$ $z_{3}^{-1}$ $y_{0}^{2}$ $z_{3}^{-1}$\\
+% END scripts/example.py
+\bottomrule
+\end{tabular}
+\caption{A solution of $48$ moves.
+Here $x$, $y$ and $z$ stand for the axes $0$, $1$ and $2$, the indices are the layers that turn, and the exponent is the number of quarter turns; for example, $x_{01}^2=r_{0,0}^2r_{0,1}^2$.
+The moves are made from left to right and from top to bottom, and the cube is never rotated as a whole.
+A compound move therefore appears as a turn of the two inner layers, as $y_{12}^{-1}$ in stage 3, and the later moves are written for the cube as it lies.
+The position that is solved here arises from the solved cube if the moves are undone.}
+\label{fig:example}
+\end{figure}
+
+\subsection{A second proof}\label{ssec:second}
+Before we found the good columns, we had proved the same bound in another way.
+The older proof is longer, but it treats the stages $1$ and $2$ with different searches, and so it confirms the bound independently of \cref{comp:good,comp:s1btm}.
+It shares with the first proof stage 3 (\cref{comp:s3btm}) and the \three{} cube.
+
+In this proof, \emph{stage 1 ends} for the pair $P$ if $P$ is on the axis $2$ with a pattern in $\Pat$ (\lean{End1}).
+
+\begin{computation}[axiom \lean{btm2_stage1}]\label{comp:s1second}
+For every balanced $c$ there is a pair of colours $P$ for which at most $7$ moves, followed by a rotation, lead to an end of stage 1.
+\end{computation}
+A single pair can need $8$ moves, but only $192$ of its \num{51482970} arrangements do, and no colouring $c$ has all three pairs in such arrangements.
+The recheck went through all \num{1577585295} ways to divide the $24$ centre places among the three pairs, with the worst arrangement of the two colours in each pair.
+
+\begin{computation}[axiom \lean{btm2_stage2}]\label{comp:s2second}
+If $P$ is on the axis $2$ with a pattern in $\Pat$, then $(c,p)$ is good for $9$ turns from $\Tsec$.
+\end{computation}
+This concerns \num{5856} classes of columns.
+For some of them $8$ turns are not enough.
+
+Since $7+9+14=30$, one move has to be saved if stage 1 needs $7$ moves.
+For this the position before the last move of stage 1 is examined; Rokicki saved a move between the stages 2 and 3 in a similar way~\cite{RC15}, and Byun extended this argument~\cite{Byun26b}.
+
+\begin{computation}[axiom \lean{btm2_last_move}]\label{comp:last}
+Let $g\in\Gamma$, and suppose that one move, but not zero moves, is needed to reach an end of stage 1 for the pair $P$.
+Then at least one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item One move and then at most $8$ turns from $\Tsec$ lead to a position at the goal of stage 2.
+\item One move and then at most $9$ turns from $\Tsec$ lead to a position at the goal of stage 2 from which stage 3 needs at most $13$ turns from $\Tst$.
+\end{enumerate}
+\end{computation}
+Up to symmetry there are \num{15056} cases for the centres and the wing sign, and in each case all pairings have to be considered.
+Statement (a) fails for exactly \num{617245} pairings in $24$ of the cases; one case contains \num{572395} of them.
+For these there is a list of \num{882760} solutions of $1+9$ moves.
+After them stage 3 needs at most $13$ turns, whatever the colours within the pairs and the last sign are; for some pairings several solutions are needed to cover all these possibilities.
+The recheck found the same \num{617245} pairings with a different algorithm, and it verified the list of solutions with its own data for stage 3.
+
+\begin{theorem}[\lean{btm_le_49_second}]\label{thm:btmsecond}
+\Cref{comp:s1second,comp:s2second,comp:last,comp:s3btm} and \cref{thm:cube3} imply $\DB\le29+20=49$.
+\end{theorem}
+\begin{proof}
+Choose $P$ as in \cref{comp:s1second}.
+If at most $6$ moves lead to an end of stage 1, then the first three stages need at most $6+9+14=29$ moves.
+Otherwise consider the position after the first six of seven moves.
+It satisfies the assumption of \cref{comp:last}, so the first three stages need at most $6+1+8+14=29$ moves in case (a) and $6+1+9+13=29$ moves in case~(b).
+\end{proof}
+
+% =====================================================================================================
+\section{Outer block turns: \texorpdfstring{$\DO\le54$}{D(OBTM) <= 54}}\label{sec:obtm}
+
+In this section $P$ is the pair of the colours B and F, and all $36$ moves of \OBTM{} are allowed in the stages 1 and 2.
+The first stage is Chen's~\cite{RC15}, and the plan of the proof is Kuznetsov's~\cite{Kuz26} (see \cref{ssec:earlier}).
+The first stage leads to a target in the sense of \cref{def:goal2}, that is, all centres are on their axes, the pattern of $P$ is in $\Pat$ and the wing sign is $1$.
+So the second stage only has to divide the wings, but it must return to a target at its end.
+
+\begin{computation}[axiom \lean{obtm_columns}]\label{comp:coobtm}
+Every target $(c,1)$ for $P$ is good for $7$ moves of \OBTM.
+\end{computation}
+The targets form $24$ columns: twelve patterns and two ways to place the other two pairs.
+Up to symmetry there are $6$ different ones, and for each of them both programs made a complete search for bad pairings.
+As a control, the recheck finds bad pairings in each of these columns if only $6$ moves are allowed.
+It also finds them for $7$ moves if the wing sign is $-1$, so the first stage has to control the sign.
+
+\begin{computation}\label{comp:s1obtm}
+Every $(c,p)$ with a balanced $c$ is within $12$ moves of a target for $P$.
+Exactly \num{17470} classes, or \num{3340416} states, are not within $11$ moves.
+The numbers of states and classes at each distance are given in \cref{tab:s1obtm}.
+\end{computation}
+
+\begin{table}[ht]
+\centering
+\caption{Stage 1 in \OBTM: the distance to the targets.}
+\label{tab:s1obtm}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+distance & classes & states\\
+\midrule
+0 & \num{4} & \num{72}\\
+1 & \num{9} & \num{276}\\
+2 & \num{41} & \num{4260}\\
+3 & \num{406} & \num{58272}\\
+4 & \num{4421} & \num{758724}\\
+5 & \num{54523} & \num{10148904}\\
+6 & \num{712560} & \num{135594456}\\
+7 & \num{9349475} & \num{1790627412}\\
+8 & \num{118573717} & \num{22751122080}\\
+9 & \num{1242871835} & \num{238595221344}\\
+10 & \num{4670577531} & \num{896710199856}\\
+11 & \num{860329718} & \num{165174571728}\\
+12 & \num{17470} & \num{3340416}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{computation}[axiom \lean{obtm_stage1}, together with \cref{comp:s1obtm}]\label{comp:certobtm}
+Each of the \num{17470} classes at distance $12$ is good for $18$ moves of \OBTM.
+\end{computation}
+For every class there is a certificate in the sense of \cref{ssec:certificates}, which consists of words of $12$ moves to targets and leaves $6$ moves for stage 2.
+At most \num{2046} wing sets are not reached, so the counting test shows that there is no bad pairing.
+Each of the two programs found certificates for all \num{17470} classes.
+Kuznetsov's proof also contains certificates for all these classes.
+In our first proof only \num{764} classes needed certificates, because the special pair was changed for the others; the recheck confirmed that proof as well.
+
+\begin{theorem}[\lean{obtm_le_54}]\label{thm:obtm}
+$\DO\le18+16+20=54$.
+\end{theorem}
+\begin{proof}
+Let $g\in\Gamma$.
+By \cref{thm:s34} and \cref{comp:s3} every colouring $qs_0$, where $q$ is at the goal of stage 2, is solvable in $16+20$ moves.
+If $(c_g,p_g)$ is within $11$ moves of a target, then by \cref{comp:coobtm} and \cref{lem:compose} the colouring $gs_0$ is solvable in $11+7+16+20$ moves.
+Otherwise \cref{comp:certobtm} and \cref{lem:compose}(ii) give a solution of at most $18+16+20$ moves.
+\end{proof}
+
+\begin{remark}
+Byun goes further and claims that $17$ moves are enough for the stages $1$ and $2$, which would give $\DO\le53$~\cite{Byun26o}.
+This needs certificates for the \num{860329718} classes at distance $11$ as well.
+We did not try to repeat that part.
+\end{remark}
+
+% =====================================================================================================
+\section{Single slices: \texorpdfstring{$\DS\le51$}{D(SSTM) <= 51}}\label{sec:sstm}
+
+In \SSTM{} a move turns one layer, and there are $36$ moves.
+Here no single plan is good enough for all positions.
+We use two \emph{routes} through the stages $1$ and $2$ and choose one of them for every position.
+One is the plan of \cref{sec:obtm} and needs $9+7$ moves; the other one uses good columns as in \cref{sec:btm} and needs $7+9$ moves.
+For the few states that remain there are certificates.
+
+\subsection{Columns}\label{ssec:sstmcols}
+Let $\Tsecs$ be the set of the following $28$ turns (\lean{T28s}): the $20$ turns in $\Tsts$ and the $8$ quarter turns of the single layers about the axis~$2$.
+Each of them is a move of \SSTM.
+
+\begin{computation}[axiom \lean{sstm_columns7}]\label{comp:co7}
+Every target $(c,1)$ for a pair of colours $P$ is good for $7$ moves of \SSTM.
+\end{computation}
+This is the analogue of \cref{comp:coobtm}, and it was found and checked in the same way.
+Depending on the pattern, \num{639532}, \num{798664}, \num{965768} or \num{1276408} of the \num{2704156} wing sets are reached.
+Again $6$ moves are not enough, and $7$ moves are not enough if the wing sign is $-1$.
+
+\begin{computation}[part \lean{Columns9} of the axiom \lean{sstm_stage1}]\label{comp:co9}
+At least \num{417528} of the \num{1801800} columns, namely \num{7686} of the \num{30472} classes, are good for $9$ turns from $\Tsecs$.
+\end{computation}
+Let $\mathcal Z_9$ be the set of these \num{417528} columns.
+As in \cref{ssec:zg8s2} the classes were examined in the order of the number of reached wing sets, with a time limit of $40$ minutes.
+The first program found \num{7686} good classes and $220$ bad ones, left $6$ undecided, and did not reach the remaining \num{22560}.
+The second program computed the reached sets again and proved with its own search that all \num{7686} classes are good.
+(It also found the $220$ classes to be bad and the $6$ undecided ones to be good, but we do not use this.)
+In the good classes the reached wing sets are between $15.99\%$ and $99.90\%$ of all wing sets.
+The margin is small: for some of these columns there are pairings of which only $2$ of the \num{2048} legal sets are reached.
+
+\subsection{Routes}
+\begin{lemma}\label{lem:routes}
+Let $g\in\Gamma$ and let $P$ be a pair of colours.
+Suppose that $(c_g,p_g)$ is
+\begin{enumerate}[label=(\alph*)]
+\item within $9$ moves of a target for $P$, or
+\item within $7$ moves of some $(c,p)$ for which $P$ is on the axis $2$ and whose column is in $\mathcal Z_9$, or
+\item good for $16$ moves of \SSTM.
+\end{enumerate}
+Then $gs_0$ is solvable in $16+15+20$ moves.
+\end{lemma}
+\begin{proof}
+By \cref{thm:s34} and \cref{comp:s3} every colouring $qs_0$, where $q$ is at the goal of stage 2, is solvable in $15+20$ moves.
+In the first two cases stage 2 needs at most $7$ and $9$ turns by \cref{comp:co7,comp:co9}, and $9+7=7+9=16$.
+Now use \cref{lem:compose}.
+\end{proof}
+
+The first stage in case (a) is Chen's~\cite{RC15}.
+Case (c) is used for the certificates below.
+
+\begin{computation}\label{comp:s1sstm}
+\Cref{tab:s1sstm} gives the numbers of states at each distance from the goals in the cases \textup{(a)} and \textup{(b)} of \cref{lem:routes}, for a fixed pair $P$.
+\end{computation}
+
+\begin{table}[ht]
+\centering
+\caption{Stage 1 in \SSTM: the number of states at each distance from the goals of the two routes.}
+\label{tab:s1sstm}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+distance & (a) targets & (b) column in $\mathcal Z_9$\\
+\midrule
+0 & \num{72} & \num{1252584}\\
+1 & \num{276} & \num{5655912}\\
+2 & \num{5556} & \num{100265568}\\
+3 & \num{102072} & \num{1646397696}\\
+4 & \num{1815708} & \num{20244529224}\\
+5 & \num{30910404} & \num{172369135104}\\
+6 & \num{507144528} & \num{684099723072}\\
+7 & \num{7802314464} & \num{443000737248}\\
+8 & \num{93081729960} & \num{3703951392}\\
+9 & \num{577850341752} & \\
+10 & \num{635987408448} & \\
+11 & \num{9909874560} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which positions remain}
+A state of stage 1 as in \cref{tab:classes} contains the places of all three pairs of colours, but the arrangement of the two colours only for the special pair, which we now call $A$; let $B$ and $C$ be the other two.
+If one of the cases (a) and (b) applies to $P=A$, it applies to all positions with this state.
+For $P=B$ the arrangement of the two colours of $B$ is not known, so the program tests all $70$ possibilities.
+The state is \emph{settled} if one of the cases applies to $A$, or if for every arrangement of $B$ one of the cases applies to $B$, or if the same holds for $C$.
+
+\begin{computation}[part \lean{Routes16} of the axiom \lean{sstm_stage1}, together with \cref{comp:s1sstm}]\label{comp:scan}
+All but \num{16021} classes (\num{3056832} states) of stage 1 are settled.
+\end{computation}
+Only the \num{3364183571} classes that are not within $9$ moves of a target for $A$ had to be examined.
+Case (b) with the pair $A$ settles all but \num{16027385} of them, and the pairs $B$ and $C$ settle another \num{16011364}.
+Of the classes that remain, \num{10829} are at distance $10$ from the targets for $A$, and \num{5192} are at distance $11$.
+Both programs found the same \num{16021} classes.
+
+\begin{computation}[part \lean{Certificates16} of the axiom \lean{sstm_stage1}]\label{comp:cert}
+Each of the \num{16021} remaining classes is good for $16$ moves of \SSTM.
+\end{computation}
+For each of these classes there is a certificate in the sense of \cref{ssec:certificates}.
+Its words lead to targets.
+A word of $10$ moves leaves $6$ moves for stage 2, and a word of $11$ moves leaves $5$.
+For \num{9852} classes at distance $10$ words of $10$ moves are enough; for the other \num{977} words of $11$ moves were added.
+The classes at distance $11$ have words of $11$ moves only.
+There are \num{972434} words in all, and at most \num{754} for one class.
+For every class the words together reach at least \num{428182} of the \num{2704156} wing sets.
+This is not enough for the counting test, so a complete search for bad pairings was made for every class; there are none.
+
+\begin{theorem}[\lean{sstm_le_51}]\label{thm:sstm}
+$\DS\le16+15+20=51$.
+\end{theorem}
+\begin{proof}
+By \cref{comp:scan,comp:cert} one of the cases of \cref{lem:routes} applies to every $g\in\Gamma$ and some pair of colours~$P$.
+\end{proof}
+
+\begin{remark}\label{rem:routes}
+Our first computation used more routes, among them at most $5$ moves to a column that is good for $11$ turns, and at most $6$ moves to a column that is good for $10$ turns.
+With them \num{15965} classes remain.
+The recheck repeated this computation in full, and it showed that these routes are not needed if the other $56$ classes get certificates as well.
+An earlier version of the argument, with $17$ moves for the stages $1$ and $2$, gave $\DS\le52$.
+\end{remark}
+
+% =====================================================================================================
+\section{The formal proof}\label{sec:lean}
+
+\subsection{What is proved}
+The Lean project is contained in the folder \path{lean/} of the archive that accompanies this paper.
+It has two parts.
+The library \lean{GodsNumber} belongs to~\cite{SW26}; we use its model of the cube and its lower bounds.
+The library \lean{UpperBounds} is new.
+The first main theorem reads as follows in Lean.
+\begin{lstlisting}
+theorem btm_le_49 (s : State) (hs : Reachable s) : SolvableIn IsBTM 49 s
+\end{lstlisting}
+Here a \lean{State} is a colouring of the $96$ places, and \lean{Reachable s} says that finitely many layer turns lead from the solved cube to \lean{s}.
+The other two notions are defined by
+\begin{lstlisting}
+def SolvableIn (ok : Block |$\to$| Prop) (n : |$\mathbb N$|) (s : State) : Prop :=
+  |$\exists$| sol : List Block, (|$\forall$| b |$\in$| sol, ok b) |$\wedge$| sol.length |$\le$| n |$\wedge$| Solved (applyAll sol s)
+def IsBTM (b : Block) : Prop := b.lo |$\le$| b.hi |$\wedge$| |$\neg$|(b.lo = 0 |$\wedge$| b.hi = 3) |$\wedge$| b.t |$\ne$| 0
+\end{lstlisting}
+A \lean{Block} consists of an axis, the first and the last layer that turn, and the number of quarter turns.
+The theorems on the other metrics differ only in the condition on the blocks.
+The theorems \lean{godsNumber_btm}, \lean{godsNumber_sstm} and \lean{godsNumber_obtm} combine the upper bounds with lower bounds for God's number.
+Their lower bounds are $29$, $32$ and $35$; the bounds $30$ and $33$ in \eqref{eq:both} need more computation, and they are proved in the Lean project of~\cite{SW26}.
+
+\subsection{The axioms}\label{ssec:axioms}
+\Cref{tab:axioms} lists all axioms that the project adds to those of Lean.
+For example, the two axioms for \BTM{} are
+\begin{lstlisting}
+axiom btm_stage1 : |$\forall$| c p, Balanced c |$\to$| Reach1 (MovesOf IsBTM) 7
+  (fun c' p' => OnAxis c' 2 2 |$\wedge$| Good (|$\cdot$| |$\in$| T47) 8 2 c' p') c p
+axiom btm_stage3 : Stage3 (|$\cdot$| |$\in$| T33) 14
+\end{lstlisting}
+
+\begin{table}[ht]
+\centering
+\caption{The axioms.
+The theorem on the \three{} cube is used for all bounds, and \lean{btm_stage3} also for the second proof in \BTM.}
+\label{tab:axioms}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+axiom & what it says & source\\
+\midrule
+\lean{cube3_diameter} & the \three{} cube needs at most $20$ moves & \cref{thm:cube3}, cited\\
+\midrule
+\lean{btm_stage1} & every state is within $7$ moves of a state with $P$ on the axis $2$ that is good for $8$ turns from $\Tsec$ & \cref{comp:good,comp:s1btm}\\
+\lean{btm_stage3} & stage 3 needs at most $14$ turns from $\Tst$ & \cref{comp:s3btm}\\
+\midrule
+\lean{obtm_columns} & targets are good for $7$ moves & \cref{comp:coobtm}\\
+\lean{obtm_stage1} & every state is within $11$ moves of a target, or good for $18$ moves & \cref{comp:s1obtm,comp:certobtm}\\
+\lean{obtm_stage3} & stage 3 needs at most $16$ turns from $\Tsto$ & \cref{comp:s3}\\
+\midrule
+\lean{sstm_columns7} & targets are good for $7$ moves & \cref{comp:co7}\\
+\lean{sstm_stage1} & three facts: a set of columns that are good for $9$ turns from $\Tsecs$; the states for which neither (a) nor (b) of \cref{lem:routes} applies belong to a certain set; the states of this set are good for $16$ moves & \cref{comp:co9,comp:s1sstm,comp:scan,comp:cert}\\
+\lean{sstm_stage3} & stage 3 needs at most $15$ turns from $\Tsts$ & \cref{comp:s3}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{only for the second proof in} \BTM}\\
+\lean{btm2_stage1} & stage 1 needs at most $7$ moves for the best pair & \cref{comp:s1second}\\
+\lean{btm2_stage2} & columns with a pattern in $\Pat$ are good for $9$ turns from $\Tsec$ & \cref{comp:s2second}\\
+\lean{btm2_last_move} & the last move of stage 1 can be chosen such that one move is saved & \cref{comp:last}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The axioms are as weak as the proof allows.
+They give upper bounds only, without the numbers of states in \cref{tab:s3,tab:s1btm,tab:s1obtm,tab:s1sstm}.
+They speak about abstract states, that is, about pairings, colourings of the centre places and signs, and not about programs or tables.
+In the Lean files each of them has a comment that names the programs, the log files and the recheck.
+The command \texttt{\#print axioms} shows for every theorem which axioms its proof uses; the file \path{UpperBounds/Audit.lean} contains these commands for all main results.
+No proof uses \lean{sorry} or \lean{native_decide}, so apart from the axioms only the Lean kernel has to be trusted.
+
+An axiom of this kind could be wrong for two reasons.
+The computation could contain a mistake; \cref{sec:comp} explains what was done about this.
+But it could also happen that the statement in Lean is not quite the statement that was computed.
+We took three precautions against this.
+\begin{itemize}
+\item
+The first programs share a file with tables for the moves, the symmetries, the partner of each wing place, the sets $\LOW$ and $\HIGH$ and the twelve patterns.
+These tables are contained in the Lean project, and the kernel checks that they describe the model of \cref{sec:cube} with another numbering of the places (\lean{up4_moves}, \lean{up4_sym}, \lean{up4_class}, \lean{up4_partner}, \lean{up4_patterns}).
+It also checks that the sets of turns $\Tst$, $\Tsto$, $\Tsts$, $\Tsec$ and $\Tsecs$ are those of the programs.
+\item
+A script reads the definitions of the Lean files and repeats the first layers of the searches with them.
+It finds the numbers of states that the programs found.
+\item
+Another script plays complete solutions that were found by the programs of the rechecks, \num{200} in \BTM{} and \num{516} in \SSTM, and evaluates after each stage whether the definition in Lean of the goal of this stage is satisfied.
+\end{itemize}
+The scripts are described in \cref{ssec:own}.
+
+\subsection{What is not formalised}
+The Lean proof begins where the searches end.
+That a program which follows \cref{sec:search} establishes an axiom is proved in this paper partly in Lean and partly in the text.
+Formalised are \cref{lem:search,thm:symmetry,lem:column}.
+Proved in the text only are \cref{prop:legal,prop:good,prop:pairs,prop:cert}, and the numbers of classes were computed with a script.
+The programs themselves are not verified.
+A program in Lean that checks certificates could replace some of the axioms; the file \path{lean/FUTURE.md} contains a plan.
+
+\subsection{Size}
+The two libraries have \num{922} and \num{2441} lines.
+If a compiled Mathlib is available, a complete build takes one to two minutes on an Apple M4.
+Its processes together use less than $4$~GB of memory, not counting the files of Mathlib, which they share (measured with \path{checks/lean_build.py}).
+Almost all of this time is spent on finite checks by the kernel, for example of the $48$ symmetries.
+
+% =====================================================================================================
+\section{The computations}\label{sec:comp}
+
+\subsection{Programs}\label{ssec:programs}
+All searches were made with programs in C++ on one computer, an Apple M4 with $16$~GB of memory.
+\Cref{tab:programs} lists the programs.
+The archive contains their source files, the scripts that start them, and their log files.
+
+\begin{table}[ht]
+\centering
+\caption{The programs behind the computations, with their running times and the memory that they use in GB.
+Paths are relative to \texttt{programs/upper/} in the archive.
+The folder \texttt{pilot/} stands for \texttt{paper\_combo/pilot/}.
+Times and sizes are those of the log files; several runs for one statement are added up.
+The time of \texttt{stages.cpp} was not recorded.}
+\label{tab:programs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.322\textwidth}l>{\raggedright\arraybackslash}p{0.32\textwidth}l@{}}
+\toprule
+ & first program & time, GB & second program & time, GB\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Stage 3}}\\
+\ref{comp:s3}, \BTM & \path{merged_stage3.cpp} & 29 min, 5.7 & \path{ms3_review/search.cpp} & 58 min, 6.6\\
+\ref{comp:s3}, \OBTM & \path{merged_stage3.cpp} & 162 min, 4.3 & \path{ms3_review/search_obtm_run.cpp} & 90 min, 6.8\\
+\ref{comp:s3}, \SSTM & \path{merged_stage3.cpp} & 94 min, 2.4 & \path{ms3_review/search_sstm_run.cpp} & 90 min, 4.7\\
+\ref{comp:s3btm} & \path{btm_compound/dist33.cpp} & 30 s, 1.8 & \path{btm49_review/s3.cpp} & 18 s, 1.2\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{\BTM, stages 1 and 2}}\\
+\ref{comp:good} & \path{merge12/stage2z.cpp}, \path{pilot/coverz_desc.cpp}, \path{pilot/colgood.cpp} & 41 min, 5.7 & \path{zg8_review/reach.cpp}, \path{zg8_review/prove.cpp} & 22 min, 1.9\\
+\ref{comp:s1btm} & \path{pilot/s1p_metric.cpp} & 75 s, 3.2 & \path{zg8_review/table.cpp} & 54 s, 1.9\\
+\ref{comp:s1second} & \path{stages.cpp} & -- & \path{merge12_review/s1rule.cpp} & 5 s, 0.2\\
+\ref{comp:s2second} & \path{merge12/stage2z.cpp}, \path{merge12/coverz.cpp} & 4 min, 5.7 & \path{btm49_review/s2.cpp}, \path{btm49_review/bad.cpp} & 4 min, 1.4\\
+\ref{comp:last} & \path{btm_compound/bad12.cpp}, \path{btm_compound/rescue.cpp}, \path{btm_compound/verify33.cpp} & 80 min, 5.8 & \path{btm49_review/bad.cpp}, \path{btm49_review/s3.cpp}, \path{btm49_review/cert.cpp} & 22 min, 5.8\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{\OBTM, stages 1 and 2}}\\
+\ref{comp:coobtm} & \path{paper_combo/families.cpp} & 100 s, 0.4 & \path{obtm54_review/b7.cpp} & 123 s, 0.5\\
+\ref{comp:s1obtm} & \path{paper_combo/stage1p_table.cpp} & 158 s, 1.8 & \path{obtm54_review/s1p.cpp} & 216 s, 1.8\\
+\ref{comp:certobtm} & \path{paper_combo/rowcert.cpp} & 370 s, 2.1 & \path{obtm54_review/cert.cpp} & 16 min, 0.2\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{\SSTM, stages 1 and 2}}\\
+\ref{comp:co7} & \path{pilot/famtable.cpp} & 48 s, 0.3 & \path{sstm51_review/cert.cpp} & 43 s, 0.1\\
+\ref{comp:co9} & \path{merge12/stage2z.cpp}, \path{pilot/coverz_desc.cpp}, \path{pilot/colgood.cpp} & 41 min, 5.7 & \path{sstm51_review/zcol.cpp} & 28 min, 0.6\\
+\ref{comp:s1sstm} & \path{pilot/s1p_metric.cpp} & 134 s, 2.5 & \path{sstm51_review/scan.cpp} & 72 s, 2.0\\
+\ref{comp:scan} & \path{pilot/scan2.cpp} & 280 s, 1.9 & \path{sstm51_review/scan.cpp} & 34 s, 2.0\\
+\ref{comp:cert} & \path{pilot/rowcert_t.cpp} & 33 min, 2.0 & \path{sstm51_review/cert.cpp} & 20 min, 1.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The computations with certificates need a comment.
+For \cref{comp:certobtm} each of the two programs made its own certificates for all \num{17470} classes.
+Those of the first program consist of \num{4714093} words, at most \num{462} for one class.
+The second program also checked them: it played every word in its own model of the cube and counted the wing sets that are not reached, and its count agreed with that of the first program for every class.
+In \cref{comp:cert} the first program made the certificates for \num{15965} classes, and the second program checked them.
+For the $56$ classes that were added later (\cref{rem:routes}) each of the two programs made its own certificates, and an older program, \path{pilot/cert_t.cpp}, confirmed both sets.
+
+\subsection{How independent are the two computations?}\label{ssec:independence}
+The second program was written after the first, in order to check it.
+It contains its own description of the cube, another numbering of the states, its own treatment of the symmetries and, for the pairings, another algorithm (\cref{ssec:pairings}).
+Lists of classes that the first program had found were used only as claims to be proved, or for comparison.
+The author of the second program knew the first one, and both were written within the same project with the help of AI (see the declarations).
+Two mathematical ideas in the search of stage 3 are the same in both programs; these are parts (ii) and (iii) of \cref{lem:search}, which are now proved in Lean.
+
+So a mistake in the code of one program would very probably have been noticed.
+A common misunderstanding of what has to be computed is less likely to be found in this way.
+The formalisation is meant to exclude this: Lean verifies that the computed statements, as they are formulated in \cref{tab:axioms}, imply the bounds.
+
+\subsection{Solutions of complete positions}\label{ssec:replays}
+A further test of the whole chain consists in solving positions as the proof prescribes and playing the solutions on a cube of $96$ stickers.
+The model of the stickers in this test does not use the programs that found the solutions.
+
+\begin{table}[ht]
+\centering
+\caption{Positions that were solved completely.
+Hard pairings are pairings with few reached legal sets; they were found by a separate search.
+For \SSTM{} the table gives the moves in the stages 1 and 2 together.}
+\label{tab:replays}
+\begin{tabular}{@{}lr*{4}{>{\raggedleft\arraybackslash}p{1.35em}}r@{}}
+\toprule
+ & & \multicolumn{4}{c}{most moves in stage} & longest\\
+positions & number & 1 & 2 & 3 & 4 & solution\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{\BTM, with the stages of \cref{sec:btm}}}\\
+after $80$ random moves & \num{1500} & 7 & 8 & 14 & 20 & 47\\
+stage 1 needs $7$ moves, random wings & \num{1500} & 7 & 8 & 14 & 20 & 48\\
+good columns with hard pairings & \num{600} & 0 & 8 & 13 & 20 & 41\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{\SSTM, with the cases of \cref{lem:routes}}}\\
+random, case (a) & 154 & \multicolumn{2}{c}{15} & 14 & 20 & 48\\
+random, case (b) & 46 & \multicolumn{2}{c}{15} & 14 & 20 & 49\\
+only case (b), $7$ moves in stage 1, hard pairings & 60 & \multicolumn{2}{c}{16} & 14 & 20 & 50\\
+case (c), hard pairings & 200 & \multicolumn{2}{c}{16} & 14 & 20 & 50\\
+case (c), the $56$ classes of \cref{rem:routes}, hard pairings & 56 & \multicolumn{2}{c}{16} & 14 & 20 & 50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:replays} shows the results for \BTM{} and \SSTM.
+All positions were solved, \num{3600} in \BTM{} and \num{516} in \SSTM.
+The solutions in \BTM{} contain \num{4770} compound moves, each of which was played as one turn of the two inner layers and a rotation.
+As a control, each single move of each solution in \BTM{} was left out (\num{158274} cases) or made with another angle (\num{316548} cases); the result was never a solved cube.
+In \SSTM{} one move of each solution was replaced by another one, and all \num{516} changed solutions were rejected.
+In \OBTM{} the first three stages were played for $66$ positions, and the first two stages for another $870$; the \three{} cubes that resulted were checked to be solvable.
+These are samples.
+They cannot prove a bound, but they would very probably have shown an error in the transition from one stage to the next.
+
+\subsection{Comparison with published numbers}\label{ssec:published}
+For some of the searches other people have published numbers of states that they found with their own programs.
+We compared them with ours after our computations were finished.
+\Cref{tab:published} lists the comparisons; all numbers agree.
+
+\begin{table}[ht]
+\centering
+\caption{Published numbers that agree with ours.
+Rokicki, Chen and Lee count certain states only once that differ by an exchange of colours, so each of their numbers is a quarter of ours.
+The numbers of classes for \cref{comp:s1sstm} are in the log files.}
+\label{tab:published}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+computation & numbers compared & source & how many\\
+\midrule
+\ref{comp:s3}, \BTM{} (29 turns) & states at each distance & Rokicki 2015 \cite{RC15} & 16\\
+\ref{comp:s3}, \OBTM & states at each distance & Rokicki 2015 \cite{RC15} & 17\\
+\ref{comp:s3}, \SSTM & states at each distance & Rokicki 2015 \cite{RC15} & 16\\
+\ref{comp:s3btm} & states that need $13$ or $14$ turns & Lee 2026 \cite{Lee26} & 2\\
+\ref{comp:s1obtm} & states at each distance & Chen 2015 \cite{RC15} & 13\\
+\ref{comp:s1obtm} & classes at each distance & Kuznetsov 2026 \cite{Kuz26} & 13\\
+\ref{comp:s1sstm}, case (a) & states at each distance & Chen 2015 \cite{RC15} & 12\\
+\ref{comp:s1sstm}, case (a) & classes at each distance & Byun 2026 \cite{Byun26} & 12\\
+\ref{comp:coobtm} & wing sets reached with $6$ or $7$ moves & Kuznetsov 2026 \cite{Kuz26} & 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last line needs an explanation.
+In Kuznetsov's stage 2 the special pair never leaves its two faces, and with $7$ moves \num{155174} wing sets, counted up to complements, are reached from every end of the first stage.
+In our stage 2 the special pair may leave its faces and come back, and the number is \num{156350}.
+With Kuznetsov's restriction our program finds \num{155174}, too.
+
+Seth found the same numbers of classes in \cref{comp:s1obtm} as Kuznetsov~\cite{Seth26b}.
+So these searches have been made by other people as well, with programs that we do not know.
+For our good columns, the compound moves in stage 2, the other route in \SSTM{} and our certificates we know of no published numbers.
+Lv gives the numbers of good arrangements of the centres near Chen's goals in \OBTM~\cite{Lv26}; we did not compute these.
+
+\subsection{Checks made for this paper}\label{ssec:own}
+The folder \path{checks/} contains small scripts in Python.
+They read the definitions from the Lean files.
+All but the last one run together in about one minute.
+They check the following.
+\begin{itemize}
+\item \path{lean_layers.py}: the first layers of the searches of stage 1, stage 2 and stage 3, computed from the definitions in Lean without symmetries, have the sizes that the programs report.
+The lists of good columns, extended by the symmetries as they are defined in Lean, contain as many columns as \cref{comp:good,comp:co9} say, and the first layer around them has the size that the programs report.
+\item \path{solutions.py}: the solutions that are contained in the archive, \num{200} in \BTM{} and \num{516} in \SSTM, solve their positions, and after each stage the goal of this stage, as defined in Lean, is satisfied.
+\item \path{small_facts.py}: the numbers of classes in \cref{tab:classes}, by Burnside's lemma; the twelve patterns are exactly those that arise from the pattern of the solved cube by the turns in $\Tst$; up to rotations $\Tsec$ consists of all moves that keep the eight centre places of B and F together; for $20$ random pairings and both signs there are \num{2048} legal sets.
+\item \path{cube3_order.py}: the group that is generated by the turns of the outer layers acts on the corner and wing places as a group of order \num{43252003274489856000}, the number of positions of the \three{} cube.
+So \cref{thm:cube3} is indeed a statement about the \three{} cube.
+\item \path{extra_certificates.py}: both sets of certificates for the $56$ classes of \cref{rem:routes} hold.
+\item \path{published_counts.py}, \path{lee_words.py}: the comparisons in \cref{tab:published}; the second script plays Lee's words on our \num{224} states.
+\item \path{lean_axioms.py}: the axioms in the Lean files and the axioms used by each theorem are those of \cref{tab:axioms}.
+\item \path{paper_numbers.py}, \path{paths.py}: every large number in this paper occurs in the log files or notes that are listed for it in \path{NUMBERS.md}, the columns of the tables add up to the numbers of all states, and every file that is mentioned exists.
+\item \path{two_routes.py}: the first program for \cref{comp:scan}, run with exactly the two routes of \cref{sec:sstm}, leaves the \num{16021} classes that the second program leaves.
+This script needs tables of the first programs that are not in the archive, and it runs for about five minutes.
+\end{itemize}
+
+\subsection{Repeating the computations}
+The file \path{DATA.md} of the archive contains the commands for every computation.
+The rechecks of stage 3 and of the computations for \OBTM{} need no input from the first programs.
+The other rechecks read some of their lists, namely the classes of good columns, the certificates for \SSTM{} and the solutions in \cref{comp:last}, and prove the statements about these lists again.
+The tables and lists that the programs left on the disk take up about $18$~GB and are not contained in the archive; the same file gives their sizes, checksums and the time that is needed to produce them again.
+According to the recorded times all computations behind the three bounds, including the rechecks, can be repeated on a computer with $16$~GB of memory in less than a day.
+
+\subsection{What could still be wrong}\label{ssec:limits}
+All programs were compiled with the same compiler, clang, and run on the same computer.
+We consider an error of the compiler or the hardware that leads twice to the same wrong result very unlikely, but it is not excluded.
+The searches in \cref{tab:published} are less exposed to this danger, because other people found the same numbers on other computers.
+The searches of stage 3 are the largest computations, and the archive documents one complete run of each of them with each program.
+The bound for the \three{} cube is cited; we did not repeat its computation.
+
+% =====================================================================================================
+\section{Discussion}\label{sec:disc}
+
+The upper bounds are far from the lower bounds: the differences in \eqref{eq:both} are $19$ in \BTM{} and \OBTM{} and $18$ in \SSTM.
+The lower bounds come from counting, and the upper bounds from adding up the maxima of the stages.
+Both methods lose something.
+In particular, we know no position that needs the largest number of moves in all stages.
+Of the \num{3600} positions in \BTM{} in \cref{tab:replays}, five had a solution of $48$ moves and none one of $49$, although no attempt was made to find short solutions of the last stage.
+Therefore we do not expect the bounds of this paper to be sharp.
+
+The maximum of stage 4 cannot be lowered, since some positions of the \three{} cube need $20$ moves~\cite{RKDD13}, and the maxima of stage 3 are known exactly for the sets of turns that we used.
+What can be improved without a new idea are the stages 1 and 2.
+It would be more important to check the computations formally.
+Several of the axioms rest on lists that are short in comparison with the searches: \num{6125} and \num{7686} classes of good columns, and certificates for \num{17470} and \num{16021} classes.
+A verified program could check such lists, and this would remove a part of the trust that the proof still needs.
+
+\appendix
+\section{The search of stage 2}\label{app:layers}
+
+\Cref{tab:s2} gives the numbers of pairs of a wing set and a column at each distance from the goals of stage 2, that is, the layers of the breadth-first searches on which \cref{comp:good,comp:s2second,comp:co9} are based.
+Here the wing set is fixed.
+The numbers of turns for which a column is good are smaller than the largest distances in the table, because one of \num{2048} legal sets can be chosen.
+
+\begin{table}[ht]
+\centering
+\caption{The \num{4872348280800} pairs of a wing set and a column, by their distance from the goals.
+Both columns were computed twice.}
+\label{tab:s2}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+distance & \BTM, turns from $\Tsec$ & \SSTM, turns from $\Tsecs$\\
+\midrule
+0 & \num{48} & \num{48}\\
+1 & \num{288} & \num{192}\\
+2 & \num{5904} & \num{3216}\\
+3 & \num{121216} & \num{48672}\\
+4 & \num{2451128} & \num{738704}\\
+5 & \num{53997944} & \num{11870320}\\
+6 & \num{1181105664} & \num{193830600}\\
+7 & \num{24112094272} & \num{3054535960}\\
+8 & \num{389053628248} & \num{44012356832}\\
+9 & \num{2601858989600} & \num{483448707560}\\
+10 & \num{1839951247224} & \num{2289467851192}\\
+11 & \num{16134638496} & \num{1912283657736}\\
+12 & \num{768} & \num{139870663928}\\
+13 & & \num{4015840}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Declarations}
+
+\noindent\textbf{Use of AI tools.}
+The Lean development, the computational programs, the LaTeX text and the reviews were written with the assistance of Claude (Anthropic), primarily the Opus 5.6 model.
+I, the author, chose the goals and directed the work.
+The first computations and their rechecks were made by different AI agents.
+The formal proofs were checked by Lean~4, up to the axioms that are listed in \cref{tab:axioms}.
+
+\smallskip
+\noindent\textbf{Availability of code and data.}
+The Lean project, the programs with their log files, and the scripts for the checks are contained in the archive that accompanies this paper.
+Its file \path{programs/README.md} assigns the programs to the statements in this paper, and \path{DATA.md} lists the large data files that are not contained in the archive.
+
+\smallskip
+\noindent\textbf{Web sources.}
+The web pages and repositories in the list of references were accessed in December 2026.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

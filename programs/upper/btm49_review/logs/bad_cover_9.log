@@ -1,0 +1,3 @@
+102 places-and-patterns one block turn before the 36 goals of stage 1; 15056 cases; endings of each: 6 (64 with all turns that keep the F/B axis)
+5856 classes of (C, F, p) stand for 308880 starts; the smallest share of labellings within 9 is 17.961%
+RESULT bad cover: within 9 moves: 0 classes with a pairing that has no legal labelling, 0 such pairings  [52 s, peak 1.00 GB]

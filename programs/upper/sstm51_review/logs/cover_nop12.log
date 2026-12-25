@@ -1,0 +1,20 @@
+rows 15582, tables of 1.003 GB, 8 threads
+route zeta within 5
+route @$CUBE_DATA/sstm51_review/z10_claim.txt within 6
+goal columns from $CUBE_DATA/sstm51_review/z10_claim.txt: 21876 classes
+route @$CUBE_DATA/sstm51_review/z9_claim.txt within 7
+goal columns from $CUBE_DATA/sstm51_review/z9_claim.txt: 7686 classes
+step 0: goals of a route with limit 7 added: 1252584 raw states
+step 1 done   (4 s, 2.03 GB)
+step 1: goals of a route with limit 6 added: 3812916 raw states
+step 2 done   (8 s, 2.03 GB)
+step 2: goals of a route with limit 5 added: 5405304 raw states
+step 3 done   (11 s, 2.03 GB)
+step 4 done   (15 s, 2.03 GB)
+step 5 done   (19 s, 2.03 GB)
+step 6 done   (23 s, 2.03 GB)
+step 7 done   (26 s, 2.03 GB)
+covered with pair a alone: 1321471805208 raw states; not covered with pair a alone: 3699842592
+classes not covered with pair a: 19274379; of these covered by switching to pair b or c: 19258322 (3696778848 raw)
+UNCOVERED: 16057 classes, 3063744 raw states   27 s, peak 2.03 GB
+SCAN DONE

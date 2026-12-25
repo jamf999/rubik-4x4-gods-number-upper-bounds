@@ -1,0 +1,15 @@
+stage1p_table rawcheck: OBTM, 4 threads, memory cap 1.50 GB, data $CUBE_DATA/stage1p_obtm
+class BFS (36 unit moves, 192 maps):
+  d=0 classes 4 raw 72
+  d=1 classes 9 raw 276
+  d=2 classes 41 raw 4260
+  d=3 classes 406 raw 58272
+  d=4 classes 4421 raw 758724
+  d=5 classes 54523 raw 10148904
+  plain BFS d=1 raw 276   class BFS raw 276   AGREE  (0s, 0.03 GB)
+  plain BFS d=2 raw 4260   class BFS raw 4260   AGREE  (0s, 0.03 GB)
+  plain BFS d=3 raw 58272   class BFS raw 58272   AGREE  (0s, 0.03 GB)
+  plain BFS d=4 raw 758724   class BFS raw 758724   AGREE  (0s, 0.10 GB)
+  plain BFS d=5 raw 10148904   class BFS raw 10148904   AGREE  (6s, 0.17 GB)
+plain BFS (63 moves, OBTM costs) agrees with the class BFS (36 unit moves) at depths 0..5
+done (6s, peak footprint now 0.17 GB)

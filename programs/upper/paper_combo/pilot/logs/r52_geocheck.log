@@ -1,0 +1,7 @@
+numberings that match all 36 single-layer turns: centre spots 1, wing places 1
+27 wide blocks of up4.h = product of their two single layers (SSTM cost 2 = two unit moves)
+up4.h's class 0 of wings is my HIGH
+48 symmetries, mates and faces agree
+blocks that keep the F/B spots: 43; all of them are products of single layers that keep them: yes; such single layers: 28; stage 3 single layers: 20
+every symmetry maps the 36 unit moves one to one onto themselves
+GEOMETRY AGREES  (0.0 s)

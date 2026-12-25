@@ -1,0 +1,41 @@
+s1p_metric build: SSTM, goal SSTM, 36 unit moves, 6 threads, memory cap 6.50 GB, data $CUBE_DATA/stage1p_sstm51_p12
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+class BFS to depth 5 for the cross-check (1s)
+table: 15582 rows x 450450 slots (14077 words per row), 1.755 GB; goal SSTM (72 raw states); snapshot after layer 9; record layers >= 10
+d= 1  classes           10  raw              276  (forward pass 0s, total 1s, 1.79 GB)
+      = class BFS layer 1
+d= 2  classes           50  raw             5556  (forward pass 0s, total 2s, 1.79 GB)
+      = class BFS layer 2
+d= 3  classes          675  raw           102072  (forward pass 0s, total 2s, 1.79 GB)
+      = class BFS layer 3
+d= 4  classes        10009  raw          1815708  (forward pass 0s, total 2s, 1.79 GB)
+      = class BFS layer 4
+d= 5  classes       163746  raw         30910404  (forward pass 0s, total 2s, 1.79 GB)
+      = class BFS layer 5
+d= 6  classes      2653809  raw        507144528  (forward pass 0s, total 2s, 1.79 GB)
+d= 7  classes     40686227  raw       7802314464  (forward pass 1s, total 2s, 1.79 GB)
+d= 8  classes    484931484  raw      93081729960  (forward pass 4s, total 6s, 1.79 GB)
+d= 9  classes   3009862125  raw     577850341752  (forward pass 16s, total 22s, 1.80 GB)
+      snapshot $CUBE_DATA/stage1p_sstm51_p12/le9.bits: 3538308139 classes (raw 679274364792) at distance <= 9; layer sums 3538308139 (raw 679274364792)  AGREE  (3s)
+      checkpoint written (0s)
+d=10  classes   3312563294  raw     635987408448  (backward pass 64s, total 89s, 2.50 GB)
+      layer 10 has more than 40000000 classes: not recorded
+      checkpoint written (1s)
+d=11  classes     51620277  raw       9909874560  (backward pass 2s, total 92s, 2.52 GB)
+      layer 11 has more than 40000000 classes: not recorded
+      checkpoint written (1s)
+TOTAL classes 6902491710 (expected 6902491710), raw 1325171647800 (expected 1325171647800), diameter 11
+  d= 0  0.000000% of raw states
+  d= 1  0.000000% of raw states
+  d= 2  0.000000% of raw states
+  d= 3  0.000008% of raw states
+  d= 4  0.000137% of raw states
+  d= 5  0.002333% of raw states
+  d= 6  0.038270% of raw states
+  d= 7  0.588778% of raw states
+  d= 8  7.024126% of raw states
+  d= 9  43.605698% of raw states
+  d=10  47.992832% of raw states
+  d=11  0.747818% of raw states
+saved $CUBE_DATA/stage1p_sstm51_p12/stage1p_SSTM.tab and layers.txt (93s)
+done (93s, peak footprint now 2.52 GB)

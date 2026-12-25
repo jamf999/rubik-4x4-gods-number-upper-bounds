@@ -1,0 +1,24 @@
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (0.3 s, 0.62 GB)
+20 states read and built as sticker cubes
+D246_0 expected 16 found >15  (3131690430 sequences tried) ok
+D370_1 expected 16 found >15  (3247799654 sequences tried) ok
+D442_2 expected 16 found >15  (2317628708 sequences tried) ok
+D575_3 expected 16 found >15  (2209222640 sequences tried) ok
+D722_4 expected 16 found >15  (3434376890 sequences tried) ok
+D828_5 expected 16 found >15  (2751237802 sequences tried) ok
+D942_6 expected 16 found >15  (2692967136 sequences tried) ok
+D1085_7 expected 16 found >15  (3920623262 sequences tried) ok
+D1220_8 expected 16 found >15  (4249460726 sequences tried) ok
+D1402_9 expected 16 found >15  (4080872604 sequences tried) ok
+D1469_10 expected 16 found >15  (1547750828 sequences tried) ok
+D1486_11 expected 16 found >15  (1344729368 sequences tried) ok
+D1537_12 expected 16 found >15  (2649728578 sequences tried) ok
+D1587_13 expected 16 found >15  (1737874872 sequences tried) ok
+D1605_14 expected 16 found >15  (1737874872 sequences tried) ok
+D1686_15 expected 16 found >15  (2579890790 sequences tried) ok
+D1864_16 expected 16 found >15  (3429040140 sequences tried) ok
+D1993_17 expected 16 found >15  (2771061132 sequences tried) ok
+D2235_18 expected 16 found >15  (3895525682 sequences tried) ok
+D2440_19 expected 16 found >15  (1804380332 sequences tried) ok
+20 states: 20 as expected, 0 not; 20 of them proved to be farther than 15  (561.4 s, 0.59 GB)
+exit 0

@@ -1,0 +1,6 @@
+29 moves; 69 steps: 26 of price 1, 35 of price 2, 8 of price 3; 2100 slot maps  [0.1 s]
+14999140 rows; they stand for 12!/2 matchings  [1 s, 0.53 GB]
+row 14362518 (stabilizer 1): 2 slots, 128 states need more than 14 old moves  [1 s]
+row 11413517 (stabilizer 2): 2 slots, 64 states need more than 14 old moves  [1 s]
+row 9421332 (stabilizer 2): 1 slots, 32 states need more than 14 old moves  [1 s]
+RESULT s3 old15: 224 states in the three rows need more than 14 of the 29 old moves

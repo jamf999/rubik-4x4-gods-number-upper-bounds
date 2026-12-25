@@ -1,0 +1,40 @@
+compact moves equal the sticker turns on 2400 steps of random walks
+metric 1, 29 turns, all turns at their costs
+layer 0 4
+layer 1 12  (0.0 s, 0.00 GB)
+layer 2 136  (0.0 s, 0.01 GB)
+layer 3 1424  (0.0 s, 0.03 GB)
+layer 4 14272  (0.0 s, 0.25 GB)
+layer 5 136892  (0.1 s, 1.48 GB)
+layer 6 1325780  (0.2 s, 2.20 GB)
+layer 7 13117156  (0.3 s, 2.67 GB)
+layer 8 131479736  (2.5 s, 2.67 GB)
+metric 1, 29 turns, only the turns of cost 1
+layer 0 4
+layer 1 12  (0.0 s, 0.52 GB)
+layer 2 136  (0.0 s, 0.53 GB)
+layer 3 1424  (0.0 s, 0.55 GB)
+layer 4 14272  (0.0 s, 0.77 GB)
+layer 5 136892  (0.1 s, 2.00 GB)
+layer 6 1325780  (0.1 s, 2.67 GB)
+layer 7 13117156  (0.3 s, 2.71 GB)
+layer 8 131479736  (2.4 s, 2.71 GB)
+compact moves equal the sticker turns on 2400 steps of random walks
+metric 2, 29 turns, all turns at their costs
+layer 0 4
+layer 1 12  (0.0 s, 0.00 GB)
+layer 2 196  (0.0 s, 0.01 GB)
+layer 3 2400  (0.0 s, 0.04 GB)
+layer 4 31256  (0.0 s, 0.44 GB)
+layer 5 411236  (0.0 s, 1.09 GB)
+layer 6 5394424  (0.1 s, 1.27 GB)
+layer 7 71473680  (1.2 s, 1.27 GB)
+compact moves equal the sticker turns on 2400 steps of random walks
+metric 2, 33 turns, all turns at their costs
+layer 0 4
+layer 1 12  (0.0 s, 0.00 GB)
+layer 2 228  (0.0 s, 0.01 GB)
+layer 3 2992  (0.0 s, 0.05 GB)
+layer 4 41320  (0.0 s, 0.53 GB)
+layer 5 582836  (0.0 s, 1.09 GB)
+layer 6 8123724  (0.1 s, 1.09 GB)

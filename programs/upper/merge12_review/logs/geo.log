@@ -1,0 +1,23 @@
+ok    up4.h BMV: 63 block turns, corner / wing / centre permutations = own geometry
+ok    up4.h SYM: determinants and all three permutations = own geometry, same order
+ok    up4.h PARTNER, WCLASS (LOW), FACE
+ok    H2 = 29 moves, P12 = 12 patterns, LOW = 12 positions, one per edge pair
+ok    of the 63 block turns 43 keep the F/B 8-set on F/B, 4 carry it onto another axis (lr lr' du du'), 16 break it
+ok    16 symmetries keep the F/B axis; each keeps {LOW,HIGH}, {UD,RL} and P12; P12 is closed under complement
+ok    g m g^-1 is a block turn of the same cost in all three metrics, for all 48 symmetries g and all 63 turns m
+ok    every rotation of the whole cube is an even wing permutation
+ok    every rotation keeps the edge pairs and sends an even number of LOW places to HIGH ([0, 4, 8, 12])
+ok    L then R = inner block lr', then the whole cube turned like the outer layers: equal on all 96 stickers; rotation unique, det 1
+ok    L' then R' = inner block lr, then the whole cube turned like the outer layers: equal on all 96 stickers; rotation unique, det 1
+ok    D then U = inner block du', then the whole cube turned like the outer layers: equal on all 96 stickers; rotation unique, det 1
+ok    D' then U' = inner block du, then the whole cube turned like the outer layers: equal on all 96 stickers; rotation unique, det 1
+ok    the 4 inner blocks of the compounds are exactly the 4 turns that carry F/B to another axis
+ok    both halves of every compound are in the 43 and in H2, so pattern, wing classes, parity follow the reviewed 43-move stage 2
+      SSTM, turns about A's own axis: 64 classes; dearer with A kept on an axis after every move than with any block turns: none
+      SSTM, turns about another axis: 32 classes; dearer with A kept on an axis after every move than with any block turns: {(0, 3, 1, 0): (3, 2), (0, 1, 3, 0): (3, 2)}
+      OBTM, turns about A's own axis: 64 classes; dearer with A kept on an axis after every move than with any block turns: none
+      OBTM, turns about another axis: 32 classes; dearer with A kept on an axis after every move than with any block turns: none
+      BTM, turns about A's own axis: 64 classes; dearer with A kept on an axis after every move than with any block turns: none
+      BTM, turns about another axis: 32 classes; dearer with A kept on an axis after every move than with any block turns: none
+ok    turning inner layers 1, 2 by a, b keeps A on some axis iff a = b mod 2
+geo.h written; ALL OK

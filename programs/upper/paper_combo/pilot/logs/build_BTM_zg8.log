@@ -1,0 +1,28 @@
+zg goal: $CUBE_DATA/pilot_s2z_btm8/good_BTM_ext47_8.bits, 315612 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric build: BTM, goal BTM_zg, 63 unit moves, 6 threads, memory cap 6.50 GB, data $CUBE_DATA/stage1p_btm_zg8
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+class BFS to depth 3 for the cross-check (4s)
+table: 15582 rows x 450450 slots (14077 words per row), 1.755 GB; goal BTM_zg (946836 raw states); snapshot after layer 6; record layers >= 10
+d= 1  classes        30281  raw          5398452  (forward pass 0s, total 5s, 3.21 GB)
+      = class BFS layer 1
+d= 2  classes       687621  raw        130846056  (forward pass 0s, total 5s, 3.21 GB)
+      = class BFS layer 2
+d= 3  classes     13733574  raw       2630421240  (forward pass 0s, total 5s, 3.21 GB)
+      = class BFS layer 3
+d= 4  classes    224907699  raw      43162918704  (forward pass 1s, total 6s, 3.21 GB)
+d= 5  classes   2246606520  raw     431294304240  (forward pass 10s, total 15s, 2.60 GB)
+d= 6  classes   4193305980  raw     805091724768  (backward pass 49s, total 64s, 1.92 GB)
+      snapshot $CUBE_DATA/stage1p_btm_zg8/le6.bits: 6679277800 classes (raw 1282316560296) at distance <= 6; layer sums 6679277800 (raw 1282316560296)  AGREE  (6s)
+      checkpoint written (2s)
+d= 7  classes    223213910  raw      42855087504  (backward pass 2s, total 73s, 1.94 GB)
+TOTAL classes 6902491710 (expected 6902491710), raw 1325171647800 (expected 1325171647800), diameter 7
+  d= 0  0.000071% of raw states
+  d= 1  0.000407% of raw states
+  d= 2  0.009874% of raw states
+  d= 3  0.198497% of raw states
+  d= 4  3.257157% of raw states
+  d= 5  32.546297% of raw states
+  d= 6  60.753769% of raw states
+  d= 7  3.233927% of raw states
+saved $CUBE_DATA/stage1p_btm_zg8/stage1p_BTM_zg.tab and layers.txt (75s)
+done (75s, peak footprint now 1.94 GB)

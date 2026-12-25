@@ -1,0 +1,13 @@
+stage1p_table verify: OBTM, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_obtm
+random states: 100000, mismatches 0   (d: sampled share vs table share)
+  d= 5        0    0.0000%   table   0.0008%
+  d= 6        9    0.0090%   table   0.0102%
+  d= 7      129    0.1290%   table   0.1351%
+  d= 8     1708    1.7080%   table   1.7168%
+  d= 9    18204   18.2040%   table  18.0049%
+  d=10    67499   67.4990%   table  67.6675%
+  d=11    12450   12.4500%   table  12.4644%
+  d=12        1    0.0010%   table   0.0003%
+depth-12 classes: 17470 representatives checked by IDA*, mismatches 0
+VERIFY PASSED
+done (191s, peak footprint now 2.24 GB)

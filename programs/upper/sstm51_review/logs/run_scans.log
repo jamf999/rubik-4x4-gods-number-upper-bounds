@@ -1,0 +1,28 @@
+slot free 19:13:07, 54% of memory free
+== 19:13:07 cover p12:9,@$CUBE_DATA/sstm51_review/z9_claim.txt:7 $CUBE_DATA/sstm51_review/unc_min.txt 200000 1
+exit 0  UNCOVERED: 16021 classes, 3056832 raw states   34 s, peak 2.04 GB SCAN DONE 
+slot free 19:13:49, 52% of memory free
+== 19:13:49 cover p12:9,zeta:5,@$CUBE_DATA/sstm51_review/z10_claim.txt:6,@$CUBE_DATA/sstm51_review/z9_claim.txt:7 $CUBE_DATA/sstm51_review/unc_full.txt 200000 1
+exit 0  UNCOVERED: 15965 classes, 3046080 raw states   34 s, peak 2.04 GB SCAN DONE 
+slot free 19:14:31, 50% of memory free
+== 19:14:31 layers @$CUBE_DATA/sstm51_review/z9_claim.txt $CUBE_DATA/sstm51_review/layers_z9.txt 200000 1
+exit 0  distance  8:       3703951392 raw states   (28 s, 2.04 GB) LAYERS DONE: all 1325171647800 raw states reached   28 s, peak 2.04 GB 
+slot free 19:15:08, 50% of memory free
+== 19:15:08 layers p12 $CUBE_DATA/sstm51_review/layers_p12.txt 200000 1
+exit 0  distance 11:       9909874560 raw states   (44 s, 2.04 GB) LAYERS DONE: all 1325171647800 raw states reached   44 s, peak 2.04 GB 
+slot free 19:16:00, 49% of memory free
+== 19:16:00 layers @$CUBE_DATA/sstm51_review/z10_claim.txt $CUBE_DATA/sstm51_review/layers_z10.txt 200000 1
+exit 0  distance  8:        997250496 raw states   (25 s, 2.04 GB) LAYERS DONE: all 1325171647800 raw states reached   25 s, peak 2.04 GB 
+slot free 19:16:33, 50% of memory free
+== 19:16:33 layers zeta $CUBE_DATA/sstm51_review/layers_zeta.txt 200000 1
+exit 0  distance  8:        778383744 raw states   (23 s, 2.04 GB) LAYERS DONE: all 1325171647800 raw states reached   23 s, peak 2.04 GB 
+slot free 19:17:04, 50% of memory free
+== 19:17:04 cover p12:9,zeta:5,@$CUBE_DATA/sstm51_review/z9_claim.txt:7 $CUBE_DATA/sstm51_review/unc_no10.txt
+exit 0  UNCOVERED: 16021 classes, 3056832 raw states   34 s, peak 2.04 GB SCAN DONE 
+slot free 19:17:47, 50% of memory free
+== 19:17:47 cover zeta:5,@$CUBE_DATA/sstm51_review/z10_claim.txt:6,@$CUBE_DATA/sstm51_review/z9_claim.txt:7 $CUBE_DATA/sstm51_review/unc_nop12.txt
+exit 0  UNCOVERED: 16057 classes, 3063744 raw states   27 s, peak 2.03 GB SCAN DONE 
+slot free 19:18:21, 50% of memory free
+== 19:18:21 cover p12:9,zeta:5,@$CUBE_DATA/sstm51_review/z10_claim.txt:6 $CUBE_DATA/sstm51_review/unc_no9.txt
+exit 0  too many classes for a list; only counted SCAN DONE 
+SCANS DONE 19:19:05

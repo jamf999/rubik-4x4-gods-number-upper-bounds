@@ -1,0 +1,4 @@
+small cases: 360 random nodes with 6 to 12 free places: the same bad pairings as brute force (296 nodes had some, 13611 pairings)
+planted: 6 pairings in random sets with 13% to 48% in reach: found, and nothing else; not reported with one or two legal sets in reach or with the other parity
+fast search: same nodes at every depth, same pairings in all of these
+PROVE TEST PASSED (327 s, peak 0.05 GB)

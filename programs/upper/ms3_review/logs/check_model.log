@@ -1,0 +1,8 @@
+29 moves: each sticker turn equals exactly one model move (40 states each), 3000 steps of random walks agree, costs agree in all three metrics
+64 symmetries and recolourings: 1600 states agree
+goals: exactly 4 of 117600 centre configurations are finished with paired edges
+33 moves: each sticker turn equals exactly one model move (40 states each), 3000 steps of random walks agree
+64 symmetries and recolourings: 1600 states agree
+goals: exactly 4 of 117600 centre configurations are finished with paired edges
+2000 outer turns keep the solved cube finished
+exit 0

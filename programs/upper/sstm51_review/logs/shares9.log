@@ -1,0 +1,4 @@
+columns 1801800, classes 30472
+ball around the 48 goals, new states at 0..5: 48 192 3216 48672 738704 11870320   0.6 s, 0.53 GB
+words of at most 4 moves: 295990; raw states within 9: 530722092104   148.8 s, peak 0.54 GB
+T51_THREADS=8 nice -n 10 "$B/zcol" shares 9 "$O/shares9.txt"  834.58s user 4.34s system 563% cpu 2:28.78 total

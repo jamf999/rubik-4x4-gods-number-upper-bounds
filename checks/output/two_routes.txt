@@ -1,0 +1,19 @@
+scan2 SSTM scan: stages 1+2 <= 16; route 0 ours T1 <= -1; route 1 p12 stage1p_sstm51_p12/le9; route 2 zg stage1p_sstm_zg9/le7 good data/pilot_s2z_sstm9/good_SSTM_ext_9.bits; 6 threads
+loaded 2 snapshots; candidates expected 3364183571 classes (raw 645897283008)  (7s, 1.85 GB)
+candidates (p12 d > 9): 3364183571 classes, raw 645897283008; expected from layers.txt 3364183571, raw 645897283008: EQUAL; non-canonical slots skipped 116420190
+  candidates                            3364183571 classes  raw      645897283008
+  A covered                             3348156186 classes  raw      642820680192
+  B for all 70 splits (A fails)           15446995 classes  raw        2965262112
+  C for all 70 splits (A, B fail)           564369 classes  raw         108283872
+  UNCOVERED                                  16021 classes  raw           3056832
+  uncovered without switching             16027385 classes  raw        3076602816
+  uncovered without route 0                  16021 classes  raw           3056832
+  uncovered without route 1                  16047 classes  raw           3061824
+  uncovered without route 2             3333505950 classes  raw      640008148128
+  A covered first by route 0 (ours): 0 classes
+  A covered first by route 1 (p12/stage1p_sstm51_p12/le9): 0 classes
+  A covered first by route 2 (zg/stage1p_sstm_zg9/le7): 3348156186 classes
+UNCOVERED SSTM stages 1+2 <= 16: 16021 classes, raw 3056832 = 0.000231% of all 1325171647800 raw stage-1' states
+wrote data/out/two_routes.bin (16021 classes)  (280s, 1.85 GB) 
+classes left: 16021 here, 16021 in the list of the review, 16021 in both
+the same classes

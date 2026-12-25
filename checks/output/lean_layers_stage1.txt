@@ -1,0 +1,3 @@
+ok   stage 1 target, OBTM         [72, 276, 4260, 58272, 758724]   [5 s]
+ok   stage 1 target, SSTM         [72, 276, 5556, 102072, 1815708]   [11 s]
+all layers agree with the logs

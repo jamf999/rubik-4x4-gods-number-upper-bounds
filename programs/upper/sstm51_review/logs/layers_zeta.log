@@ -1,0 +1,12 @@
+rows 15582, tables of 1.003 GB, 8 threads
+goal states: 5405304 raw
+distance  0:          5405304 raw states   (0 s, 1.03 GB)
+distance  1:         10810800 raw states   (4 s, 2.04 GB)
+distance  2:        259456992 raw states   (8 s, 2.04 GB)
+distance  3:       3729699984 raw states   (11 s, 2.04 GB)
+distance  4:      39610553952 raw states   (15 s, 2.04 GB)
+distance  5:     257728811136 raw states   (19 s, 2.04 GB)
+distance  6:     736345129536 raw states   (22 s, 2.04 GB)
+distance  7:     286703396352 raw states   (23 s, 2.04 GB)
+distance  8:        778383744 raw states   (23 s, 2.04 GB)
+LAYERS DONE: all 1325171647800 raw states reached   23 s, peak 2.04 GB

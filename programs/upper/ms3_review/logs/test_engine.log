@@ -1,0 +1,10 @@
+structured operations 12, general images 12: all equal
+list density 0.9: 1.11 bits per element
+list density 0.5: 2.00 bits per element
+list density 0.1: 4.91 bits per element
+list density 0.02: 7.10 bits per element
+list density 0.003: 10.13 bits per element
+list density 1e-05: 19.88 bits per element
+list density 0: 4632.00 bits per element
+peak memory 1.14 GB
+exit 0

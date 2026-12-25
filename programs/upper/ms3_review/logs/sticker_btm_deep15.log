@@ -1,0 +1,10 @@
+the states after turn number 0 of plain.cpp; distance 14 here means that the depth-15 state itself has a solution of 15 moves
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (3.6 s, 1.29 GB)
+5 states read and built as sticker cubes
+D1822_0 expected 14 found 14  (4726201432 sequences tried) ok
+D1822_1 expected 14 found 14  (4726201432 sequences tried) ok
+D2517_2 expected 14 found 14  (4714680408 sequences tried) ok
+D2517_3 expected 14 found 14  (4714680408 sequences tried) ok
+D2517_4 expected 14 found 14  (4714680408 sequences tried) ok
+5 states: 5 as expected, 0 not; 0 of them proved to be farther than 14  (689.1 s, 1.29 GB)
+exit 0

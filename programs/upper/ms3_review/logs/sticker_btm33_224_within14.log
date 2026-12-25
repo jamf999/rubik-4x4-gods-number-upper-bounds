@@ -1,0 +1,10 @@
+the ball uses the 29 turns only: every distance below is an upper bound, and a miss proves nothing
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (2.1 s, 1.27 GB)
+5 states read and built as sticker cubes
+D1822_0 expected <=14 found <=14  (11366603868 sequences tried) ok
+D1822_1 expected <=14 found <=14  (11366603868 sequences tried) ok
+D2517_2 expected <=14 found <=14  (11385603164 sequences tried) ok
+D2517_3 expected <=14 found <=14  (11385603164 sequences tried) ok
+D2517_4 expected <=14 found <=14  (11385603164 sequences tried) ok
+5 states: 5 as expected, 0 not; 0 of them proved to be farther than 14  (885.9 s, 1.18 GB)
+exit 0

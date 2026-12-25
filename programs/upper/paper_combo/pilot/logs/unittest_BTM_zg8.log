@@ -1,0 +1,6 @@
+zg goal: $CUBE_DATA/pilot_s2z_btm8/good_BTM_ext47_8.bits, 315612 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric unittest: BTM, goal BTM_zg, 63 unit moves, 6 threads, memory cap 1.90 GB, data $CUBE_DATA/stage1p_btm_zg8
+move facts (BTM): 0 cost-2 moves = none; 63 unit moves closed under the 24 rotations; 192 maps keep the BTM_zg goal (4000 goal states, 12096 others) and the unit moves
+index: 20,000 round trips and orbit checks; 200,000 batched neighbours = direct (773 source-move pairs had non-trivial target rows)
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+done (2s, peak footprint now 0.03 GB)

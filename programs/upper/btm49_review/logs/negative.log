@@ -1,0 +1,11 @@
+unspoiled: RESULT cert prep: all 121 solutions keep the rules; 242 coloured cubes (256 compound moves) end where they should; 121 different groups of 4,900 slots  [0 s]
+refused   one move of stage 2 changed: STOPPED: case 13001: stage 2 does not end
+refused   two moves of stage 2 exchanged: STOPPED: case 13001: stage 2 does not end
+refused   last move of stage 1 changed: STOPPED: case 13001: stage 1 does not end
+refused   another turn of the cube: STOPPED: case 13001: stage 1 does not end
+refused   one pair with exchanged labels: STOPPED: the labelling is not legal
+refused   another pairing: STOPPED: the positions with solutions are not those of my list (80)
+refused   a position left out: STOPPED: the positions with solutions are not those of my list (80)
+unspoiled: RESULT cert union: 80 positions, 0 with a variant that is NOT settled, 0 such variants; 1185800 look-ups  [0 s]
+refused   only the first solution of 40 positions that need more: RESULT cert union: 40 positions, 40 with a variant that is NOT settled, 992 such variants; 392000 look-ups  [0 s]
+RESULT negative: everything spoiled was refused

@@ -1,0 +1,2 @@
+RESULT s3 groups: 1500 groups, 227 complete, 7256494 of 7350000 slots within 9 + 4 moves  [5 s, peak 0.98 GB]
+old 29 moves: 1.2722% of the sampled slots are beyond 13; the reviewed search says 1.2972%

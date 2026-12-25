@@ -1,0 +1,12 @@
+the two sets are for the same 56 classes
+set A: 8680 words, at most 200 for one class
+   certificates: 56 classes (6 with odd parity), 8680 words ( 2680 of length 10 6000 of length 11 ); smallest R: 702056 wing sets
+   certified by my own search: 56 of 56
+   of my uncovered classes, not certified: 0
+   CERT ALL HOLD  (T = 16)
+set B: 3504 words, at most 64 for one class
+   certificates: 56 classes (6 with odd parity), 3504 words ( 1584 of length 10 1920 of length 11 ); smallest R: 826072 wing sets
+   certified by my own search: 56 of 56
+   of my uncovered classes, not certified: 0
+   CERT ALL HOLD  (T = 16)
+all certificates of both sets hold

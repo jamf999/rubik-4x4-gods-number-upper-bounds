@@ -1,0 +1,47 @@
+BTM, 33 moves of cost 1, A = 4, L = 8, folder $TMPDIR/t7, free disk 15.1 GB
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  7.5 s
+layer  2:                228   (S_2 244, stored 18, 0.17 GB)  15.0 s
+layer  3:               2992   (S_3 3236, stored 132, 0.17 GB)  22.4 s
+layer  4:              41320   (S_4 44556, stored 1050, 0.09 GB)  29.5 s
+layer  5:             582836   (S_5 627392, stored 12492, 0.17 GB)  35.0 s
+layer  6:            8123724   (S_6 8751116, stored 149959, 0.17 GB)  42.1 s
+layer  7:          114252464   (S_7 123003580, stored 1985866, 0.18 GB)  49.3 s
+layer  8:         1582278324   (S_8 1705281904, stored 0, 0.00 GB)  55.3 s
+layer 4: 1050 states up to symmetry, 0.09 GB in memory; S_3: 132, 0.17 GB; footprint 0.60 GB, 56 s
+mode cover
+cover: 7 of 488 blocks, 0.8 % of the work of all blocks
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 7 under U/D, 0 under F/B
+pass 1 block 416: 16 rows (6/4 pushed, 1 final)  literal 0.1 derive 0.0 union 0.3 push 0.2 close 0.0 lists 0.6  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 119782154 in, 0 out; mem 1.02 GB, disk 15.1 GB
+part 0: 1 classes, 119782154 states left over (0.03 GB, budget 0.30 GB)
+   36 of 36 rows of S_6, 119782118 states left, rows 0 s, tests 73 s (76.06e9), footprint 1.32 GB
+part 0 done, 74 s, 0.00e9 pushed, 76.06e9 tests
+pass 1 block 417: 16 rows (6/4 pushed, 1 final)  literal 0.1 derive 0.0 union 0.3 push 0.2 close 0.0 lists 0.6  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 119781644 in, 0 out; mem 1.24 GB, disk 15.0 GB
+part 1: 1 classes, 119781644 states left over (0.03 GB, budget 0.30 GB)
+   36 of 36 rows of S_6, 119781516 states left, rows 0 s, tests 73 s (76.06e9), footprint 1.25 GB
+part 1 done, 74 s, 0.00e9 pushed, 76.06e9 tests
+pass 1 block 426: 16 rows (6/4 pushed, 1 final)  literal 0.1 derive 0.0 union 0.3 push 0.3 close 0.0 lists 0.5  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 239500176 in, 0 out; mem 1.33 GB, disk 15.0 GB
+part 2: 1 classes, 239500176 states left over (0.03 GB, budget 0.30 GB)
+   44 of 44 rows of S_6, 239499804 states left, rows 0 s, tests 143 s (152.08e9), footprint 1.43 GB
+part 2 done, 143 s, 0.00e9 pushed, 152.08e9 tests
+pass 1 block 427: 16 rows (6/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.2 close 0.0 lists 0.4  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 239498860 in, 0 out; mem 1.45 GB, disk 14.9 GB
+part 3: 1 classes, 239498860 states left over (0.03 GB, budget 0.30 GB)
+   44 of 44 rows of S_6, 239498388 states left, rows 0 s, tests 170 s (152.08e9), footprint 1.31 GB
+part 3 done, 171 s, 0.00e9 pushed, 152.08e9 tests
+pass 1 block 482: 16 rows (4/4 pushed, 2 final)  literal 0.1 derive 0.0 union 0.6 push 0.4 close 0.0 lists 3.8  = 4.9 s; 0.00e9 pushed, 0.00e9/s; 119824644 in, 29956932 out; mem 1.41 GB, disk 14.9 GB
+part 4: 2 classes, 89869227 states left over (0.02 GB, budget 0.30 GB)
+   31 of 31 rows of S_6, 89868103 states left, rows 1 s, tests 77 s (55.51e9), footprint 1.41 GB
+part 4 done, 79 s, 0.00e9 pushed, 55.51e9 tests
+pass 1 block 483: 16 rows (4/4 pushed, 2 final)  literal 0.2 derive 0.0 union 0.6 push 0.4 close 0.0 lists 3.6  = 4.8 s; 0.00e9 pushed, 0.00e9/s; 119824508 in, 29956934 out; mem 1.45 GB, disk 14.8 GB
+part 5: 2 classes, 89869096 states left over (0.02 GB, budget 0.30 GB)
+   31 of 31 rows of S_6, 89867754 states left, rows 1 s, tests 77 s (55.51e9), footprint 1.45 GB
+part 5 done, 79 s, 0.00e9 pushed, 55.51e9 tests
+pass 1 block 487:  8 rows (6/6 pushed, 2 final)  literal 0.2 derive 0.0 union 0.8 push 0.5 close 0.1 lists 2.9  = 4.6 s; 0.00e9 pushed, 0.00e9/s; 119823619 in, 0 out; mem 1.46 GB, disk 14.8 GB
+part 6: 2 classes, 119823619 states left over (0.03 GB, budget 0.30 GB)
+   38 of 38 rows of S_6, 119821192 states left, rows 1 s, tests 100 s (73.45e9), footprint 1.31 GB
+part 6 done, 102 s, 0.00e9 pushed, 73.45e9 tests
+counts of 30 classes agree over 30 evaluations and with the breadth-first search
+|U_8| agrees with the breadth-first search for 10 classes
+test run finished, 807 s, peak memory 1.46 GB
+exit 0

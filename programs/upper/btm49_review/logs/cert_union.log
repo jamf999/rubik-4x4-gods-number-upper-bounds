@@ -1,0 +1,7 @@
+617245 positions with 882760 solutions ( 354904 with 1; 259168 with 2; 3172 with 3; 1 with 4; )  [0 s]
+878127 groups loaded  [1 s, 0.66 GB]
+  354904 positions are settled by their first 1 solution
+  259168 positions are settled by their first 2 solutions together
+  3172 positions are settled by their first 3 solutions together
+  1 positions are settled by their first 4 solutions together
+RESULT cert union: 617245 positions, 0 with a variant that is NOT settled, 0 such variants; 8651048000 look-ups  [6 s]

@@ -1,0 +1,5 @@
+N =  8: 40000 random families, all 105 pairings each: search and brute force agree (17010 without a bad pairing, 22990 with, 132520 bad pairings in all)   0.1 s
+N = 12: 4000 random families, all 10395 pairings each: search and brute force agree (1749 without a bad pairing, 2251 with, 54597 bad pairings in all)   3.1 s
+N = 16: 120 random families, all 2027025 pairings each: search and brute force agree (67 without a bad pairing, 53 with, 575 bad pairings in all)   25.1 s
+N = 24: planted bad pairing found in 60 of 60 cases; after removing one legal set and its complement none is left in 60 of 60
+PAIRS TEST PASSED  39.0 s

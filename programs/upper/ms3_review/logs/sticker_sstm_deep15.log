@@ -1,0 +1,7 @@
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (0.3 s, 0.67 GB)
+3 states read and built as sticker cubes
+D98_0 expected 15 found 15  (4384676654 sequences tried) ok
+D357_1 expected 15 found 15  (2525880746 sequences tried) ok
+D612_2 expected 15 found 15  (4039291822 sequences tried) ok
+3 states: 3 as expected, 0 not; 0 of them proved to be farther than 15  (60.8 s, 0.67 GB)
+THREADS=4 LG=26 nice -n 5 $SP/bin/plain dist 0 7 8 $SP/x3.txt  239.41s user 0.44s system 394% cpu 1:00.77 total

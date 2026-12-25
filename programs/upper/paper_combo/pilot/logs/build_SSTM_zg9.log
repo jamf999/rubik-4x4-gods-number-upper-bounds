@@ -1,0 +1,29 @@
+zg goal: $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits, 417528 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric build: SSTM, goal SSTM_zg, 36 unit moves, 6 threads, memory cap 6.50 GB, data $CUBE_DATA/stage1p_sstm_zg9
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+class BFS to depth 3 for the cross-check (2s)
+table: 15582 rows x 450450 slots (14077 words per row), 1.755 GB; goal SSTM_zg (1252584 raw states); snapshot after layer 7; record layers >= 10
+d= 1  classes        31330  raw          5655912  (forward pass 0s, total 3s, 2.52 GB)
+      = class BFS layer 1
+d= 2  classes       524368  raw        100265568  (forward pass 0s, total 3s, 2.52 GB)
+      = class BFS layer 2
+d= 3  classes      8596793  raw       1646397696  (forward pass 0s, total 3s, 2.52 GB)
+      = class BFS layer 3
+d= 4  classes    105492075  raw      20244529224  (forward pass 0s, total 3s, 2.52 GB)
+d= 5  classes    897971170  raw     172369135104  (forward pass 2s, total 5s, 2.52 GB)
+d= 6  classes   3563216364  raw     684099723072  (forward pass 14s, total 19s, 2.52 GB)
+d= 7  classes   2307356145  raw     443000737248  (backward pass 14s, total 34s, 2.52 GB)
+      snapshot $CUBE_DATA/stage1p_sstm_zg9/le7.bits: 6883195931 classes (raw 1321467696408) at distance <= 7; layer sums 6883195931 (raw 1321467696408)  AGREE  (6s)
+d= 8  classes     19295779  raw       3703951392  (backward pass 1s, total 40s, 2.53 GB)
+TOTAL classes 6902491710 (expected 6902491710), raw 1325171647800 (expected 1325171647800), diameter 8
+  d= 0  0.000095% of raw states
+  d= 1  0.000427% of raw states
+  d= 2  0.007566% of raw states
+  d= 3  0.124240% of raw states
+  d= 4  1.527691% of raw states
+  d= 5  13.007306% of raw states
+  d= 6  51.623480% of raw states
+  d= 7  33.429687% of raw states
+  d= 8  0.279507% of raw states
+saved $CUBE_DATA/stage1p_sstm_zg9/stage1p_SSTM_zg.tab and layers.txt (41s)
+done (41s, peak footprint now 2.53 GB)

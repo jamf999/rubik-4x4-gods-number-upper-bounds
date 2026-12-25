@@ -1,0 +1,11 @@
+BTM, 47 moves, depth 9, patterns p12: 5856 column classes (C, F, p) for 77220 columns
+  634 of 5856 classes, 20 s
+  1382 of 5856 classes, 40 s
+  2762 of 5856 classes, 60 s
+  4199 of 5856 classes, 80 s
+  5420 of 5856 classes, 100 s
+  5734 of 5856 classes, 120 s
+5856 classes tested: 5856 covered, 0 bad (0 columns)  -- ALL CLASSES
+states beyond 9 in the tested columns and their images: 98767039112
+lowest share within 9: 17.961% (C = 22121, F = 3342336, p = 0)
+3.67e+07 nodes, slowest class 6.4 s, 738 s of thread time, 123 s in all, peak 0.04 GB

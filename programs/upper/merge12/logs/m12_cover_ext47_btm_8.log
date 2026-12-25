@@ -1,0 +1,13 @@
+start columns: FB in the 12-orbit
+BTM ext47 depth 8: 5856 column classes (5856 in this part), smallest reached share 0.2171%
+ column c=2392 i=5 p=0 (x8) reached 0.2576%: BAD MATCHING, 13 nodes, 0.0 s  0-2 1-4 3-23 5-6 7-18 8-19 9-20 10-21 11-13 12-22 14-16 15-17 case 0
+ BADMATCH 2 22121 12779520 0 0 2 1 4 3 23 5 6 7 18 8 19 9 20 10 21 11 13 12 22 14 16 15 17
+ column c=2392 i=0 p=0 (x8) reached 0.3434%: BAD MATCHING, 28 nodes, 0.0 s  0-4 1-2 3-6 5-20 7-13 8-18 9-19 10-21 11-23 12-22 14-16 15-17 case 0
+ BADMATCH 2 22121 983040 0 0 4 1 2 3 6 5 20 7 13 8 18 9 19 10 21 11 23 12 22 14 16 15 17
+ column c=2483 i=2 p=0 (x8) reached 0.4463%: BAD MATCHING, 71 nodes, 0.0 s  0-4 1-2 3-6 5-19 7-13 8-17 9-20 10-22 11-18 12-21 14-16 15-23 case 0
+ BADMATCH 2 22889 5570560 0 0 4 1 2 3 6 5 19 7 13 8 17 9 20 10 22 11 18 12 21 14 16 15 23
+ column c=2392 i=1 p=0 (x8) reached 0.2173%: BAD MATCHING, 13 nodes, 0.0 s  0-4 1-2 3-6 5-21 7-13 8-18 9-19 10-20 11-22 12-23 14-16 15-17 case 0
+ BADMATCH 2 22121 3342336 0 0 4 1 2 3 6 5 21 7 13 8 18 9 19 10 20 11 22 12 23 14 16 15 17
+ column c=2392 i=4 p=0 (x8) reached 0.2614%: BAD MATCHING, 16 nodes, 0.0 s  0-23 1-2 3-4 5-6 7-18 8-19 9-20 10-21 11-13 12-22 14-16 15-17 case 0
+ BADMATCH 2 22121 10813440 0 0 23 1 2 3 4 5 6 7 18 8 19 9 20 10 21 11 13 12 22 14 16 15 17
+RESULT BTM ext47 depth 8 part 0/1: 0 covered, 8 with a bad matching, 5848 undecided | lowest reached share among covered columns 200.000% | complete matchings rejected only by the sign rule: 7 | 193 nodes, 9.87e+04 lookups, slowest column 0.0 s, total 2 s, 0.87 GB

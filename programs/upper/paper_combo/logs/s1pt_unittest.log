@@ -1,0 +1,5 @@
+stage1p_table unittest: OBTM, 4 threads, memory cap 0.80 GB, data $CUBE_DATA/stage1p_obtm
+move facts: 27 cost-2 moves = rotation o unit o unit; unit moves closed under the 24 rotations; 192 maps keep target and unit moves
+index: 20,000 round trips and orbit checks; 200,000 batched neighbours = direct (769 source-move pairs had non-trivial target rows)
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+done (8s, peak footprint now 0.02 GB)

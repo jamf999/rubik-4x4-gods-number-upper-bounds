@@ -1,0 +1,88 @@
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t6b, free disk 15.3 GB
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  9.3 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  18.3 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  27.5 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  35.8 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  42.7 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 43 s
+mode axes
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 14 under U/D, 4 under F/B
+pass 1 block 485: 16 rows (4/3 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.8  = 1.1 s; 0.00e9 pushed, 0.00e9/s; 59911684 in, 0 out; mem 0.81 GB, disk 15.3 GB
+pass 1 block 487:  8 rows (6/6 pushed, 2 final)  literal 0.0 derive 0.0 union 0.5 push 0.0 close 0.1 lists 1.3  = 1.9 s; 0.00e9 pushed, 0.00e9/s; 59912206 in, 59910931 out; mem 1.11 GB, disk 15.2 GB
+pass 1 block 486: 16 rows (4/3 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.3  = 0.6 s; 0.00e9 pushed, 0.00e9/s; 0 in, 59911758 out; mem 1.13 GB, disk 15.2 GB
+pass 1 block 482: 16 rows (4/4 pushed, 2 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 2.5  = 2.9 s; 0.00e9 pushed, 0.00e9/s; 119824801 in, 29956998 out; mem 1.15 GB, disk 15.2 GB
+stopped after 4 blocks
+== exit 0
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t6b, free disk 15.2 GB
+journal: 28 lines, 4 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  6.7 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  13.5 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  20.2 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  27.0 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  34.0 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 34 s
+mode axes
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 10 under U/D, 4 under F/B
+pass 1 block 484:  8 rows (4/4 pushed, 2 final)  literal 0.0 derive 0.0 union 0.4 push 0.0 close 0.1 lists 1.2  = 1.7 s; 0.00e9 pushed, 0.00e9/s; 59912124 in, 59911966 out; mem 1.06 GB, disk 15.2 GB
+pass 1 block 483: 16 rows (4/4 pushed, 2 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 1.8  = 2.1 s; 0.00e9 pushed, 0.00e9/s; 59912454 in, 89868750 out; mem 1.09 GB, disk 15.2 GB
+pass 2 block 698:  8 rows (4/4 pushed, 4 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.1 lists 1.3  = 1.6 s; 0.00e9 pushed, 0.00e9/s; 239646375 in, 239645126 out; mem 1.10 GB, disk 15.2 GB
+pass 2 block 699:  2 rows (2/2 pushed, 2 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.5  = 0.7 s; 0.00e9 pushed, 0.00e9/s; 59914028 in, 59913785 out; mem 1.10 GB, disk 15.2 GB
+stopped after 4 blocks
+== exit 0
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t6b, free disk 15.2 GB
+journal: 82 lines, 8 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  6.9 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  13.8 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  20.7 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  27.7 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  34.6 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 35 s
+mode axes
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 8 under U/D, 2 under F/B
+pass 1 block 289: 32 rows (6/5 pushed, 1 final)  literal 0.0 derive 0.0 union 0.4 push 0.0 close 0.0 lists 0.8  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 119782328 in, 0 out; mem 1.03 GB, disk 15.2 GB
+pass 1 block 416: 16 rows (5/3 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.5  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 0 in, 119782154 out; mem 1.15 GB, disk 15.2 GB
+pass 1 block 290: 32 rows (6/5 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.8  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 119782240 in, 0 out; mem 1.15 GB, disk 15.1 GB
+pass 1 block 417: 16 rows (5/3 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.5  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 0 in, 119781624 out; mem 1.16 GB, disk 15.1 GB
+stopped after 4 blocks
+== exit 0
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t6b, free disk 15.1 GB
+journal: 107 lines, 12 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  6.7 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  13.6 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  20.3 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  27.2 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  34.0 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 34 s
+mode axes
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 4 under U/D, 2 under F/B
+pass 2 block 605:  4 rows (2/2 pushed, 2 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.9  = 1.1 s; 0.00e9 pushed, 0.00e9/s; 239563778 in, 239563706 out; mem 0.88 GB, disk 15.1 GB
+pass 1 block 292: 32 rows (6/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.7  = 1.0 s; 0.00e9 pushed, 0.00e9/s; 239500440 in, 0 out; mem 1.14 GB, disk 15.1 GB
+pass 1 block 427: 16 rows (6/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.8  = 1.1 s; 0.00e9 pushed, 0.00e9/s; 0 in, 239499200 out; mem 1.20 GB, disk 15.1 GB
+pass 1 block 293: 32 rows (6/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.7  = 1.0 s; 0.00e9 pushed, 0.00e9/s; 239500560 in, 0 out; mem 1.20 GB, disk 15.1 GB
+stopped after 4 blocks
+== exit 0
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t6b, free disk 15.1 GB
+journal: 139 lines, 16 blocks done before, 0 lines of an unfinished block ignored
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  7.0 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  14.0 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  20.8 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  27.6 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  34.5 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 35 s
+mode axes
+order of the U/D blocks: lists on disk, rough estimate for A = 10, L = 13 in BTM: peak 0.0 GB, end 0.0 GB
+blocks to do: 1 under U/D, 1 under F/B
+pass 1 block 426: 16 rows (6/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.8  = 1.1 s; 0.00e9 pushed, 0.00e9/s; 0 in, 239499960 out; mem 0.97 GB, disk 15.1 GB
+pass 2 block 606:  4 rows (2/2 pushed, 2 final)  literal 0.0 derive 0.0 union 0.1 push 0.0 close 0.0 lists 1.3  = 1.5 s; 0.00e9 pushed, 0.00e9/s; 478999160 in, 478998848 out; mem 1.00 GB, disk 15.1 GB
+counts of 48 classes agree over 66 evaluations
+test run finished, 38 s, peak memory 1.00 GB
+== exit 0

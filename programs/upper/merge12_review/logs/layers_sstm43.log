@@ -1,0 +1,20 @@
+SSTM set 43: 43 moves, 15 of cost 2 (each two of cost 1 up to a symmetry), 28 of cost 1 left after dropping copies up to a symmetry: L L2 L' l2 r2 R R2 R' D D2 D' d2 u2 U U2 U' B B2 B' b b2 b' f f2 f' F F2 F'
+86048 rows x 57920 bytes = 4.98 GB a layer, 8 threads, tables 0 s
+depth 0: 48 | start 48
+depth 1: 192 | within 240 (0.000000%) | start states 112, within 0.000000% | 1.7 s, total 2 s, peak 0.26 GB
+depth 2: 3216 | within 3456 (0.000000%) | start states 1856, within 0.000000% | 0.8 s, total 3 s, peak 0.26 GB
+depth 3: 48672 | within 52128 (0.000001%) | start states 29328, within 0.000004% | 0.9 s, total 3 s, peak 0.26 GB
+depth 4: 738704 | within 790832 (0.000016%) | start states 412576, within 0.000053% | 2.2 s, total 6 s, peak 0.26 GB
+depth 5: 11870320 | within 12661152 (0.000260%) | start states 6049232, within 0.000777% | 5.3 s, total 11 s, peak 0.26 GB
+depth 6: 193830600 | within 206491752 (0.004238%) | start states 91516192, within 0.011734% | 6.1 s, total 17 s, peak 0.26 GB
+depth 7: 3054535960 | within 3261027712 (0.066929%) | start states 1343619808, within 0.172597% | 7.3 s, total 24 s, peak 0.26 GB
+depth 8: 44012356832 | within 47273384544 (0.970238%) | start states 17644359408, within 2.285036% | 12.1 s, total 36 s, peak 0.26 GB
+depth 9: 483448707560 | within 530722092104 (10.892532%) | start states 163599687600, within 21.871721% | 18.9 s, total 55 s, peak 0.26 GB
+depth 10: 2289467851192 | within 2820189943296 (57.881534%) | start states 524092144320, within 84.617732% | 39.7 s, total 95 s, peak 0.26 GB
+   wrote WORKDIR/lay/col_SSTM43_p12_10.bin, 0.83 GB, 4 s
+depth 11: 1912283657736 | within 4732473601032 (97.129214%) | start states 128337378720, within 99.982699% | 29.3 s, total 128 s, peak 1.16 GB
+   wrote WORKDIR/lay/col_SSTM43_all_11.bin, 4.85 GB, 10 s
+depth 12: 139870663928 | within 4872344264960 (99.999918%) | start states 144502480, within 100.000000% | 8.6 s, total 146 s, peak 1.16 GB
+   wrote WORKDIR/lay/tail_SSTM43_12.txt, 43499 entries beyond 12
+depth 13: 4015840 | within 4872348280800 (100.000000%) | start states 3600, within 100.000000% | 8.5 s, total 156 s, peak 1.16 GB
+END SSTM set 43: 4872348280800 of 4872348280800 states (all), 157 s, peak 1.16 GB

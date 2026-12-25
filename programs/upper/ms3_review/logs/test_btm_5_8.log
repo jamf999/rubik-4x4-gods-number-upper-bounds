@@ -1,0 +1,35 @@
+BTM, 29 moves of cost 1, A = 5, L = 8, folder $TMPDIR/t2, free disk 19.9 GB
+layer  0:                  4   (S_0 4, stored 1, 0.17 GB)  0.0 s
+layer  1:                 12   (S_1 16, stored 3, 0.17 GB)  8.7 s
+layer  2:                196   (S_2 212, stored 16, 0.17 GB)  17.1 s
+layer  3:               2400   (S_3 2612, stored 105, 0.17 GB)  25.5 s
+layer  4:              31256   (S_4 33868, stored 861, 0.17 GB)  33.8 s
+layer  5:             411236   (S_5 445104, stored 7837, 0.09 GB)  42.2 s
+layer  6:            5394424   (S_6 5839528, stored 99616, 0.17 GB)  48.8 s
+layer  7:           71473680   (S_7 77313208, stored 1247811, 0.18 GB)  57.5 s
+layer  8:          937808584   (S_8 1015121792, stored 0, 0.00 GB)  64.5 s
+layer 5: 7837 states up to symmetry, 0.09 GB in memory; S_4: 861, 0.17 GB; footprint 0.60 GB, 65 s
+order of the U/D blocks: at most 1 full rows of classes are half finished at a time
+pass 1: 11 blocks to do
+pass 1 block   0: 64 rows (8/5 pushed, 1 final)  literal 0.0 derive 0.0 union 0.5 push 0.0 close 0.0 lists 1.6  = 2.1 s; 0.00e9 pushed, 0.00e9/s; 59910311 in, 0 out; mem 1.19 GB, disk 19.7 GB
+pass 1 block 364:  2 rows (2/2 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.0 lists 0.5  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 0 in, 59908826 out; mem 1.27 GB, disk 19.7 GB
+pass 1 block  49: 64 rows (11/6 pushed, 1 final)  literal 0.0 derive 0.0 union 0.6 push 0.0 close 0.1 lists 2.0  = 2.8 s; 0.00e9 pushed, 0.00e9/s; 59890417 in, 29945628 out; mem 1.77 GB, disk 19.7 GB
+pass 1 block  51: 64 rows (12/6 pushed, 1 final)  literal 0.0 derive 0.0 union 0.5 push 0.0 close 0.1 lists 2.9  = 3.7 s; 0.00e9 pushed, 0.00e9/s; 29977505 in, 14998568 out; mem 1.80 GB, disk 19.7 GB
+pass 1 block  76: 64 rows (12/6 pushed, 1 final)  literal 0.0 derive 0.0 union 0.6 push 0.0 close 0.1 lists 2.9  = 3.7 s; 0.00e9 pushed, 0.00e9/s; 29975464 in, 14996987 out; mem 1.87 GB, disk 19.7 GB
+pass 1 block  72: 64 rows (11/6 pushed, 1 final)  literal 0.0 derive 0.0 union 0.6 push 0.0 close 0.1 lists 1.4  = 2.2 s; 0.00e9 pushed, 0.00e9/s; 59908461 in, 0 out; mem 1.87 GB, disk 19.7 GB
+pass 1 block  74: 32 rows (8/5 pushed, 1 final)  literal 0.0 derive 0.0 union 0.4 push 0.0 close 0.0 lists 0.4  = 1.0 s; 0.00e9 pushed, 0.00e9/s; 0 in, 59905925 out; mem 1.88 GB, disk 19.7 GB
+pass 1 block  24: 64 rows (16/7 pushed, 1 final)  literal 0.0 derive 0.0 union 0.6 push 0.0 close 0.0 lists 1.0  = 1.7 s; 0.00e9 pushed, 0.00e9/s; 119759101 in, 0 out; mem 1.91 GB, disk 19.6 GB
+pass 1 block  87: 64 rows (12/7 pushed, 1 final)  literal 0.0 derive 0.0 union 0.6 push 0.0 close 0.0 lists 0.7  = 1.4 s; 0.00e9 pushed, 0.00e9/s; 0 in, 119757399 out; mem 1.93 GB, disk 19.6 GB
+pass 1 block  27: 64 rows (20/11 pushed, 1 final)  literal 0.0 derive 0.0 union 1.0 push 0.1 close 0.0 lists 0.7  = 1.8 s; 0.00e9 pushed, 0.00e9/s; 239485567 in, 0 out; mem 2.06 GB, disk 19.6 GB
+pass 1 block  29: 64 rows (20/11 pushed, 1 final)  literal 0.0 derive 0.0 union 0.9 push 0.1 close 0.0 lists 0.8  = 1.8 s; 0.00e9 pushed, 0.00e9/s; 0 in, 239475273 out; mem 2.09 GB, disk 19.6 GB
+pass 2: 7 blocks to do
+pass 2 block   0: 16 rows (4/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.1 lists 0.5  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 59908826 in, 59908199 out; mem 2.09 GB, disk 19.6 GB
+pass 2 block  50:  4 rows (2/2 pushed, 1 final)  literal 0.0 derive 0.0 union 0.1 push 0.0 close 0.1 lists 0.3  = 0.5 s; 0.00e9 pushed, 0.00e9/s; 29945628 in, 29945404 out; mem 2.09 GB, disk 19.6 GB
+pass 2 block  52:  4 rows (2/2 pushed, 1 final)  literal 0.0 derive 0.0 union 0.1 push 0.0 close 0.1 lists 0.3  = 0.6 s; 0.00e9 pushed, 0.00e9/s; 14998568 in, 14998547 out; mem 2.09 GB, disk 19.6 GB
+pass 2 block 404: 16 rows (8/7 pushed, 1 final)  literal 0.0 derive 0.0 union 0.4 push 0.0 close 0.1 lists 0.7  = 1.2 s; 0.00e9 pushed, 0.00e9/s; 119757399 in, 119756145 out; mem 2.10 GB, disk 19.6 GB
+pass 2 block 490: 16 rows (8/7 pushed, 1 final)  literal 0.0 derive 0.0 union 0.3 push 0.0 close 0.0 lists 0.9  = 1.3 s; 0.00e9 pushed, 0.00e9/s; 239475273 in, 239469448 out; mem 2.11 GB, disk 19.6 GB
+pass 2 block 609: 16 rows (4/4 pushed, 1 final)  literal 0.0 derive 0.0 union 0.2 push 0.0 close 0.1 lists 0.5  = 0.8 s; 0.00e9 pushed, 0.00e9/s; 59905925 in, 59904283 out; mem 2.11 GB, disk 19.6 GB
+pass 2 block 614:  4 rows (2/2 pushed, 1 final)  literal 0.0 derive 0.0 union 0.1 push 0.0 close 0.1 lists 0.3  = 0.5 s; 0.00e9 pushed, 0.00e9/s; 14996987 in, 14996165 out; mem 2.11 GB, disk 19.6 GB
+counts of 80 classes agree over 100 evaluations and with the breadth-first search
+|U_8| agrees with the breadth-first search for 7 classes
+test run finished, 94 s, peak memory 2.11 GB

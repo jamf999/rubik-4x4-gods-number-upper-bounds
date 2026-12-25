@@ -1,0 +1,5 @@
+ball of radius 7 ready, quotient of 117600 centre states has depth 10  (0.4 s, 0.62 GB)
+1 states read and built as sticker cubes
+D1486_11 expected 16 found 16  (24274008272 sequences tried) ok
+1 states: 1 as expected, 0 not; 0 of them proved to be farther than 16  (433.4 s, 0.59 GB)
+exit 0

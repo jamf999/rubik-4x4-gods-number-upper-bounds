@@ -1,0 +1,9 @@
+zg goal: $CUBE_DATA/pilot_s2z_btm8/good_BTM_ext47_8.bits, 315612 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric rawcheck: BTM, goal BTM_zg, 63 unit moves, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_btm_zg8
+class BFS (63 unit moves, 192 maps):
+  d=0 classes 6125 raw 946836
+  d=1 classes 30281 raw 5398452
+  plain BFS d=0 raw 946836   class BFS raw 946836   AGREE
+  plain BFS d=1 raw 5398452   class BFS raw 5398452   AGREE  (4s, 0.22 GB)
+plain BFS (63 moves, BTM costs) agrees with the class BFS (63 unit moves) at depths 0..1
+done (4s, peak footprint now 0.22 GB)

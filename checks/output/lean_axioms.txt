@@ -1,0 +1,40 @@
+UpperBounds/Axioms.lean: cube3_diameter, btm_stage1, btm_stage3, obtm_columns, obtm_stage1, obtm_stage3, sstm_columns7, sstm_stage1, sstm_stage3
+UpperBounds/Second.lean: btm2_stage1, btm2_stage2, btm2_last_move
+12 axioms in the sources; as expected
+ok   Cube4.btm_le_49              Lean: Classical.choice, Quot.sound, propext | project: btm_stage1, btm_stage3, cube3_diameter
+ok   Cube4.obtm_le_54             Lean: Classical.choice, Quot.sound, propext | project: cube3_diameter, obtm_columns, obtm_stage1, obtm_stage3
+ok   Cube4.sstm_le_51             Lean: Classical.choice, Quot.sound, propext | project: cube3_diameter, sstm_columns7, sstm_stage1, sstm_stage3
+ok   Cube4.btm_le_49_second       Lean: Classical.choice, Quot.sound, propext | project: btm2_last_move, btm2_stage1, btm2_stage2, btm_stage3, cube3_diameter
+ok   Cube4.godsNumber_btm         Lean: Classical.choice, Quot.sound, propext | project: btm_stage1, btm_stage3, cube3_diameter
+ok   Cube4.godsNumber_obtm        Lean: Classical.choice, Quot.sound, propext | project: cube3_diameter, obtm_columns, obtm_stage1, obtm_stage3
+ok   Cube4.godsNumber_sstm        Lean: Classical.choice, Quot.sound, propext | project: cube3_diameter, sstm_columns7, sstm_stage1, sstm_stage3
+ok   Cube4.sstm_stage1_iff        Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.solvable_rot           Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.solvable_run           Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.solvable_rename        Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.reach_solves           Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.good_solves            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.goal2_ready            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.paired_is_face         Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.ready_solves           Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.T47_btm                Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.T20o_obtm              Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.T28s_sstm              Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Search.within_symm           Lean: none | project: none
+ok   Search.not_within_axes       Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Search.last_layer            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Search.within_add            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Search.within_project        Lean: none | project: none
+ok   Cube4.sym_btm_stage1         Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.sym_obtm_stage1        Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.sym_sstm_p12           Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.sym_sstm_zg            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.Good.sym               Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.Good.column            Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.Good.recolour          Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.Near3.sym              Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.Start3.sym             Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.up4_moves              Lean: Classical.choice, Quot.sound, propext | project: none
+ok   Cube4.up4_sym                Lean: Classical.choice, propext | project: none
+ok   Cube4.up4_patterns           Lean: Classical.choice, Quot.sound, propext | project: none
+36 theorems; all as expected

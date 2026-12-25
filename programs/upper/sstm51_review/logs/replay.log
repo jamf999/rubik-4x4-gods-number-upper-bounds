@@ -1,0 +1,7 @@
+REPLAY PASSED: 516 positions solved on the sticker model; total lengths: {43: 1, 44: 8, 45: 25, 46: 63, 47: 106, 48: 124, 49: 125, 50: 64}; different classes from the uncovered list among them: 256
+  C cert    200 positions; longest stages 1+2: 16, stage 3: 14, 3x3x3: 20, total: 50
+  E cert     56 positions; longest stages 1+2: 16, stage 3: 14, 3x3x3: 20, total: 50
+  R p12     154 positions; longest stages 1+2: 15, stage 3: 14, 3x3x3: 20, total: 48
+  R zg9      46 positions; longest stages 1+2: 15, stage 3: 14, 3x3x3: 20, total: 49
+  Z zg9      60 positions; longest stages 1+2: 16, stage 3: 14, 3x3x3: 20, total: 50
+CORRUPTED: 516 of 516 changed solutions are rejected

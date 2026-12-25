@@ -1,0 +1,4 @@
+states within 0..3 moves of the 144 starts, new at each distance: 144 864 21168 490080; 107976 centre configurations; 8 threads
+the 144 starts of merged stage 3 are closed under the 48 symmetries and both exchanges; all symmetries are even on the wing places
+uncovered classes: 16021 (3056832 raw states); certified: 16021; UNCOVERED AND NOT CERTIFIED: 0; certified but not in the list: 0
+MATCH COMPLETE: every uncovered class has a good certificate

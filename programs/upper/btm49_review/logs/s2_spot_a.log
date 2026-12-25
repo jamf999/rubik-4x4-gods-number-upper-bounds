@@ -1,0 +1,3 @@
+stage 2: 47 moves, 86048 rows, 450450 columns  [0 s, 0.07 GB]
+plain ball without symmetry: 48 288 5904 121216 2451128  [0 s, 1.11 GB]
+300 random start states: plain search finds 182 within 8 and 118 beyond; 0 disagree with the table  [6 s, peak 1.11 GB]

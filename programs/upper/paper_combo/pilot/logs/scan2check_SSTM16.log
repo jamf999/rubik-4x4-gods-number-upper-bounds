@@ -1,0 +1,4 @@
+scan2 SSTM check: stages 1+2 <= 16; route 0 ours T1 <= 5; route 1 p12 stage1p_sstm51_p12/le9; route 2 zeta stage1p_sstm51_zeta/le5; route 3 zg stage1p_sstm51_zg10/le6 good $CUBE_DATA/pilot_s2z_sstm/good_SSTM_ext_10.bits; route 4 zg stage1p_sstm_zg9/le7 good $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits; 6 threads
+pair A onto an axis (SSTM), layers over 8-sets: 3 6 144 2070 21984 143040 408672 159120 432
+check: 2000 classes (1000 from the list of 15965)  (1s, 1.37 GB)
+CHECK PASSED: 2000 classes, 1000 covered and 1000 uncovered by IDA*; mismatches 0  (1s, 1.37 GB)

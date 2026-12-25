@@ -1,0 +1,17 @@
+  3 + 9 + 12 = 24 moves: 1 cubes
+  4 + 9 + 12 = 25 moves: 1 cubes
+  5 + 6 + 12 = 23 moves: 1 cubes
+  5 + 8 + 12 = 25 moves: 7 cubes
+  5 + 8 + 13 = 26 moves: 1 cubes
+  5 + 9 + 11 = 25 moves: 1 cubes
+  5 + 9 + 12 = 26 moves: 12 cubes
+  5 + 9 + 13 = 27 moves: 8 cubes
+  6 + 7 + 12 = 25 moves: 1 cubes
+  6 + 8 + 10 = 24 moves: 1 cubes
+  6 + 8 + 12 = 26 moves: 1 cubes
+  6 + 8 + 13 = 27 moves: 3 cubes
+  6 + 9 + 10 = 25 moves: 1 cubes
+  6 + 9 + 11 = 26 moves: 2 cubes
+  6 + 9 + 12 = 27 moves: 11 cubes
+  6 + 9 + 13 = 28 moves: 8 cubes
+RESULT replay full: 60 cubes, all at a legal 3x3x3 after at most 28 block turns; 93 compounds played

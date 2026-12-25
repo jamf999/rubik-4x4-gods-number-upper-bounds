@@ -1,0 +1,3 @@
+bad: 65 classes, part 0 of 1: 65 to do, 0 done before
+ball and words ready (12 s, 1.57 GB)
+PROVE bad part 0/1: 0 classes without a bad pairing, 65 with one, 0 at the node limit; 4.453e+08 nodes, 13 complete pairings with the wrong sign; 32 thread-seconds, 23 s, peak 1.58 GB

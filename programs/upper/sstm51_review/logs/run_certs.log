@@ -1,0 +1,19 @@
+== 19:19:06 own certificates for the 56 classes
+slot free 19:19:14, 51% of memory free
+exit 0
+words by length: 10: 2816 11: 107728
+CERTIFICATES: 56, words 110544; every pairing has a legal set: 56; bad pairing: 0; undecided: 0; different classes certified: 56
+sets in R 1585462 .. 2704036; 5.164e+06 search nodes, 12 thread-s, longest class 0.5 s; 264.3 s, peak 1.53 GB
+== 19:23:39 all certificates of the authors
+slot free 19:23:47, 45% of memory free
+exit 0
+words by length: 10: 570794 11: 392960
+CERTIFICATES: 15965, words 963754; every pairing has a legal set: 15965; bad pairing: 0; undecided: 0; different classes certified: 15965
+sets in R 428182 .. 2672990; 3.982e+10 search nodes, 9067 thread-s, longest class 12.4 s; 1134.1 s, peak 0.26 GB
+exit 0
+uncovered classes: 15965 (3046080 raw states); certified: 15965; UNCOVERED AND NOT CERTIFIED: 0; certified but not in the list: 0
+MATCH COMPLETE: every uncovered class has a good certificate
+exit 0
+uncovered classes: 16021 (3056832 raw states); certified: 16021; UNCOVERED AND NOT CERTIFIED: 0; certified but not in the list: 0
+MATCH COMPLETE: every uncovered class has a good certificate
+CERTS DONE 19:42:42

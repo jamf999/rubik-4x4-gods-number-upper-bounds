@@ -1,0 +1,43 @@
+15056 cases; they stand for all 102 x 12,870 x 2 positions of the centres and the wing parity one move before a goal of stage 1  [0s]
+table by columns: 143840297360 start states within 8, as in the log of stage2z  [1s, 0.87 GB]
+planted pairings: all found, each once  [1s]
+  97 searches, 97 of them set aside for all threads  [6s]
+  case 2788 (C 366900 B 000035 Q 0000ff p 0): 2.8481% of the labellings reached, 327 bad pairings, closed under 1 symmetries  (1.45e+08 nodes, 33.5 s)
+  10 of 97 long searches; 327 bad pairings in 1 searches  [82s, 0.90 GB]
+  case 2952 (C 399600 B 000035 Q 0000ff p 0): 2.7979% of the labellings reached, 552 bad pairings, closed under 1 symmetries  (1.89e+08 nodes, 44.9 s)
+  15 of 97 long searches; 879 bad pairings in 2 searches  [143s, 0.90 GB]
+  case 3360 (C 566900 B 000035 Q 0000ff p 0): 8.8975% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (1.48e+07 nodes, 2.7 s)
+  case 3392 (C 599600 B 000035 Q 0000ff p 0): 8.8022% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (1.6e+07 nodes, 3.0 s)
+  case 4358 (C 336c00 B 000069 Q 0000ff p 0): 7.0808% of the labellings reached, 1 bad pairings, closed under 2 symmetries  (1.78e+07 nodes, 4.3 s)
+  case 4418 (C 366900 B 000069 Q 0000ff p 0): 2.8498% of the labellings reached, 1991 bad pairings, closed under 2 symmetries  (1.68e+08 nodes, 37.7 s)
+  25 of 97 long searches; 2873 bad pairings in 6 searches  [220s, 0.90 GB]
+  case 4472 (C 566900 B 000069 Q 0000ff p 0): 8.1439% of the labellings reached, 5 bad pairings, closed under 2 symmetries  (2.19e+07 nodes, 4.7 s)
+  case 4473 (C 566900 B 000069 Q 0000ff p 1): 11.7183% of the labellings reached, 4 bad pairings, closed under 2 symmetries  (9.98e+06 nodes, 1.6 s)
+  case 4496 (C 00aa55 B 0000aa Q 0055aa p 0): 17.0057% of the labellings reached, 6 bad pairings, closed under 8 symmetries  (4.62e+06 nodes, 0.7 s)
+  case 6019 (C 362814 B 0000aa Q 0055aa p 1): 3.1058% of the labellings reached, 740 bad pairings, closed under 2 symmetries  (1.57e+08 nodes, 32.7 s)
+  38 of 97 long searches; 3628 bad pairings in 10 searches  [292s, 0.90 GB]
+  case 6039 (C 368241 B 0000aa Q 0055aa p 1): 2.0866% of the labellings reached, 572395 bad pairings, closed under 2 symmetries  (4.47e+08 nodes, 108.6 s)
+  41 of 97 long searches; 576023 bad pairings in 11 searches  [425s, 1.00 GB]
+  case 6213 (C 562814 B 0000aa Q 0055aa p 1): 4.0944% of the labellings reached, 5 bad pairings, closed under 2 symmetries  (5.8e+07 nodes, 16.3 s)
+  case 6233 (C 568241 B 0000aa Q 0055aa p 1): 3.5775% of the labellings reached, 297 bad pairings, closed under 2 symmetries  (8.35e+07 nodes, 22.9 s)
+  47 of 97 long searches; 576325 bad pairings in 13 searches  [488s, 1.00 GB]
+  case 6305 (C 692214 B 0000aa Q 0055aa p 1): 3.9785% of the labellings reached, 23 bad pairings, closed under 2 symmetries  (1.13e+08 nodes, 35.5 s)
+  case 6307 (C 692241 B 0000aa Q 0055aa p 1): 4.0207% of the labellings reached, 7 bad pairings, closed under 2 symmetries  (6.65e+07 nodes, 22.6 s)
+  50 of 97 long searches; 576355 bad pairings in 15 searches  [553s, 1.00 GB]
+  case 9235 (C 368241 B 00050a Q 0055aa p 1): 3.2462% of the labellings reached, 18 bad pairings, closed under 1 symmetries  (1.17e+08 nodes, 21.2 s)
+  60 of 97 long searches; 576373 bad pairings in 16 searches  [616s, 1.00 GB]
+  case 9776 (C 00aa55 B 001122 Q 0055aa p 0): 18.4556% of the labellings reached, 3 bad pairings, closed under 4 symmetries  (3.51e+06 nodes, 0.5 s)
+  case 12667 (C 362814 B 001122 Q 0055aa p 1): 3.6505% of the labellings reached, 17 bad pairings, closed under 1 symmetries  (1.11e+08 nodes, 19.6 s)
+  72 of 97 long searches; 576393 bad pairings in 18 searches  [676s, 1.00 GB]
+  case 12697 (C 368241 B 001122 Q 0055aa p 1): 2.4915% of the labellings reached, 39040 bad pairings, closed under 1 symmetries  (2.85e+08 nodes, 56.8 s)
+  75 of 97 long searches; 615433 bad pairings in 19 searches  [739s, 1.03 GB]
+  case 13001 (C 562814 B 001122 Q 0055aa p 1): 4.8085% of the labellings reached, 1 bad pairings, closed under 1 symmetries  (3.59e+07 nodes, 6.4 s)
+  case 13031 (C 568241 B 001122 Q 0055aa p 1): 4.2430% of the labellings reached, 3 bad pairings, closed under 1 symmetries  (7.6e+07 nodes, 13.0 s)
+  case 13238 (C 00aa55 B 001482 Q 0055aa p 0): 17.9053% of the labellings reached, 5 bad pairings, closed under 8 symmetries  (3.69e+06 nodes, 0.5 s)
+  88 of 97 long searches; 615442 bad pairings in 22 searches  [799s, 1.03 GB]
+  case 14761 (C 362814 B 001482 Q 0055aa p 1): 3.8263% of the labellings reached, 4 bad pairings, closed under 2 symmetries  (8.82e+07 nodes, 15.1 s)
+  case 14781 (C 368241 B 001482 Q 0055aa p 1): 2.7412% of the labellings reached, 1799 bad pairings, closed under 2 symmetries  (2.06e+08 nodes, 36.0 s)
+  92 of 97 long searches; 617245 bad pairings in 24 searches  [859s, 0.90 GB]
+  longest search 127.4 s
+RESULT bad12: 97 searches, 24 with bad pairings, 617245 bad pairings in all; 4.12e+09 nodes  [892s, peak 1.29 GB]
+exit 0

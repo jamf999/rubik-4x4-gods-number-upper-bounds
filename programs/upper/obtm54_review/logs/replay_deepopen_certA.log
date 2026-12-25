@@ -1,0 +1,4 @@
+certA       8 positions replayed to a legal 3x3x3: stage 1 12..12, stage 2 3..5, stages 1+2 at most 17, stage 3 at most 15, total at most 32
+REPLAY PASSED: deepopen:certA, 8 positions, seed 30
+  route: 0 s, peak 0.25 GB | stage 3 ball: 4 12 136 1424 14272 136892 1325780 13117156  (24 s, 0.80 GB) | st3: 41 s, peak 0.80 GB
+exit 0

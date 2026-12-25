@@ -1,0 +1,5 @@
+start columns: FB in the 12-orbit
+BTM ext47 depth 9: 5856 column classes (5856 in this part), smallest reached share 17.9608%
+   817 of 5856 columns, 30 s
+   4983 of 5856 columns, 90 s
+RESULT BTM ext47 depth 9 part 0/1: 5856 covered, 0 with a bad matching, 0 undecided | lowest reached share among covered columns 17.961% | complete matchings rejected only by the sign rule: 0 | 2.97e+08 nodes, 6.66e+10 lookups, slowest column 4.3 s, total 100 s, 0.87 GB

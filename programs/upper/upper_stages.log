@@ -1,0 +1,54 @@
+metric 2  FB patterns 12  RL patterns 12
+stage1  centre pair, coloured: 36 102 2676 51468 840912 10092432 35022768 5472384 192 | total 51482970 of 51482970, max 8
+stage1  96 centre sets at max depth, 0 disjoint triples: max with free choice of colour pair 7
+stage2  16 symmetries, 170971 wing classes, bitmaps 4 x 525 MB, moves 35
+stage2  wing split + centre sort: 2 6 88 1440 23020 352708 5243880 74374624 953645216 8844234358 35183429822 24022190144
+   depth 11: worst (centres,parity) has 415500 unreached wing sets
+   521456840
+   depth 12: worst (centres,parity) has 664 unreached wing sets  <2048 => stage bound may stop here
+   23292
+   depth 13: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 14: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 15: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+   | total 69604975440 of 69604975440, max 13
+stage3a four pairs to middle layer (matching in V4) + RL centres: 48 96 1488 13136 119552 1014216 8275136 58205408 225696168 117867264 449488 | total 411642000 of 411642000, max 10
+stage3a with free choice of the four pairs: max 9
+stage3b pair wings + solve centres (9754214400 states, 4 goals, 25 moves, bitmaps 3 x 1162 MB): 4 12 164 1440 13072 122140 1055808 8356536 56971540 283273556 707422856 514659456 53666776 159040 | total 1625702400, max 13; every state with middle matching in V4 reached: yes
+metric 1  FB patterns 12  RL patterns 12
+stage1  centre pair, coloured: 36 102 1452 19632 232836 2434116 17112108 29532240 2150448 | total 51482970 of 51482970, max 8
+stage1  213774 centre sets at max depth: free choice not used
+stage2  16 symmetries, 170971 wing classes, bitmaps 4 x 525 MB, moves 35
+stage2  wing split + centre sort: 2 6 64 644 6604 59096 503744 3869800 26260456 182823596 1342992948 6955743182 20159757338 32492093458 8387907458
+   depth 15: worst (centres,parity) has 288240 unreached wing sets
+   52955676
+   depth 16: worst (centres,parity) has 596 unreached wing sets  <2048 => stage bound may stop here
+   1368
+   depth 17: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 18: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 19: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+   | total 69604975440 of 69604975440, max 17
+stage3a four pairs to middle layer (matching in V4) + RL centres: 48 96 1008 8032 52576 379720 2708832 17628864 90806136 230427776 69290720 338192 | total 411642000 of 411642000, max 11
+stage3a with free choice of the four pairs: max 10
+stage3b pair wings + solve centres (9754214400 states, 4 goals, 16 moves, bitmaps 3 x 1162 MB): 4 12 104 752 5104 33396 213484 1318724 7677532 40854992 178877856 516944032 657448136 212448984 9876440 2848 | total 1625702400, max 15; every state with middle matching in V4 reached: yes
+metric 0  FB patterns 12  RL patterns 12
+stage1  centre pair, coloured: 36 102 1884 30120 378516 3676320 20693160 25739088 963744 | total 51482970 of 51482970, max 8
+stage1  101040 centre sets at max depth: free choice not used
+stage2  16 symmetries, 170971 wing classes, bitmaps 4 x 525 MB, moves 35
+stage2  wing split + centre sort: 2 4 66 960 13340 180240 2372796 30119152 353478912 3418829176 19517360892 38225031124 8044184440
+   depth 12: worst (centres,parity) has 218464 unreached wing sets
+   13404204
+   depth 13: worst (centres,parity) has 54 unreached wing sets  <2048 => stage bound may stop here
+   132
+   depth 14: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 15: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+  
+   depth 16: worst (centres,parity) has 0 unreached wing sets  <2048 => stage bound may stop here
+   | total 69604975440 of 69604975440, max 14
+stage3a four pairs to middle layer (matching in V4) + RL centres: 48 96 1200 10720 85248 633784 4789424 31398576 147000664 212815328 14906656 256 | total 411642000 of 411642000, max 11
+stage3a with free choice of the four pairs: max 10
+stage3b pair wings + solve centres (9754214400 states, 4 goals, 16 moves, bitmaps 3 x 1162 MB): 4 12 128 908 6780 53088 383072 2576088 15993856 86278976 335560488 685330384 438776680 59155120 1586816 | total 1625702400, max 14; every state with middle matching in V4 reached: yes

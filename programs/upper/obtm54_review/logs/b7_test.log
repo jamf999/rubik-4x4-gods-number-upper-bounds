@@ -1,0 +1,5 @@
+parity rule: 20,000 random (matching, labelling) pairs and 2,000 real wing arrangements agree with the definition (KAPPA = 0)
+small cases: 2520 (n = 3..6 pairs), 2024 with bad matchings: exact counts agree with brute force
+with no restriction the enumerator visits all (2n-1)!! matchings, n = 2..7
+full size: 12 planted matchings found, each gone after removing one of its 2,048 labellings  (344 s, 0.36 GB)
+B7 SELF TEST PASSED

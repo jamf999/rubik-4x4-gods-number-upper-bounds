@@ -1,0 +1,9 @@
+ball of radius 6 ready, quotient of 117600 centre states has depth 10  (0.4 s, 0.19 GB)
+5 states read and built as sticker cubes
+D1822_0 expected >12 found >13  (11077244348 sequences tried) ok
+D1822_1 expected >12 found >13  (11077244348 sequences tried) ok
+D2517_2 expected >12 found 13  (9842020152 sequences tried) ok
+D2517_3 expected >12 found >13  (9842020152 sequences tried) ok
+D2517_4 expected >12 found >13  (9842020152 sequences tried) ok
+5 states: 5 as expected, 0 not; 4 of them proved to be farther than 13  (2187.5 s, 0.19 GB)
+exit 0

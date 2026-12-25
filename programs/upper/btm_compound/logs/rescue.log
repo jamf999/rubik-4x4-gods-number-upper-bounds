@@ -1,0 +1,10 @@
+BTM with compounds: 33 moves, 4 goals, 16 x 4 symmetries, equivariance ok, Burnside: 14999140 rows, 440113212144 classes  (1.7s)
+rows: 14999140 canonical matchings (matches Burnside), 59862 with a symmetry of their own, covering all 239500800  (3.4s)
+merged stage 3: 32090243456 states are farther than 13 moves  [4s, 1.45 GB]
+stage 2 ball of radius 6: layers as in the log of stage2z, 10734582 entries  [6s, 1.74 GB]
+6000 random start states: 1015 solved within 8 and 5304 within 9, exactly those of the tables  [14s]
+617245 bad positions, 24196004000 variants
+617245 positions: 4935847 attempts, 4052794 of them without a solution of 9 moves; 46.33 variants of 39,200 are at depth 14 after the first solution on average
+solutions needed:  1: 354904  2: 259168  3: 3172  4: 1
+RESULT: every variant of all 617245 positions has 9 moves of stage 2 that lead to a stage 3 start within 13 moves  [464s, peak 1.83 GB]
+exit 0

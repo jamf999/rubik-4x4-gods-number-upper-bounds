@@ -1,0 +1,6 @@
+60 positions; tables ready after 2 s
+  50 done, 12 s
+stage 3 lengths: 10: 1 11: 9 12: 29 13: 21
+3x3x3 lengths: 18: 5 19: 14 20: 41
+unsolved in stage 3: 0 of 60; slowest stage 3 search 1.4 s, slowest 3x3x3 5.1 s; 13 s in all, peak 0.19 GB
+exit 0

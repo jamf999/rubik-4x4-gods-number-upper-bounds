@@ -1,0 +1,11 @@
+up4.h: numberings that match all 36 single layer turns: spots 1, wing places 1
+up4.h: all 63 blocks are products of single layers (cost in SSTM = number of layers); move m = 21*axis + 3*block + t-1
+up4.h: symmetries, mates and faces agree; its wing class 0 is my LOW
+unit moves: 36; 28 keep the z spots (stage 2), 20 are merged stage 3 moves; symmetries that are even on the wing places: 48 of 48
+labellings: 300 random arrangements: legal sets are exactly the 2048 with an even number of exchanged names; 19200 move/symmetry tests
+ms3_review: its low places are my LOW, its high places my HIGH
+ms3_review: the same 12 F/B patterns; all 70 patterns on each of the other axes; both values of its parity bit: 12 x 70 x 70 x 2 = 117600 configurations
+ms3_review: its 20 unit moves are my 20 merged stage 3 moves
+hand-off: parity of ms3_review's matching = wing parity + number of flipped pairs (20,000 random cases), so 'wing parity 0 and an even number of
+          exchanged names' gives exactly its even matchings.  S = HIGH is S = LOW with all 12 names exchanged (even).
+GEOTEST PASSED  1.6 s, peak 0.05 GB

@@ -1,0 +1,35 @@
+1500 positions; tables ready after 1 s
+  50 done, 4 s
+  100 done, 5 s
+  150 done, 7 s
+  200 done, 8 s
+  250 done, 10 s
+  300 done, 11 s
+  350 done, 12 s
+  400 done, 14 s
+  450 done, 18 s
+  500 done, 19 s
+  550 done, 20 s
+  600 done, 22 s
+  650 done, 23 s
+  700 done, 24 s
+  750 done, 24 s
+  800 done, 25 s
+  850 done, 27 s
+  900 done, 29 s
+  950 done, 30 s
+  1000 done, 30 s
+  1050 done, 32 s
+  1100 done, 32 s
+  1150 done, 33 s
+  1200 done, 34 s
+  1250 done, 35 s
+  1300 done, 36 s
+  1350 done, 37 s
+  1400 done, 38 s
+  1450 done, 39 s
+  1500 done, 40 s
+stage 3 lengths: 8: 1 10: 13 11: 152 12: 719 13: 612 14: 3
+3x3x3 lengths: 17: 10 18: 50 19: 319 20: 1121
+unsolved in stage 3: 0 of 1500; slowest stage 3 search 4.4 s, slowest 3x3x3 2.3 s; 40 s in all, peak 0.19 GB
+exit 0

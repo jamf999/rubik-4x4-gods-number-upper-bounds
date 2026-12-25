@@ -1,0 +1,8 @@
+33 moves; 69 steps: 30 of price 1, 39 of price 2, 0 of price 3; 2100 slot maps  [0.1 s]
+14999140 rows; they stand for 12!/2 matchings  [2 s, 0.53 GB]
+60 states  [2 s, 1.19 GB]
+  length 10: 2 states
+  length 11: 4 states
+  length 12: 30 states
+  length 13: 24 states
+RESULT s3 solve: 60 states, 0 without a solution of at most 9 + 5 moves  [3 s, peak 1.19 GB]

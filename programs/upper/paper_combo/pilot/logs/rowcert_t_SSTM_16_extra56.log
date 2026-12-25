@@ -1,0 +1,43 @@
+SSTM, k = 6: goal set G' has 144 states (merge12's 72 and their complements); 192 symmetries  (0.2s)
+  layer 0: 8 classes (8 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 1: 22 classes (2 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 2: 148 classes (14 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 3: 2816 classes (118 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 5 (on the fly, from layer 3 by cost-2 moves): 42620 states visited, 376 with centres in target; 12824 of their cost-1 children (layer <= 6) with centres in target   [0s]
+  layer 4: 61842 classes (940 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 5 (on the fly, from layer 4 by cost-1 moves): 1897900 states visited, 14426 with centres in target; 400448 of their cost-1 children (layer <= 6) with centres in target   [0s]
+  layer 6 (not stored, from layer 4 by cost-2 moves): 18304 children with centres in target   [0s]
+
+Family F_5 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 0, max 29080 wing sets  (0.000% - 1.075% of 2,704,156)
+  par = 0 columns: min 15924, max 29080 wing sets (0.589% - 1.075%)
+  par = 1 columns: min 0, max 0 wing sets (0.000% - 0.000%)
+  b = U/D, par = 0: intersection over the 12 patterns 10392 wing sets = 5196 cuts; union 57616
+  b = U/D, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  b = R/L, par = 0: intersection over the 12 patterns 10392 wing sets = 5196 cuts; union 57616
+  b = R/L, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 10392 wing sets = 5196 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 0 wing sets = 0 cuts
+  fewest unreached wing sets in a column: 2675076 (the pigeonhole test needs < 2,048)
+
+Family F_6 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 0, max 260492 wing sets  (0.000% - 9.633% of 2,704,156)
+  par = 0 columns: min 133308, max 260492 wing sets (4.930% - 9.633%)
+  par = 1 columns: min 0, max 0 wing sets (0.000% - 0.000%)
+  b = U/D, par = 0: intersection over the 12 patterns 82116 wing sets = 41058 cuts; union 432548
+  b = U/D, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  b = R/L, par = 0: intersection over the 12 patterns 82116 wing sets = 41058 cuts; union 432548
+  b = R/L, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 82116 wing sets = 41058 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 0 wing sets = 0 cuts
+  fewest unreached wing sets in a column: 2443664 (the pigeonhole test needs < 2,048)
+(0s, 0.23 GB)
+
+rowcert_t SSTM: stages 1+2 <= 16, 56 uncovered classes ( d=10: 26 d=11: 30 ); sample of 56 (seed 2026), at most 3000 words per phase, stall 3000 tries, adaptive searches 1 (first at 64 words, limit 2.0 s), final search limit 120 s, 6 threads  (1s, 2.01 GB)
+  [20/56 4s] 4436164526 d 10 par 0 CERT search (complete, no bad matching) (phase 1): budget 6, 64 words (239 tries, 1 searches), 630348 wing sets outside U  (0.2s)
+  [40/56 7s] 4522233376 d 10 par 0 CERT search (complete, no bad matching) (phase 1): budget 6, 44 words (3452 tries, 1 searches), 616732 wing sets outside U  (0.2s)
+RESULT SSTM d=10: 26 classes: 0 CERT pigeonhole, 26 CERT search, 0 BAD MATCHING, 0 UNDECIDED, 0 no family; time per class mean 0.23 s max 0.52 s; words mean 61 max 64
+RESULT SSTM d=11: 30 classes: 0 CERT pigeonhole, 30 CERT search, 0 BAD MATCHING, 0 UNDECIDED, 0 no family; time per class mean 1.29 s max 1.56 s; words mean 64 max 64
+RESULT SSTM: 56 sampled classes: 56 certified (100.0%), 0 bad, 0 undecided, 0 no family; mean 0.80 thread-seconds per class; wall 8 s on 6 threads
+PROJECTION (estimate): 56 uncovered classes x 0.80 thread-s = 0.0124 thread-hours = 0.0 hours on 6 threads
+wrote $CUBE_DATA/sstm51_min/extra56.bin.certs_sample56_seed2026.txt  (9s, 2.01 GB)

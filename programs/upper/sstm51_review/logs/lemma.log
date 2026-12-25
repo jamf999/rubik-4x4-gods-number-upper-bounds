@@ -1,0 +1,9 @@
+states within 0..3 moves of the 144 starts, new at each distance: 144 864 21168 490080; 107976 centre configurations; 6 threads
+the 144 starts of merged stage 3 are closed under the 48 symmetries and both exchanges; all symmetries are even on the wing places
+  (840790 words of at most 4 moves)
+F_7, wing parity 0: every pairing has a legal set at 72 of the 72 configurations, some pairing has none at 0;  sizes (configurations): 639532 (12) 798664 (24) 965768 (24) 1276408 (12)   39 s
+  (29899 words of at most 3 moves)
+F_6, wing parity 0: every pairing has a legal set at 0 of the 72 configurations, some pairing has none at 72;  sizes (configurations): 133308 (12) 141524 (24) 154772 (24) 260492 (12)   42 s
+  (840790 words of at most 4 moves)
+F_7, wing parity 1: every pairing has a legal set at 0 of the 72 configurations, some pairing has none at 72;  sizes (configurations): 32 (72)   43 s
+LEMMA HOLDS: from every start configuration with p = 0, at most 7 moves give a legal start of merged stage 3; both controls fail as they must   peak 0.14 GB

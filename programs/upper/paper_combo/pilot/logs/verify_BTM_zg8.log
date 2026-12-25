@@ -1,0 +1,14 @@
+zg goal: $CUBE_DATA/pilot_s2z_btm8/good_BTM_ext47_8.bits, 315612 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric verify: BTM, goal BTM_zg, 63 unit moves, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_btm_zg8
+pair A onto an axis (BTM), layers over 8-sets: 3 6 210 3576 49326 334302 340776 7272
+random states: 2000, mismatches 0, snapshot mismatches 0   (d: sampled share vs table share)
+  d= 1        0    0.0000%   table   0.0004%
+  d= 2        0    0.0000%   table   0.0099%
+  d= 3        6    0.3000%   table   0.1985%
+  d= 4       68    3.4000%   table   3.2572%
+  d= 5      634   31.7000%   table  32.5463%
+  d= 6     1228   61.4000%   table  60.7538%
+  d= 7       64    3.2000%   table   3.2339%
+classes beyond distance 6 (uniform by rejection): 50 checked by IDA*, mismatches 0; IDA* distances: 7:50
+VERIFY PASSED
+done (1s, peak footprint now 2.66 GB)

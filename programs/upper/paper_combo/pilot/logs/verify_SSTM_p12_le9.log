@@ -1,0 +1,13 @@
+s1p_metric verify: SSTM, goal SSTM, 36 unit moves, 6 threads, memory cap 4.00 GB, data $CUBE_DATA/stage1p_sstm51_p12
+random states: 2000, mismatches 0, snapshot mismatches 0   (d: sampled share vs table share)
+  d= 4        0    0.0000%   table   0.0001%
+  d= 5        0    0.0000%   table   0.0023%
+  d= 6        1    0.0500%   table   0.0383%
+  d= 7       14    0.7000%   table   0.5888%
+  d= 8      134    6.7000%   table   7.0241%
+  d= 9      869   43.4500%   table  43.6057%
+  d=10      962   48.1000%   table  47.9928%
+  d=11       20    1.0000%   table   0.7478%
+classes beyond distance 9 (uniform by rejection): 50 checked by IDA*, mismatches 0; IDA* distances: 10:50
+VERIFY PASSED
+done (1s, peak footprint now 3.12 GB)

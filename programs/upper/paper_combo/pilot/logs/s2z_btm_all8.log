@@ -1,0 +1,22 @@
+BTM ext47: 47 moves allowed, 42 kept after removing duplicates; 86048 wing classes x 6435 x 35 x 2 columns; 4872348280800 states; bitmap 4.98 GB; 6 threads, cap 6.5 GB
+depth  0:              48 new,              48 in all (0.000000%) | start states:              48 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704154 | 0 s, 0.00 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2704154
+depth  1:             288 new,             336 in all (0.000000%) | start states:             168 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704148 | 0 s, 0.09 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2704148
+depth  2:            5904 new,            6240 in all (0.000000%) | start states:            3064 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704068 | 1 s, 0.10 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2704060
+depth  3:          121216 new,          127456 in all (0.000003%) | start states:           63232 new,    0.000008% | worst start column: 2704156 unreached wing sets, best 2703204 | 1 s, 0.10 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2703136
+depth  4:         2451128 new,         2578584 in all (0.000053%) | start states:         1196408 new,    0.000151% | worst start column: 2704156 unreached wing sets, best 2699304 | 1 s, 0.19 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2696026
+depth  5:        53997944 new,        56576528 in all (0.001161%) | start states:        24567888 new,    0.003093% | worst start column: 2704156 unreached wing sets, best 2650036 | 2 s, 2.04 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2640848
+depth  6:      1181105664 new,      1237682192 in all (0.025402%) | start states:       503424240 new,    0.063364% | worst start column: 2704156 unreached wing sets, best 2189100 | 11 s, 5.28 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 2189100
+depth  7:     24112094272 new,     25349776464 in all (0.520278%) | start states:      9503680384 new,    1.201176% | worst start column: 2704156 unreached wing sets, best 823840 | 39 s, 5.69 GB
+          all 70 F/B patterns: worst column 2704156 unreached wing sets, best 823840
+depth  8:    389053628248 new,    414403404712 in all (8.505209%) | start states:    133807361928 new,   17.221027% | worst start column: 2698284 unreached wing sets, best 23076 | 72 s, 5.71 GB
+          all 70 F/B patterns: worst column 2704046 unreached wing sets, best 23076
+   saved $CUBE_DATA/pilot_s2z_btm8/R_BTM_ext47_all_8.bin (4.85 GB)
+exit 143
+stopped by me after depth 8 was saved (layers beyond 8 not needed; file written via tmp + rename)

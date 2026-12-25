@@ -1,0 +1,5 @@
+paperB      7 positions replayed to a legal 3x3x3: stage 1 11..11, stage 2 4..6, stages 1+2 at most 17, stage 3 at most 15, total at most 31
+switchB     1 positions replayed to a legal 3x3x3: stage 1 7..7, stage 2 9..9, stages 1+2 at most 16, stage 3 at most 14, total at most 30
+REPLAY PASSED: deepopen:auto, 8 positions, seed 22
+  stage 2 ball: 396752 states within 4 moves  (0 s, 0.79 GB) | route: 17 s, peak 0.79 GB | stage 3 ball: 4 12 136 1424 14272 136892 1325780 13117156  (21 s, 0.80 GB) | st3: 37 s, peak 0.80 GB
+exit 0

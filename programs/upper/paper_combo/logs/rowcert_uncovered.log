@@ -1,0 +1,53 @@
+OBTM, k = 6: goal set G' has 144 states (merge12's 72 and their complements); 192 symmetries  (0.5s)
+  layer 0: 8 classes (8 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 1: 20 classes (2 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 2: 124 classes (14 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 3: 1468 classes (104 with centres in target)   [0s, 0.23 GB, hash load 0.00]
+  layer 5 (on the fly, from layer 3 by cost-2 moves): 25516 states visited, 388 with centres in target; 13344 of their cost-1 children (layer <= 6) with centres in target   [1s]
+  layer 4: 23396 classes (722 with centres in target)   [1s, 0.23 GB, hash load 0.00]
+  layer 5 (on the fly, from layer 4 by cost-1 moves): 700294 states visited, 10260 with centres in target; 281136 of their cost-1 children (layer <= 6) with centres in target   [1s]
+  layer 6 (not stored, from layer 4 by cost-2 moves): 13366 children with centres in target   [1s]
+
+Family F_5 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 0, max 17228 wing sets  (0.000% - 0.637% of 2,704,156)
+  par = 0 columns: min 10252, max 17228 wing sets (0.379% - 0.637%)
+  par = 1 columns: min 0, max 0 wing sets (0.000% - 0.000%)
+  b = U/D, par = 0: intersection over the 12 patterns 7424 wing sets = 3712 cuts; union 33572
+  b = U/D, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  b = R/L, par = 0: intersection over the 12 patterns 7424 wing sets = 3712 cuts; union 33572
+  b = R/L, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 7424 wing sets = 3712 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 0 wing sets = 0 cuts
+  fewest unreached wing sets in a column: 2686928 (the pigeonhole test needs < 2,048)
+
+Family F_6 (wing sets per column; a cut = a wing set up to complement):
+  per column: min 0, max 159092 wing sets  (0.000% - 5.883% of 2,704,156)
+  par = 0 columns: min 81028, max 159092 wing sets (2.996% - 5.883%)
+  par = 1 columns: min 0, max 0 wing sets (0.000% - 0.000%)
+  b = U/D, par = 0: intersection over the 12 patterns 54228 wing sets = 27114 cuts; union 258444
+  b = U/D, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  b = R/L, par = 0: intersection over the 12 patterns 54228 wing sets = 27114 cuts; union 258444
+  b = R/L, par = 1: intersection over the 12 patterns 0 wing sets = 0 cuts; union 0
+  par = 0: intersection over its 24 columns (12 patterns x 2 b) 54228 wing sets = 27114 cuts
+  par = 1: intersection over its 24 columns (12 patterns x 2 b) 0 wing sets = 0 cuts
+  fewest unreached wing sets in a column: 2545064 (the pigeonhole test needs < 2,048)
+(1s, 0.23 GB)
+
+rowcert uncovered: 764 classes, at most 4000 words each, search limit 600 s, 6 threads  (1s, 1.99 GB)
+  [50/764 6s] 3082954032 par 0 CERT pigeonhole: 274 words, 2006 wing sets outside U (< 2048)
+  [100/764 12s] 3234983729 par 1 CERT pigeonhole: 276 words, 2044 wing sets outside U (< 2048)
+  [150/764 17s] 3292510993 par 1 CERT pigeonhole: 303 words, 2016 wing sets outside U (< 2048)
+  [200/764 23s] 3384641888 par 0 CERT pigeonhole: 307 words, 2032 wing sets outside U (< 2048)
+  [250/764 28s] 3566803047 par 1 CERT pigeonhole: 291 words, 1980 wing sets outside U (< 2048)
+  [300/764 33s] 4414025367 par 1 CERT pigeonhole: 289 words, 1992 wing sets outside U (< 2048)
+  [350/764 38s] 4481529440 par 0 CERT pigeonhole: 311 words, 1998 wing sets outside U (< 2048)
+  [400/764 44s] 4636991968 par 0 CERT pigeonhole: 276 words, 2008 wing sets outside U (< 2048)
+  [450/764 49s] 4748482851 par 1 CERT pigeonhole: 267 words, 2046 wing sets outside U (< 2048)
+  [500/764 54s] 5052576715 par 1 CERT pigeonhole: 279 words, 2002 wing sets outside U (< 2048)
+  [550/764 60s] 5083333623 par 1 CERT pigeonhole: 283 words, 2042 wing sets outside U (< 2048)
+  [600/764 65s] 5127413310 par 0 CERT pigeonhole: 286 words, 2038 wing sets outside U (< 2048)
+  [650/764 70s] 5150566772 par 0 CERT pigeonhole: 268 words, 2022 wing sets outside U (< 2048)
+  [700/764 75s] 5417923920 par 0 CERT pigeonhole: 291 words, 2046 wing sets outside U (< 2048)
+  [750/764 80s] 6374275459 par 1 CERT pigeonhole: 236 words, 1996 wing sets outside U (< 2048)
+RESULT uncovered: 764 classes: 764 CERT by pigeonhole, 0 CERT by complete search, 0 with a BAD MATCHING, 0 UNDECIDED; words per certified class: mean 292.2, max 462  (81s, 2.01 GB)
+wrote $CUBE_DATA/stage1p_obtm/certs_uncovered.txt

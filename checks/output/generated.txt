@@ -1,0 +1,5 @@
+programs/MANIFEST.txt: 485 files, all as listed
+DATA.md: 40 files, 18.29 GB; the 8 files in programs/data/ are as listed
+lean/UpperBounds/Up4Data.lean: agrees with up4.h
+figure in main.tex: as computed from the Lean files
+example in main.tex: line 103 of finish_plain.txt

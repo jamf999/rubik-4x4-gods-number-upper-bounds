@@ -1,0 +1,4 @@
+paperA      6 positions replayed to a legal 3x3x3: stage 1 0..0, stage 2 7..7, stages 1+2 at most 7, stage 3 at most 15, total at most 22
+REPLAY PASSED: hard7:paperA, 6 positions, seed 31
+  route: 1 s, peak 0.25 GB | stage 3 ball: 4 12 136 1424 14272 136892 1325780 13117156  (16 s, 0.80 GB) | st3: 30 s, peak 0.80 GB
+exit 0

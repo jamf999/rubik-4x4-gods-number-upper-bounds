@@ -1,0 +1,41 @@
+== 20:07:21 0. provenance of the two-route scan
+23ef08a8d60e1532dea2b23793dd0bfc
+2d32cea2cee498ad5ba6c4ccf8a54df4
+scan2 SSTM scan: stages 1+2 <= 16; route 0 ours T1 <= -1; route 1 p12 stage1p_sstm51_p12/le9; route 2 zg stage1p_sstm_zg9/le7 good $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits; 6 threads
+  UNCOVERED                                  16021 classes  raw           3056832
+  uncovered without route 0                  16021 classes  raw           3056832
+  uncovered without route 1                  16047 classes  raw           3061824
+  uncovered without route 2             3333505950 classes  raw      640008148128
+  A covered first by route 0 (ours): 0 classes
+  A covered first by route 1 (p12/stage1p_sstm51_p12/le9): 0 classes
+  A covered first by route 2 (zg/stage1p_sstm_zg9/le7): 3348156186 classes
+UNCOVERED SSTM stages 1+2 <= 16: 16021 classes, raw 3056832 = 0.000231% of all 1325171647800 raw stage-1' states
+== 20:07:21 1. the two-route list against uncovered16.bin
+two routes 16021 classes; uncovered16.bin 15965; uncovered16.bin inside the two-route list: True; difference 56 classes
+canon_list: 16021 slots read, 16021 already canonical, 16021 different classes (0 repeats), raw 3056832; written to /dev/null
+canon_list: 56 slots read, 56 already canonical, 56 different classes (0 repeats), raw 10752; written to /dev/null
+== 20:07:21 2. the review's 56 classes, made canonical
+canon_list: 56 slots read, 43 already canonical, 56 different classes (0 repeats), raw 10752; written to $CUBE_DATA/sstm51_min/extra56_review_canon.bin
+SAME 56 CLASSES: the review's extra classes are exactly the two-route list minus uncovered16.bin
+== 20:07:22 3. cert_t T = 16 on the review's 56 certificates (converted)
+uncovered classes: author 56, mine 0, common 0 -> DIFFERENT
+certificates: 56 classes (6 with odd parity), 8680 words ( 2680 of length 10 6000 of length 11 ); smallest R: 702056 wing sets
+certified by my own search: 56 of 56
+of my uncovered classes, not certified: 0
+CERT ALL HOLD  (T = 16)  29.9 s, peak 0.36 GB
+== 20:07:51 wait for a slot: 4. rowcert_t SSTM 16 on the 56 classes (my own certificates)
+Thu Dec 24 20:10:32 CST 2026
+slot free (no other job over 1.4 GB or over 10 min; 61% of memory free)
+== 20:10:32 4. rowcert_t SSTM 16 on the 56 classes (my own certificates)
+RESULT SSTM: 56 sampled classes: 56 certified (100.0%), 0 bad, 0 undecided, 0 no family; mean 0.80 thread-seconds per class; wall 8 s on 6 threads
+wrote $CUBE_DATA/sstm51_min/extra56.bin.certs_sample56_seed2026.txt  (9s, 2.01 GB)
+        8.98 real        46.89 user         0.33 sys
+          2013593600  maximum resident set size
+rowcert_t certified 56 of 56 classes; words 3504
+== 20:10:41 5. cert_t T = 16 on rowcert_t's 56 certificates
+uncovered classes: author 56, mine 0, common 0 -> DIFFERENT
+certificates: 56 classes (6 with odd parity), 3504 words ( 1584 of length 10 1920 of length 11 ); smallest R: 826072 wing sets
+certified by my own search: 56 of 56
+of my uncovered classes, not certified: 0
+CERT ALL HOLD  (T = 16)  14.9 s, peak 0.37 GB
+== 20:10:56 x56 done

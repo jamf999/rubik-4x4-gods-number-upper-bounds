@@ -1,0 +1,15 @@
+6125 good classes, 315612 raw columns of 1801800; 15582 rows  (0.1 s)
+7018911900 slots, 6902491710 classes, 1325171647800 raw states  (0.1 s)
+78903 goal slots  (0.3 s, 1.82 GB)
+  d        classes           raw states
+  0           6125               946836   (0 s, 1.82 GB)
+  1          30281              5398452   (7 s, 1.82 GB)
+  2         687621            130846056   (13 s, 1.82 GB)
+  3       13733574           2630421240   (19 s, 1.82 GB)
+  4      224907699          43162918704   (25 s, 1.82 GB)
+  5     2246606520         431294304240   (32 s, 1.82 GB)
+  6     4193305980         805091724768   (51 s, 1.88 GB)
+  7      223213910          42855087504   (54 s, 1.88 GB)
+every state is reached: largest distance 7; the sums are the totals
+20000 random states by distance:  2: 5  3: 35  4: 633  5: 6371  6: 12360  7: 596
+TABLE DONE (54 s, peak 1.88 GB)

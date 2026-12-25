@@ -1,0 +1,6 @@
+author: 617245 lines, 617245 different positions in 24 cases
+mine:   617245 lines, 617245 different positions in 24 cases
+case numbers with bad positions: equal ; counts per case: equal
+   6039:572395, 12697:39040, 4418:1991, 14781:1799, 6019:740, 2952:552, 2788:327, 6233:297, 6305:23, 9235:18, 12667:17, 6307:7, 4496:6, 4472:5, 6213:5, 13238:5, 14761:4, 4473:4, 9776:3, 13031:3, 3392:1, 3360:1, 13001:1, 4358:1
+only in the author's list: 0;  only in mine: 0
+RESULT compare: the two lists are the same set

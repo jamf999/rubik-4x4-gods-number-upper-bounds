@@ -1,0 +1,18 @@
+legal sets: 2048 per parity, closed under complement, one swap changes the parity (50 random pairings)
+join agrees with its definition for all sizes and places
+  planted 2, density 0.0: listed 2, nodes 706, 0.01 s
+  planted 2, density 0.1: listed 2, nodes 9845, 0.03 s
+  planted 1, density 0.2: listed 1, nodes 9764, 0.03 s
+  planted 2, density 0.3: listed 2, nodes 165820, 0.13 s
+  planted 3, density 0.4: listed 3, nodes 165884, 0.13 s
+  planted 4, density 0.5: listed 4, nodes 165948, 0.13 s
+  planted 2, density 0.0: listed 2, nodes 706, 0.01 s
+  planted 2, density 0.1: listed 2, nodes 9845, 0.03 s
+  planted 4, density 0.2: listed 4, nodes 10007, 0.03 s
+  planted 3, density 0.3: listed 3, nodes 165884, 0.13 s
+  planted 4, density 0.4: listed 4, nodes 165948, 0.13 s
+  planted 3, density 0.5: listed 3, nodes 165884, 0.13 s
+planted pairings: all 152 found, parity handled correctly
+complete lists agree with brute force on 400 small problems (1348 bad pairings)
+PAIRING SEARCH TESTS PASS  (22.6 s, peak 0.02 GB)
+nice -n 10 "$B/bin/test_pairing"  22.46s user 0.06s system 98% cpu 22.837 total

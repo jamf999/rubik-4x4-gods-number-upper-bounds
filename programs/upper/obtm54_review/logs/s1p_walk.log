@@ -1,0 +1,10 @@
+  walk length  5:         1 states, expected from the layer sizes 1.5
+  walk length  6:        14 states, expected from the layer sizes 20.5
+  walk length  7:       266 states, expected from the layer sizes 270.2
+  walk length  8:      3438 states, expected from the layer sizes 3433.7
+  walk length  9:     35810 states, expected from the layer sizes 36009.7
+  walk length 10:    135541 states, expected from the layer sizes 135335.0
+  walk length 11:     24930 states, expected from the layer sizes 24928.8
+  walk length 12:         0 states, expected from the layer sizes 0.5
+WALK PASSED: 200000 random raw states walked to a raw target with the table (chi^2 3.5 over the common lengths)  (22 s)
+exit 0

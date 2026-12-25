@@ -1,0 +1,6 @@
+positions: 200 random words of 40 moves are rebuilt from places and twists
+stage 3: 117600 centre configurations, farthest 10 from the 4 goals
+stage 3: pairing distances read from $CUBE_DATA/sstm51_review/wing12.bin
+tables 1 s
+2000 random starts of merged stage 3 solved.  stage 3 lengths: 11: 26 12: 230 13: 949 14: 790 15: 5 (0.04 thread-s each);  3x3x3 lengths: 16: 1 17: 7 18: 48 19: 319 20: 1625 (0.05 thread-s each)
+46 s, peak 0.31 GB

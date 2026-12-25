@@ -1,0 +1,4 @@
+table of pairings ready, longest distance 12  (2 s)
+1000 random stage 3 states: longest 14; lengths <= 10, 11, 12, >= 13: 9 (expected 9.9) 93 (expected 90.5) 479 (expected 493.1) 419 (expected 406.5); chi square 0.93 with 3 degrees of freedom; 3.52e+09 nodes, 346 s
+TEST random PASSED  (348 s, peak 0.19 GB)
+exit 0

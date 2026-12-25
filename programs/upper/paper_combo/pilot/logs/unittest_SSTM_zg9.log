@@ -1,0 +1,6 @@
+zg goal: $CUBE_DATA/pilot_s2z_sstm9/good_SSTM_ext_9.bits, 417528 good entries (8-of-16 x 4-of-8 x parity)
+s1p_metric unittest: SSTM, goal SSTM_zg, 36 unit moves, 6 threads, memory cap 1.90 GB, data $CUBE_DATA/stage1p_sstm_zg9
+move facts (SSTM): 27 cost-2 moves = unit o unit (no rotation); 36 unit moves closed under the 24 rotations; 192 maps keep the SSTM_zg goal (4000 goal states, 12096 others) and the unit moves
+index: 20,000 round trips and orbit checks; 200,000 batched neighbours = direct (671 source-move pairs had non-trivial target rows)
+canonical slots 6902491710 (expected 6902491710, Burnside), orbit-size sum 1325171647800 (expected 1325171647800); rows with non-trivial stabiliser 500 of 15582
+done (2s, peak footprint now 0.03 GB)

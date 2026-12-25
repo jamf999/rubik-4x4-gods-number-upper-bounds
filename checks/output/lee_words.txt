@@ -1,0 +1,4 @@
+56 words of Lee; number of moves: number of words {13: 8, 14: 48}
+224 states of ours; distance: number of states {13: 32, 14: 192}
+number of our states that one word solves: number of words {4: 56}
+every state is solved by exactly one word, and this word has as many moves as our solution

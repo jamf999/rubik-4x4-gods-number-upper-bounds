@@ -1,0 +1,5 @@
+BTM with compounds: 33 moves, 4 goals, 16 x 4 symmetries, equivariance ok, Burnside: 14999140 rows, 440113212144 classes  (1.6s)
+rows: 14999140 canonical matchings (matches Burnside), 59862 with a symmetry of their own, covering all 239500800  (3.1s)
+res13: 32090243456 of 28165294080000 states (0.1139%)  [3s, 1.43 GB]
+32090243456 states in 9599318 rows were tested with 33 moves: 0 have no neighbour within 13 moves
+RESULT: the maximum depth is 14, and the states of res13 are exactly those at depth 14  [9s, peak 1.44 GB]

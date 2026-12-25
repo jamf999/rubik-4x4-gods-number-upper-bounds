@@ -1,0 +1,3 @@
+certifying classes 8800..13200 of 17470 with own words, at most 3000 each  (0 s, 0.13 GB)
+OWN CERTIFICATES 8800..13200: 4400 certified by pigeonhole (largest residual 2046), 0 open; words per class: mean 272, max 424  (255 s, peak 0.15 GB)
+exit 0

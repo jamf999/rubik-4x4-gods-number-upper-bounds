@@ -1,0 +1,109 @@
+== 24 cases with bad positions, two processes
+case 13001, 1 bad pairings in the list.  Neighbours of 1 of them: 51975 looked at, 1 different bad ones, 0 not in the list.  Annealing: 198 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [9s]
+case 14761, 4 bad pairings in the list.  Neighbours of 4 of them: 207900 looked at, 4 different bad ones, 0 not in the list.  Annealing: 193 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [16s]
+case 12667, 17 bad pairings in the list.  Neighbours of 17 of them: 883575 looked at, 17 different bad ones, 0 not in the list.  Annealing: 195 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [25s]
+case 6019, 740 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 440 different bad ones, 0 not in the list.  Annealing: 197 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [78s]
+case 4472, 5 bad pairings in the list.  Neighbours of 5 of them: 259875 looked at, 5 different bad ones, 0 not in the list.  Annealing: 206 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [85s]
+case 9776, 3 bad pairings in the list.  Neighbours of 3 of them: 155925 looked at, 3 different bad ones, 0 not in the list.  Annealing: 203 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [91s]
+case 14781, 1799 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 547 different bad ones, 0 not in the list.  Annealing: 179 runs,
+  2 ended at a bad pairing, 2 different ones, 0 not in the list  [145s]
+case 9235, 18 bad pairings in the list.  Neighbours of 18 of them: 935550 looked at, 18 different bad ones, 0 not in the list.  Annealing: 193 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [154s]
+case 13238, 5 bad pairings in the list.  Neighbours of 5 of them: 259875 looked at, 5 different bad ones, 0 not in the list.  Annealing: 208 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [160s]
+case 3392, 1 bad pairings in the list.  Neighbours of 1 of them: 51975 looked at, 1 different bad ones, 0 not in the list.  Annealing: 208 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [166s]
+case 12697, 39040 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 818 different bad ones, 0 not in the list.  Annealing: 199 runs,
+  21 ended at a bad pairing, 21 different ones, 0 not in the list  [220s]
+case 6307, 7 bad pairings in the list.  Neighbours of 7 of them: 363825 looked at, 7 different bad ones, 0 not in the list.  Annealing: 195 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [227s]
+RESULT: every bad pairing found is in the list
+exit 0
+case 3360, 1 bad pairings in the list.  Neighbours of 1 of them: 51975 looked at, 1 different bad ones, 0 not in the list.  Annealing: 210 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [8s]
+case 6213, 5 bad pairings in the list.  Neighbours of 5 of them: 259875 looked at, 5 different bad ones, 0 not in the list.  Annealing: 203 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [15s]
+case 4418, 1991 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 653 different bad ones, 0 not in the list.  Annealing: 193 runs,
+  10 ended at a bad pairing, 10 different ones, 0 not in the list  [71s]
+case 2952, 552 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 412 different bad ones, 0 not in the list.  Annealing: 203 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [124s]
+case 4473, 4 bad pairings in the list.  Neighbours of 4 of them: 207900 looked at, 4 different bad ones, 0 not in the list.  Annealing: 209 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [130s]
+case 13031, 3 bad pairings in the list.  Neighbours of 3 of them: 155925 looked at, 3 different bad ones, 0 not in the list.  Annealing: 201 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [137s]
+case 6233, 297 bad pairings in the list.  Neighbours of 297 of them: 15436575 looked at, 297 different bad ones, 0 not in the list.  Annealing: 194 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [179s]
+case 2788, 327 bad pairings in the list.  Neighbours of 327 of them: 16995825 looked at, 327 different bad ones, 0 not in the list.  Annealing: 188 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [225s]
+case 6039, 572395 bad pairings in the list.  Neighbours of 400 of them: 20790000 looked at, 2821 different bad ones, 0 not in the list.  Annealing: 305 runs,
+  164 ended at a bad pairing, 164 different ones, 0 not in the list  [273s]
+case 4496, 6 bad pairings in the list.  Neighbours of 6 of them: 311850 looked at, 6 different bad ones, 0 not in the list.  Annealing: 244 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [279s]
+case 6305, 23 bad pairings in the list.  Neighbours of 23 of them: 1195425 looked at, 23 different bad ones, 0 not in the list.  Annealing: 233 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [288s]
+case 4358, 1 bad pairings in the list.  Neighbours of 1 of them: 51975 looked at, 1 different bad ones, 0 not in the list.  Annealing: 230 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [294s]
+RESULT: every bad pairing found is in the list
+exit 0
+
+== 25 cases without bad positions, share of reached labellings below 7 %
+case 13215, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 233 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [10s]
+case 14975, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 230 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [17s]
+case 15047, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 234 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [25s]
+case 14955, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 239 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [33s]
+case 1119, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 233 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [41s]
+case 9753, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 239 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [49s]
+case 6271, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 238 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [57s]
+case 4578, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 235 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [65s]
+case 3235, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 238 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [72s]
+case 9539, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 241 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [80s]
+case 10066, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 238 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [88s]
+case 13175, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 243 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [96s]
+case 2616, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 318 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [103s]
+RESULT: every bad pairing found is in the list
+exit 0
+case 13213, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 233 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [10s]
+case 9205, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 239 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [18s]
+case 15049, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 234 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [26s]
+case 3227, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 236 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [33s]
+case 9569, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 243 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [41s]
+case 9751, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 236 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [49s]
+case 3923, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 230 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [57s]
+case 1107, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 235 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [64s]
+case 6269, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 232 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [72s]
+case 4602, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 244 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [80s]
+case 9922, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 232 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [88s]
+case 2610, 0 bad pairings in the list.  Neighbours of 0 of them: 0 looked at, 0 different bad ones, 0 not in the list.  Annealing: 249 runs,
+  0 ended at a bad pairing, 0 different ones, 0 not in the list  [95s]
+RESULT: every bad pairing found is in the list
+exit 0

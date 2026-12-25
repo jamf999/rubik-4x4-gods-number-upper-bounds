@@ -1,0 +1,7 @@
+states within 0..3 moves of the 144 starts, new at each distance: 144 864 21168 490080; 107976 centre configurations; 6 threads
+the 144 starts of merged stage 3 are closed under the 48 symmetries and both exchanges; all symmetries are even on the wing places
+F_5: number of sets (number of the 72 start configurations): 15924 (24) 19028 (24) 20576 (12) 29080 (12)
+F_6: number of sets (number of the 72 start configurations): 133308 (12) 141524 (24) 154772 (24) 260492 (12)
+words by length: 10: 2680 11: 6000
+CERTIFICATES: 56, words 8680; every pairing has a legal set: 56; bad pairing: 0; undecided: 0; different classes certified: 56
+sets in R 702056 .. 2689768; 1.095e+08 search nodes, 34 thread-s, longest class 3.0 s; 6.5 s, peak 0.21 GB

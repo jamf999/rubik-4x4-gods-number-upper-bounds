@@ -1,0 +1,18 @@
+BTM set 47: 47 moves, 0 of cost 2 (each two of cost 1 up to a symmetry), 42 of cost 1 left after dropping copies up to a symmetry: L L2 L' Ll2 l2 lr+regrip lr2 lr'+regrip r2 R R2 R' D D2 D' Dd2 d2 du+regrip du2 du'+regrip u2 U U2 U' B B2 B' Bb Bb2 Bb' b b2 b' bf bf2 bf' f f2 f' F F2 F'
+86048 rows x 57920 bytes = 4.98 GB a layer, 8 threads, tables 0 s
+depth 0: 48 | start 48
+depth 1: 288 | within 336 (0.000000%) | start states 168, within 0.000000% | 0.8 s, total 1 s, peak 0.27 GB
+depth 2: 5904 | within 6240 (0.000000%) | start states 3064, within 0.000000% | 0.7 s, total 2 s, peak 0.27 GB
+depth 3: 121216 | within 127456 (0.000003%) | start states 63232, within 0.000008% | 3.6 s, total 5 s, peak 0.27 GB
+depth 4: 2451128 | within 2578584 (0.000053%) | start states 1196408, within 0.000151% | 6.3 s, total 11 s, peak 0.27 GB
+depth 5: 53997944 | within 56576528 (0.001161%) | start states 24567888, within 0.003093% | 16.4 s, total 28 s, peak 0.27 GB
+depth 6: 1181105664 | within 1237682192 (0.025402%) | start states 503424240, within 0.063364% | 30.9 s, total 59 s, peak 0.27 GB
+depth 7: 24112094272 | within 25349776464 (0.520278%) | start states 9503680384, within 1.201176% | 22.1 s, total 81 s, peak 0.27 GB
+depth 8: 389053628248 | within 414403404712 (8.505209%) | start states 133807361928, within 17.221027% | 32.7 s, total 113 s, peak 0.27 GB
+   wrote WORKDIR/lay/col_BTM47_p12_8.bin, 0.83 GB, 4 s
+depth 9: 2601858989600 | within 3016262394312 (61.905722%) | start states 592652368808, within 88.175290% | 66.5 s, total 184 s, peak 1.17 GB
+   wrote WORKDIR/lay/col_BTM47_p12_9.bin, 0.83 GB, 5 s
+depth 10: 1839951247224 | within 4856213641536 (99.668853%) | start states 98766124456, within 99.999890% | 46.8 s, total 236 s, peak 1.17 GB
+depth 11: 16134638496 | within 4872348280032 (100.000000%) | start states 914656, within 100.000000% | 6.5 s, total 242 s, peak 1.17 GB
+depth 12: 768 | within 4872348280800 (100.000000%) | start states 0, within 100.000000% | 17.3 s, total 260 s, peak 1.17 GB
+END BTM set 47: 4872348280800 of 4872348280800 states (all), 260 s, peak 1.17 GB

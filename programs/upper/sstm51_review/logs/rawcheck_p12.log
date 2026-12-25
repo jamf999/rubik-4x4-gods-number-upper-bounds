@@ -1,0 +1,2 @@
+goal set p12: raw layers from plain breadth-first search: 72 276 5556 102072 1815708 30910404   3 s, 1.32 GB
+RAWCHECK PASSED: 4000 random states have the same distance as in the table; by distance: 6: 4 7: 24 8: 269 9: 1716 10: 1948; more than 10: 39   101 s, peak 1.32 GB

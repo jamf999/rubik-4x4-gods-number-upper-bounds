@@ -1,0 +1,5 @@
+positions: 200 random words of 40 moves are rebuilt from places and twists
+stage 3: 117600 centre configurations, farthest 10 from the 4 goals
+stage 3: pairing distances read from $CUBE_DATA/sstm51_review/wing12.bin
+tables 1 s
+10000 random starts, exact distances (expected from the layers of merged stage 3):  <= 10: 16 (15.1)  11: 127 (138.1)  12: 1147 (1131.5)  13: 5151 (5088.3)  14: 3547 (3614.2)  15: 12 (12.9)   chi-square 3.24 with 5 degrees of freedom   0.03 thread-s each, 39 s

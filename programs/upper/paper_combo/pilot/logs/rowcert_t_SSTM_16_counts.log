@@ -1,0 +1,18 @@
+Counted in the certificate files that rowcert_t wrote for the 15,965 classes (chunk_aa to chunk_ad).  Phase 1 uses words of the
+length of the distance only; phase 2 adds words that are one move longer.  Command:
+
+    cat "$CUBE_DATA"/sstm51_scan/rc16/chunk_a?.certs_sample*_seed2026.txt | awk '
+    /^[0-9]/ { match($0, /phase [12]/); n["distance " $3 ", " substr($0, RSTART, RLENGTH)]++; if (w > m) m = w; w = 0
+               match($0, /[0-9]+ wing sets/); o = substr($0, RSTART) + 0; if (o > u) u = o }
+    /^  word/ { w++; t++; l[NF - 1]++ }
+    END { if (w > m) m = w; for (k in n) print k ": " n[k] " classes"; for (k in l) print "words of " k " moves: " l[k]
+          print "words: " t; print "most words for one class: " m; print "smallest number of wing sets reached: " 2704156 - u }' | sort
+
+distance 10, phase 1: 9826 classes
+distance 10, phase 2: 977 classes
+distance 11, phase 1: 5162 classes
+most words for one class: 754
+smallest number of wing sets reached: 428182
+words of 10 moves: 570794
+words of 11 moves: 392960
+words: 963754

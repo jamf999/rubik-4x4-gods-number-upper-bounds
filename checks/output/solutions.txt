@@ -1,0 +1,10 @@
+BTM: 200 solutions {'random': 100, 'deep': 60, 'hard': 40}: every stage ends where the Lean definitions say, and every cube is solved
+most turns in the stages 1, 2, 3 and 4: 7 8 13 20 (bounds 7, 8, 14, 20)
+controls refused: last stage 3 move left out 200 of 200, wrong last sign 200 of 200
+SSTM: 516 complete solutions, every cube is solved (R random, Z only by good columns, C and E certificates; E: the 56 classes of the review)
+  C cert  200 positions, most turns in the stages 1 + 2, 3 and 4 and in all: 16 14 20 50
+  E cert   56 positions, most turns in the stages 1 + 2, 3 and 4 and in all: 16 14 20 50
+  R p12   154 positions, most turns in the stages 1 + 2, 3 and 4 and in all: 15 14 20 48
+  R zg9    46 positions, most turns in the stages 1 + 2, 3 and 4 and in all: 15 14 20 49
+  Z zg9    60 positions, most turns in the stages 1 + 2, 3 and 4 and in all: 16 14 20 50
+SSTM control: wrong last sign refused 516 of 516

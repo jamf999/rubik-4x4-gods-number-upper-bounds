@@ -1,0 +1,13 @@
+layers z9     9 distances, sum 1325171647800: EQUAL to the authors' counts
+layers p12   12 distances, sum 1325171647800: EQUAL to the authors' counts
+layers zeta   9 distances, sum 1325171647800: EQUAL to the authors' counts
+layers z10    9 distances, sum 1325171647800: EQUAL to the authors' counts
+cover_full  not covered with pair A 16010949, switched 15994984 (3070401024 raw), UNCOVERED 15965 classes, 3046080 raw: EQUAL
+cover_no10  not covered with pair A 16027385, switched 16011364 (3073545984 raw), UNCOVERED 16021 classes, 3056832 raw: EQUAL
+cover_no9   not covered with pair A 1100675940, switched 860743355 (165259673376 raw), UNCOVERED 239932585 classes, 46064035008 raw: EQUAL
+cover_nop12 UNCOVERED 16057 classes, 3063744 raw; 15991 of them (3051072 raw) have p12 distance > 9: EQUAL to the authors' row, which counts only these
+cover_min   (only p12 within 9 and zg9 within 7): UNCOVERED 16021 classes, 3056832 raw
+unc_full: coverage of 200000 random raw states recomputed from the four distances: 0 differences (472 states not covered with pair A)
+unc_min: coverage of 200000 random raw states recomputed from the four distances: 0 differences (473 states not covered with pair A)
+shares within 9 of the 7686 covered and 226 other tested classes: EQUAL to mine as multisets; least covered share 15.989462%
+COMPARE PASSED

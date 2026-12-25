@@ -1,0 +1,3 @@
+certifying classes 0..4400 of 17470 with own words, at most 3000 each  (0 s, 0.13 GB)
+OWN CERTIFICATES 0..4400: 4400 certified by pigeonhole (largest residual 2046), 0 open; words per class: mean 270, max 446  (221 s, peak 0.15 GB)
+exit 0

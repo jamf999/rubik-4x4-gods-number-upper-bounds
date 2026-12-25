@@ -1,0 +1,22 @@
+slot free at 14:04:32, 68% of memory free
+slot free at 14:04:57, 68% of memory free
+== Thu Dec 24 14:04:57 CST 2026 start: $TMPDIR/bin/prove_run run $CUBE_DATA/zg8_review/up4_map.txt $CUBE_DATA/pilot_s2z_btm8/classes_BTM_ext47_all_8.txt $CUBE_DATA/zg8_review/reach8.txt covered 0 1 $CUBE_DATA/zg8_review/prove_covered.txt
+covered: 6125 classes, part 0 of 1: 6125 to do, 0 done before
+ball and words ready (5 s, 1.80 GB)
+  848 classes: 848 without a bad pairing, 0 bad, 0 open  (60 s)
+  1501 classes: 1501 without a bad pairing, 0 bad, 0 open  (120 s)
+  2063 classes: 2063 without a bad pairing, 0 bad, 0 open  (180 s)
+  2418 classes: 2418 without a bad pairing, 0 bad, 0 open  (241 s)
+  2739 classes: 2739 without a bad pairing, 0 bad, 0 open  (301 s)
+  3039 classes: 3039 without a bad pairing, 0 bad, 0 open  (361 s)
+  3345 classes: 3345 without a bad pairing, 0 bad, 0 open  (421 s)
+  3704 classes: 3704 without a bad pairing, 0 bad, 0 open  (481 s)
+  4030 classes: 4030 without a bad pairing, 0 bad, 0 open  (542 s)
+  4411 classes: 4411 without a bad pairing, 0 bad, 0 open  (602 s)
+  4748 classes: 4748 without a bad pairing, 0 bad, 0 open  (662 s)
+  5104 classes: 5104 without a bad pairing, 0 bad, 0 open  (722 s)
+  5405 classes: 5405 without a bad pairing, 0 bad, 0 open  (782 s)
+  5706 classes: 5706 without a bad pairing, 0 bad, 0 open  (842 s)
+  5962 classes: 5962 without a bad pairing, 0 bad, 0 open  (903 s)
+PROVE covered part 0/1: 6125 classes without a bad pairing, 0 with one, 0 at the node limit; 1.466e+11 nodes, 37 complete pairings with the wrong sign; 7514 thread-seconds, 946 s, peak 1.86 GB
+== Thu Dec 24 14:20:43 CST 2026 exit code 0

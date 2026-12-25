@@ -1,0 +1,6 @@
+BTM, 47 moves, depth 9, patterns p12: 5856 column classes (C, F, p) for 77220 columns
+PLANT: control run, a random pairing is made bad in every 23rd class; all of them must be reported
+255 classes tested: 0 covered, 255 bad (3371 columns)  -- STOPPED EARLY
+states beyond 9 in the tested columns and their images: 4283777048
+lowest share within 9: 31.595% (C = 22166, F = 5898240, p = 0)
+5.51e+05 nodes, slowest class 1.0 s, 20 s of thread time, 5 s in all, peak 0.05 GB

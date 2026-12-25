@@ -1,0 +1,4 @@
+stage1p_table scan: OBTM, 4 threads, memory cap 1.00 GB, data $CUBE_DATA/stage1p_obtm
+classes at depth >= 12: 17470 (raw 3340416); covered by pair A (T1 <= 7): 9576, by pair B for all 70 splits: 6393, by pair C: 737; UNCOVERED 764 (raw 146688)
+wrote $CUBE_DATA/stage1p_obtm/uncovered.txt (index a a1 b par orbit)
+done (0s, peak footprint now 0.08 GB)

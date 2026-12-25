@@ -1,0 +1,4 @@
+states within 3 unit moves of the entry set: 144 720 13392 236496; 62880 centre arrangements  (0 s)
+distances of all 48 columns, exact up to 7  (0 s, 0.17 GB)
+common family of the 24 even columns, depth 7: 0 bad matchings (complete); nodes by pairs placed: 23 483 9177 156009 2340135 30419711 105094321 28786 63 7 0 0  (873 s)
+RESULT common depth 7: 0 with a bad matching  (873 s, peak 0.46 GB)

@@ -1,0 +1,5 @@
+bijections up4.h -> own geometry: centres 1, wings 1 (turn direction +1)
+same 63 moves, OBTM costs, 48 symmetries, faces, partners, LOW/HIGH, P12
+18 three-layer turns = unit move then rotation; 27 inner turns = two unit moves then rotation (never one); rotations even on wings; outer layer quarter turns even, inner ones odd: 12 of 12
+unit moves closed under the 48 symmetries; P12 closed under colour exchange and symmetries; LOW/HIGH kept or exchanged by the 16 z-axis symmetries
+GEOMCHECK PASSED; wrote $TMPDIR/data/up4map.txt

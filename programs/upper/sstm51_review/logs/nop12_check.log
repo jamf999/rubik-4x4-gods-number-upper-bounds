@@ -1,0 +1,2 @@
+goal set p12: raw layers from plain breadth-first search: 72 276 5556 102072 1815708 30910404   3 s, 1.28 GB
+16057 classes: within 9: 66 classes, 12672 raw states;  farther: 15991 classes, 3051072 raw states   241 s, peak 1.46 GB

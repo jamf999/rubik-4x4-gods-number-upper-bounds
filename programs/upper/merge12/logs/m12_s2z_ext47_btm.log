@@ -1,0 +1,17 @@
+BTM ext47: 47 moves allowed, 42 kept after removing duplicates; 86048 wing classes x 6435 x 35 x 2 columns; 4872348280800 states; bitmap 4.98 GB; 8 threads, cap 7.0 GB
+depth  0:              48 new,              48 in all (0.000000%) | start states:              48 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704154 | 0 s, 0.00 GB
+depth  1:             288 new,             336 in all (0.000000%) | start states:             168 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704148 | 0 s, 0.07 GB
+depth  2:            5904 new,            6240 in all (0.000000%) | start states:            3064 new,    0.000000% | worst start column: 2704156 unreached wing sets, best 2704068 | 0 s, 0.07 GB
+depth  3:          121216 new,          127456 in all (0.000003%) | start states:           63232 new,    0.000008% | worst start column: 2704156 unreached wing sets, best 2703204 | 1 s, 0.08 GB
+depth  4:         2451128 new,         2578584 in all (0.000053%) | start states:         1196408 new,    0.000151% | worst start column: 2704156 unreached wing sets, best 2699304 | 1 s, 0.29 GB
+depth  5:        53997944 new,        56576528 in all (0.001161%) | start states:        24567888 new,    0.003093% | worst start column: 2704156 unreached wing sets, best 2650036 | 2 s, 2.02 GB
+depth  6:      1181105664 new,      1237682192 in all (0.025402%) | start states:       503424240 new,    0.063364% | worst start column: 2704156 unreached wing sets, best 2189100 | 10 s, 5.28 GB
+depth  7:     24112094272 new,     25349776464 in all (0.520278%) | start states:      9503680384 new,    1.201176% | worst start column: 2704156 unreached wing sets, best 823840 | 33 s, 5.67 GB
+depth  8:    389053628248 new,    414403404712 in all (8.505209%) | start states:    133807361928 new,   17.221027% | worst start column: 2698284 unreached wing sets, best 23076 | 60 s, 5.68 GB
+   saved $TMPDIR/m12s2/R_BTM_ext47_8.bin (0.83 GB)
+depth  9:   2601858989600 new,   3016262394312 in all (61.905722%) | start states:    592652368808 new,   88.175290% | worst start column: 2218468 unreached wing sets, best 0 | 88 s, 5.69 GB
+   saved $TMPDIR/m12s2/R_BTM_ext47_9.bin (0.83 GB)
+depth 10:   1839951247224 new,   4856213641536 in all (99.668853%) | start states:     98766124456 new,   99.999890% | worst start column: 1716 unreached wing sets (< 2048), best 0 | 113 s, 5.69 GB
+depth 11:     16134638496 new,   4872348280032 in all (100.000000%) | start states:          914656 new,  100.000000% | worst start column: 0 unreached wing sets (< 2048), best 0 | 137 s, 5.70 GB
+depth 12:             768 new,   4872348280800 in all (100.000000%) | start states:               0 new,  100.000000% | worst start column: 0 unreached wing sets (< 2048), best 0 | 137 s, 5.70 GB
+RESULT BTM ext47: 4872348280800 of 4872348280800 states reached (all); max depth 12, over the start states 11; peak memory 5.70 GB, 137 s

@@ -1,0 +1,23 @@
+  depth 0:           4 states,         1 classes
+  depth 1:          12 states,         2 classes
+  depth 2:         228 states,        15 classes
+  depth 3:        2992 states,       114 classes
+  depth 4:       41320 states,      1050 classes
+  depth 5:      582836 states,     11310 classes
+  depth 6:     8123724 states,    137467 classes
+  depth 7:   114252464 states,   1835907 classes
+  depth 8:  1582278324 states,  24991375 classes
+table: 26977241 classes within 8 moves of the goals  [11 s, 1.50 GB]
+self-tests: a plain search without symmetry gives the same depth for all states within 6 moves;
+  random states solved with the table cut at 8 and at 5 agree: 0(x2) 1(x4) 2(x1) 3(x6) 4(x9) 5(x14) 6(x7) 7(x12) 8(x2) 9(x2) 10(x1)  [14 s]
+old deepest class 1 (64 states): distance 14  x012 z22 y3- z012 RL' y0- z02 y32 x0+ y0- z12 y0- x012 y012
+   F/B half turns lead to distance  z02 14  z012 13  z12 14  z122 14  z22 14  z232 13  z32 14  [19 s]
+old deepest class 2 (64 states): distance 14  x012 z22 y3- z22 RL' y0+ z32 x3- y0- x122 z012 y0- x012 y012
+   F/B half turns lead to distance  z02 14  z012 13  z12 14  z122 14  z22 14  z232 13  z32 14  [23 s]
+old deepest class 3 (32 states): distance 14  x0+ y0+ R'L y22 x3- y0+ z012 x012 y22 x0- y0+ z012 y012 x012
+   F/B half turns lead to distance  z02 13  z012 14  z12 14  z122 13  z22 14  z232 14  z32 13  [25 s]
+old deepest class 4 (32 states): distance 14  x0+ U'D x3- z12 x3+ y3- x012 y012 x32 y0- RL' y12 y3- x012
+   F/B half turns lead to distance  z02 14  z012 14  z12 14  z122 14  z22 14  z232 14  z32 14  [28 s]
+old deepest class 5 (32 states): distance 13  R'L y0- x3- y0+ y22 x3- U'D z22 y0- x012 y012 x3+ z012
+   F/B half turns lead to distance  z02 14  z012 14  z12 14  z122 14  z22 14  z232 14  z32 14  [30 s]
+RESULT: all 224 states that need 15 with 29 moves need at most 14 with the compounds  [30 s, peak 1.75 GB]
