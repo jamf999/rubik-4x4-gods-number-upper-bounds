@@ -134,6 +134,12 @@ Lean's report for the three bounds and the second proof:
 The Lean development, the programs, the text and the reviews were written with the assistance of Claude (Anthropic). The author chose the goals and directed the work. The first
 computations and their rechecks were made by different AI agents. The formal proofs were checked by Lean, up to the axioms listed above.
 
-## A file by someone else
+## Licence
 
-`checks/lee_words.txt` is an unchanged copy of a file by Chi-Hsuan Lee (doi [10.5281/zenodo.25519972](https://doi.org/10.5281/zenodo.25519972), licence CC BY 4.0).
+- **The paper** (`main.tex`, `main.pdf`, `refs.bib`) is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0); see `LICENSE-CC-BY-4.0.txt`.
+- **Everything else** (the Lean project, the programs, the checks, the scripts, the logs and the documentation) is licensed under the MIT licence; see `LICENSE`.
+- **One file by someone else:** `checks/lee_words.txt` is an unchanged copy of a file by Chi-Hsuan Lee (doi [10.5281/zenodo.25519972](https://doi.org/10.5281/zenodo.25519972)). It keeps its own licence, CC BY 4.0, and is not covered by `LICENSE`.
+
+## Repository
+
+Repository: <https://github.com/jamf999/rubik-4x4-gods-number-upper-bounds>
